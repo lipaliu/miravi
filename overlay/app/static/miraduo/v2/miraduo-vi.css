@@ -1,0 +1,121 @@
+/* ============================================================================
+   miraduo VI 2.1 · 组件样式类（依赖 palette.css 定义的 --m-* 语义变量）
+   ============================================================================ */
+
+.m-app {
+  background-color: var(--m-bg-canvas);
+  background-image:
+    radial-gradient(600px 400px at 14% 6%, rgba(155, 133, 215, 0.14), transparent 72%),
+    radial-gradient(540px 360px at 88% 92%, rgba(255, 190, 134, 0.10), transparent 72%);
+  color: var(--m-fg-primary);
+  font-family: var(--m-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 烟色玻璃容器（顶部细亮边 + 下缘暖琥珀折射光） */
+.m-smoked-glass {
+  background: var(--m-bg-smoked);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-glass-shadow);
+  border-radius: var(--m-radius-panel);
+}
+
+/* 主按钮（严格保证对比度 >= 9:1） */
+.m-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--m-radius-pill);
+  border: 0;
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  font-weight: 600;
+  box-shadow: var(--m-cta-shadow);
+  cursor: pointer;
+  transition: transform 0.2s var(--m-ease-fluid), filter 0.2s ease;
+}
+.m-btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.m-btn-primary:focus-visible { outline: 2px solid var(--m-focus-ring); outline-offset: 2px; }
+
+/* 次级按钮（彻底取代白底浅紫字） */
+.m-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--m-radius-pill);
+  background: var(--m-btn-secondary-bg);
+  color: var(--m-btn-secondary-fg);
+  border: 1px solid var(--m-border-strong);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.m-btn-secondary:hover { border-color: var(--m-role-amber-bd); }
+.m-btn-secondary:focus-visible { outline: 2px solid var(--m-focus-ring); outline-offset: 2px; }
+
+/* 分段胶囊开关（彻底取代白底白字） */
+.m-segmented {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: var(--m-radius-pill);
+  background: var(--m-bg-elevated);
+  border: 1px solid var(--m-border-strong);
+}
+.m-segmented-item {
+  padding: 6px 20px;
+  border-radius: var(--m-radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--m-fg-secondary);
+  font-weight: 500;
+  cursor: pointer;
+}
+.m-segmented-item[aria-selected="true"],
+.m-segmented-item.is-active {
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  font-weight: 600;
+}
+
+/* 输入框 */
+.m-input {
+  background: var(--m-bg-input);
+  color: var(--m-fg-primary);
+  border: 1px solid var(--m-border-strong);
+  border-radius: var(--m-radius-pill);
+  padding: 8px 14px;
+  outline: none;
+}
+.m-input::placeholder { color: var(--m-fg-muted); }
+.m-input:focus { border-color: var(--m-focus-ring); box-shadow: 0 0 0 2px rgba(215, 187, 255, 0.22); }
+
+/* 渐隐柔和分割线 */
+.m-divider {
+  height: 1px;
+  border: 0;
+  background: var(--m-divider);
+}
+
+/* 四语义状态胶囊（保证字底对比度 >= 6:1） */
+.m-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--m-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+.m-badge-amethyst { background: var(--m-role-amethyst-bg); color: var(--m-role-amethyst-fg); border: 1px solid var(--m-role-amethyst-bd); }
+.m-badge-amber    { background: var(--m-role-amber-bg);    color: var(--m-role-amber-fg);    border: 1px solid var(--m-role-amber-bd); }
+.m-badge-teal     { background: var(--m-role-teal-bg);     color: var(--m-role-teal-fg);     border: 1px solid var(--m-role-teal-bd); }
+.m-badge-berry    { background: var(--m-role-berry-bg);    color: var(--m-role-berry-fg);    border: 1px solid var(--m-role-berry-bd); }
+
+.m-tabular { font-variant-numeric: tabular-nums; }

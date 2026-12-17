@@ -1,0 +1,95 @@
+<button class="workspace-toggle" type="button" aria-label="展开导航" aria-controls="workspace-sidebar" aria-expanded="false">☰</button>
+<button class="workspace-backdrop" type="button" aria-label="关闭导航" hidden></button>
+<aside id="workspace-sidebar" class="workspace-sidebar" aria-label="工作台侧边栏">
+  <a class="workspace-brand" href="/" aria-label="miraduo 商业 AI 创作平台"><img src="/static/miraduo/v2/wordmark.png" alt="miraduo" width="104" height="46"></a>
+  <div class="workspace-navigation">
+    <p class="workspace-label">核心变现板块</p>
+    <nav class="workspace-nav" aria-label="四大核心业务导航">
+      <a href="/free-creation?module=ecommerce-vision" data-workspace-page="ecommerce-vision" data-module-link="ecommerce-vision">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#shirt"/></svg>
+        <div class="sb-item-copy"><strong>AI 电商视觉</strong><small>批量出图</small></div>
+      </a>
+      <a href="/free-creation?module=shortvideo-hub" data-workspace-page="shortvideo-hub" data-module-link="shortvideo-hub">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#layers"/></svg>
+        <div class="sb-item-copy"><strong>AI 短视频带货</strong><small>制片中心</small></div>
+      </a>
+      <a href="/free-creation?module=beauty-agent" data-workspace-page="beauty-agent" data-module-link="beauty-agent">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#spark"/></svg>
+        <div class="sb-item-copy"><strong>AI 颜值变现</strong><small>惊艳 Agent</small></div>
+      </a>
+      <a href="/free-creation?module=drama-studio" data-workspace-page="drama-studio" data-module-link="drama-studio">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#mic"/></svg>
+        <div class="sb-item-copy"><strong>AI 短剧带货</strong><small>微短剧工坊</small></div>
+        <em class="sb-beta-pill">Beta</em>
+      </a>
+      <hr class="workspace-nav-divider">
+      <a href="/free-creation" data-workspace-page="free-creation">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#spark"/></svg>
+        <div class="sb-item-copy"><strong>自由创作</strong><small>全模型工作台</small></div>
+      </a>
+      <a href="/assets" data-workspace-page="assets">
+        <svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#folder"/></svg>
+        <div class="sb-item-copy"><strong>资产与主体</strong><small>锁脸与商品库</small></div>
+        <small class="team-invite-badge" data-team-invite-badge aria-hidden="true" hidden></small>
+      </a>
+      <a href="/announcements" data-workspace-page="community"{% if request.url.path in ['/', '/production', '/talking-workflow', '/viral-library', '/free-creation', '/assets'] %} hidden style="display:none"{% endif %}><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#bell"/></svg><div class="sb-item-copy"><strong>公告与反馈</strong><small>动态与工单</small></div><small class="community-badge" data-community-badge="community" hidden></small></a>
+    </nav>
+
+    <div class="workspace-history-scroll" tabindex="0" aria-label="创作记录与管理导航">
+    {% include "studio_recents.html" %}
+    <div data-admin-only hidden>
+      {% set plugin_page = request.url.path == '/plugins' %}
+      {% set settings_menu_open = workspace_settings|default(false) or plugin_page %}
+      <p class="workspace-label">管理</p>
+      <nav class="workspace-nav" aria-label="管理导航">
+        <a href="/admin/settings" data-workspace-page="settings" role="button" aria-controls="workspace-settings-menu" aria-expanded="{{ 'true' if settings_menu_open else 'false' }}"><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#settings-2"/></svg>后台配置</a>
+      <nav id="workspace-settings-menu" class="workspace-settings" aria-label="配置分类"{% if not settings_menu_open %} hidden{% endif %}>
+        <a href="{{ '' if workspace_settings|default(false) else '/admin/settings' }}#overview" data-section="overview">配置总览</a>
+        <a href="{{ '' if workspace_settings|default(false) else '/admin/settings' }}#generation" data-section="generation">生成效果</a>
+        <a href="{{ '' if workspace_settings|default(false) else '/admin/settings' }}#models" data-section="models">模型</a>
+        <a href="{{ '' if workspace_settings|default(false) else '/admin/settings' }}#redaction" data-section="redaction">人物打码</a>
+        <a href="{{ '' if workspace_settings|default(false) else '/admin/settings' }}#system" data-section="system">素材与系统</a>
+        {% if request.app.state.mira_plugin_enabled|default(false) %}<a href="/plugins"{% if plugin_page %} aria-current="page"{% endif %}>CLI</a>{% endif %}
+      </nav>
+        {% set billing_orders_page = request.url.path == '/points' and commerce_admin|default(false) %}
+        {% set billing_tools_open = request.url.path in ['/admin/model-calls', '/admin/billing'] or billing_orders_page %}
+        {% set billing_menu_open = request.url.path in ['/admin/credits', '/admin/external-credits'] or billing_tools_open %}
+        <details class="workspace-billing"{% if billing_menu_open %} open{% endif %}>
+          <summary data-workspace-page="billing-hub" aria-controls="workspace-billing-menu"><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#layers"/></svg><span>积分与计费</span><span class="workspace-billing-chevron" aria-hidden="true"></span></summary>
+          <nav id="workspace-billing-menu" class="workspace-billing-menu" aria-label="积分与计费分区">
+            <a href="/admin/credits"{% if request.url.path == '/admin/credits' %} aria-current="page"{% endif %}>消费统计</a>
+            <a href="/admin/external-credits"{% if request.url.path == '/admin/external-credits' %} aria-current="page"{% endif %}>外部用户积分</a>
+            <details class="workspace-billing-tools" data-super-admin-only hidden{% if billing_tools_open %} open{% endif %}>
+              <summary>更多计费功能<span class="workspace-billing-chevron" aria-hidden="true"></span></summary>
+              <div class="workspace-billing-tool-links">
+                <a href="/admin/model-calls"{% if request.url.path == '/admin/model-calls' %} aria-current="page"{% endif %}>模型调用日志</a>
+                <a href="/admin/billing"{% if request.url.path == '/admin/billing' %} aria-current="page"{% endif %}>计费规则</a>
+                <a href="/points#admin"{% if billing_orders_page %} aria-current="page"{% endif %}>套餐与订单</a>
+              </div>
+            </details>
+          </nav>
+        </details>
+        <a href="/admin/failover-logs" data-super-admin-only hidden{% if request.url.path == '/admin/failover-logs' %} aria-current="page"{% endif %}><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#clock"/></svg>降级日志</a>
+        <a href="/admin/users" data-workspace-page="users" data-auth-only hidden><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#folder"/></svg>用户管理</a>
+        <a href="/admin/announcements" data-workspace-page="announcement-admin" data-auth-only data-community-local hidden><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#bell"/></svg>公告管理</a>
+        <a href="/admin/support" data-workspace-page="support" data-auth-only data-community-local hidden><svg class="vi-nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/miraduo/v2/icons.svg#clock"/></svg>反馈处理<small class="community-badge" data-community-badge="admin-support" hidden></small></a>
+      </nav>
+    </div>
+    </div>
+  </div>
+  <div class="workspace-footer">
+    <details class="workspace-account" data-auth-only hidden>
+      <summary><span class="workspace-avatar" aria-hidden="true">♙</span><span class="workspace-identity"><strong data-account-name>账户</strong><small>账户与安全</small><span data-entitlement-badge class="account-purchase-badge" hidden></span></span><span aria-hidden="true">⌃</span></summary>
+      <div class="workspace-account-menu" aria-label="账户操作">
+        <section data-entitlement-account class="account-entitlement-card" aria-label="我的创作权益" hidden></section>
+        <a href="/points" data-workspace-page="points" aria-label="积分与创作权益">积分与创作权益</a>
+        {% if request.state.user is defined and request.state.user.account_type == "external" %}<a href="/credits" data-workspace-page="credits" aria-label="积分消费明细">积分消费明细</a>{% endif %}
+        <a href="/account" aria-label="账户设置">账户设置</a>
+        <button type="button" data-account-logout aria-label="退出登录">退出登录</button>
+      </div>
+    </details>
+    {% if request.app.state.local_auth_preview|default(false) %}<a href="/__dev/auth/login?mode=sms" class="workspace-local">注册登录预览</a>{% endif %}
+    <span class="workspace-local">miraduo · 商业 AI 创作平台</span>
+  </div>
+</aside>
+<script src="{{ public_static_url('studio-recents.js') }}"></script>

@@ -1,0 +1,692 @@
+/* finesse · register=product · A=amethyst-violet+gradient-orange · B=archivo+alimama+pingfang · C=apple-bento+coloros17-doc-system · D=fluid-spring-micro · E=luminous-frosted-glass · SOUL=9 SPECTACLE=3 DENSITY=6 */
+/* ============================================================================
+   MIRADUO WEB VI & DESIGN SYSTEM STANDARD · v2.4
+   Single Drop-In CSS Contract for Engineers & AI Coding Agents
+   - Defines complete Web Typography Scale (Font, Size, Weight, Line-Height,
+     Letter-Spacing, Max Measure, CJK Orphan Prevention, Tabular Figures)
+   - Defines 4px/8px Spacing Scale, Concentric Radii, Elevation Glass Layers
+   - Provides plug-and-play .m-* UI primitives (Changelog/Release Notes,
+     Cards, Bento Grids, Tables, Forms, KV Lists, Tabs, Badges, Empty States)
+   - Automatically upgrades legacy .announcement-* / .support-* / .community-*
+     pages so raw programmer text dumps can NEVER occur again.
+   ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. WEB TYPOGRAPHY TOKENS (中英文混排全量标准)
+     -------------------------------------------------------------------------- */
+  --m-font-display-en: "Archivo", "Saira", "Avenir Next", -apple-system, sans-serif;
+  --m-font-display-cn: "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --m-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
+  --m-font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 9-Level Type Scale: Size / Line-Height / Letter-Spacing / Weight */
+  --m-text-hero: clamp(40px, 5.2vw, 68px);
+  --m-lh-hero: 1.06;
+  --m-ls-hero: -0.025em;
+  --m-fw-hero: 800;
+
+  --m-text-h1: clamp(24px, 2.2vw, 32px);
+  --m-lh-h1: 1.24;
+  --m-ls-h1: -0.02em;
+  --m-fw-h1: 700;
+
+  --m-text-h2: clamp(19px, 1.6vw, 24px);
+  --m-lh-h2: 1.32;
+  --m-ls-h2: -0.015em;
+  --m-fw-h2: 700;
+
+  --m-text-h3: 16px;
+  --m-lh-h3: 1.42;
+  --m-ls-h3: -0.008em;
+  --m-fw-h3: 700;
+
+  --m-text-h4: 14.5px;
+  --m-lh-h4: 1.46;
+  --m-ls-h4: 0em;
+  --m-fw-h4: 700;
+
+  --m-text-lead: 15.5px;
+  --m-lh-lead: 1.66;
+  --m-ls-lead: 0.006em;
+  --m-fw-lead: 400;
+
+  --m-text-body: 14px;
+  --m-lh-body: 1.68;
+  --m-ls-body: 0.01em;
+  --m-fw-body: 400;
+
+  --m-text-caption: 12.5px;
+  --m-lh-caption: 1.52;
+  --m-ls-caption: 0.015em;
+  --m-fw-caption: 500;
+
+  --m-text-micro: 11px;
+  --m-lh-micro: 1.35;
+  --m-ls-micro: 0.06em;
+  --m-fw-micro: 700;
+
+  /* Reading Measure (行宽红线：绝不允许整行文字无限制拉满宽屏) */
+  --m-measure-tight: 44ch;
+  --m-measure-body: 62ch;
+  --m-measure-wide: 72ch;
+
+  /* --------------------------------------------------------------------------
+     2. SPACING SCALE (4px 基准网格)
+     -------------------------------------------------------------------------- */
+  --m-space-1: 4px;
+  --m-space-2: 8px;
+  --m-space-3: 12px;
+  --m-space-4: 16px;
+  --m-space-5: 20px;
+  --m-space-6: 24px;
+  --m-space-8: 32px;
+  --m-space-10: 40px;
+  --m-space-12: 48px;
+  --m-space-16: 64px;
+
+  /* Concentric Radii (Apple Bento / ColorOS 17 同心圆角层级) */
+  --m-r-xs: 8px;
+  --m-r-sm: 12px;
+  --m-r-md: 16px;
+  --m-r-lg: 22px;
+  --m-r-xl: 28px;
+  --m-r-pill: 9999px;
+
+  /* Motion Timing Tokens */
+  --m-dur-press: 90ms;
+  --m-dur-fast: 180ms;
+  --m-dur-base: 260ms;
+  --m-dur-spring: 380ms;
+}
+
+/* ============================================================================
+   3. GLOBAL CJK & NUMERIC TYPOGRAPHY DISCIPLINE
+   ============================================================================ */
+html.mira-vi {
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.mira-vi :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+html.mira-vi :where(p, li, dd, blockquote) {
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+.m-tnum,
+html.mira-vi :where(td, time, kbd, .m-stat-val, .m-metric-num) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ============================================================================
+   4. SEMANTIC TYPOGRAPHY UTILITY CLASSES (直接套用，绝不手写字号字距)
+   ============================================================================ */
+.m-type-hero {
+  margin: 0;
+  font-family: var(--m-font-display);
+  font-size: var(--m-text-hero);
+  font-weight: var(--m-fw-hero);
+  line-height: var(--m-lh-hero);
+  letter-spacing: var(--m-ls-hero);
+  color: var(--m-fg-primary);
+}
+.m-type-h1 {
+  margin: 0;
+  font-family: var(--m-font-display);
+  font-size: var(--m-text-h1);
+  font-weight: var(--m-fw-h1);
+  line-height: var(--m-lh-h1);
+  letter-spacing: var(--m-ls-h1);
+  color: var(--m-fg-primary);
+}
+.m-type-h2 {
+  margin: 0;
+  font-family: var(--m-font-display);
+  font-size: var(--m-text-h2);
+  font-weight: var(--m-fw-h2);
+  line-height: var(--m-lh-h2);
+  letter-spacing: var(--m-ls-h2);
+  color: var(--m-fg-primary);
+}
+.m-type-h3 {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-h3);
+  font-weight: var(--m-fw-h3);
+  line-height: var(--m-lh-h3);
+  letter-spacing: var(--m-ls-h3);
+  color: var(--m-fg-primary);
+}
+.m-type-h4 {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-h4);
+  font-weight: var(--m-fw-h4);
+  line-height: var(--m-lh-h4);
+  letter-spacing: var(--m-ls-h4);
+  color: var(--m-fg-primary);
+}
+.m-type-lead {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-lead);
+  font-weight: var(--m-fw-lead);
+  line-height: var(--m-lh-lead);
+  letter-spacing: var(--m-ls-lead);
+  color: var(--m-fg-secondary);
+  max-width: var(--m-measure-body);
+}
+.m-type-body {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-body);
+  font-weight: var(--m-fw-body);
+  line-height: var(--m-lh-body);
+  letter-spacing: var(--m-ls-body);
+  color: var(--m-fg-secondary);
+  max-width: var(--m-measure-body);
+}
+.m-type-caption {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-caption);
+  font-weight: var(--m-fw-caption);
+  line-height: var(--m-lh-caption);
+  letter-spacing: var(--m-ls-caption);
+  color: var(--m-fg-muted);
+}
+.m-type-micro {
+  margin: 0;
+  font-family: var(--m-font-display-en);
+  font-size: var(--m-text-micro);
+  font-weight: var(--m-fw-micro);
+  line-height: var(--m-lh-micro);
+  letter-spacing: var(--m-ls-micro);
+  text-transform: uppercase;
+  color: var(--m-role-amber-fg);
+}
+.m-type-code {
+  font-family: var(--m-font-code);
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  padding: 2px 7px;
+  border-radius: var(--m-r-xs);
+  background: var(--m-bg-elevated);
+  border: 1px solid var(--m-border);
+  color: var(--m-role-amethyst-fg);
+}
+
+/* Inline Chinese UI Quote Highlight (自动突出「自由创作」「下载全部版本」等功能词) */
+.m-ui-ref {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--m-role-amethyst-bg);
+  color: var(--m-role-amethyst-fg);
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================================
+   5. STANDARD PAGE & BENTO CONTAINER PRIMITIVES (.m-page / .m-card / .m-bento)
+   ============================================================================ */
+.m-page {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: var(--m-space-8) clamp(16px, 3vw, 36px) var(--m-space-16);
+  display: grid;
+  gap: var(--m-space-8);
+}
+
+.m-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--m-space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--m-space-5);
+  border-bottom: 1px solid var(--m-border);
+}
+
+.m-section {
+  display: grid;
+  gap: var(--m-space-4);
+}
+
+.m-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--m-space-4);
+  flex-wrap: wrap;
+}
+
+.m-card {
+  padding: var(--m-space-6);
+  border-radius: var(--m-r-lg);
+  background: var(--m-glass-strong);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-glass-shadow);
+  transition: transform var(--m-dur-base) var(--m-ease-fluid), border-color var(--m-dur-fast) ease;
+}
+.m-card:hover {
+  border-color: var(--m-border-strong);
+}
+.m-card.is-panel {
+  border-radius: var(--m-r-xl);
+  padding: var(--m-space-8);
+}
+
+.m-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--m-space-4);
+}
+.m-bento-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.m-bento-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ============================================================================
+   6. STANDARD BUTTONS (All Interactive States — 唯一主橙 / 紫晶 / 玻璃次级 / 警示)
+   ============================================================================ */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m-space-2);
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--m-r-pill);
+  border: 1px solid transparent;
+  font-family: var(--m-font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--m-dur-press) var(--m-ease-fluid),
+    background-color var(--m-dur-fast) ease,
+    border-color var(--m-dur-fast) ease,
+    box-shadow var(--m-dur-fast) ease,
+    filter var(--m-dur-fast) ease;
+}
+.m-btn:active:not(:disabled) {
+  transform: scale(0.968);
+}
+.m-btn:focus-visible {
+  outline: 2px solid var(--m-focus-ring);
+  outline-offset: 2px;
+}
+.m-btn:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.m-btn.is-primary {
+  background: var(--m-cta-orange-bg);
+  color: var(--m-cta-orange-fg);
+  box-shadow: var(--m-cta-orange-shadow);
+}
+.m-btn.is-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+}
+
+.m-btn.is-violet {
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  box-shadow: var(--m-cta-shadow);
+}
+.m-btn.is-violet:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+}
+
+.m-btn.is-secondary {
+  background: var(--m-btn-secondary-bg);
+  color: var(--m-btn-secondary-fg);
+  border-color: var(--m-border);
+}
+.m-btn.is-secondary:hover:not(:disabled) {
+  border-color: var(--m-border-strong);
+  background: var(--m-bg-elevated);
+}
+
+.m-btn.is-ghost {
+  background: transparent;
+  color: var(--m-fg-secondary);
+}
+.m-btn.is-ghost:hover:not(:disabled) {
+  background: var(--m-bg-elevated);
+  color: var(--m-fg-primary);
+}
+
+.m-btn.is-danger {
+  background: var(--m-role-berry-bg);
+  color: var(--m-role-berry-fg);
+  border-color: var(--m-role-berry-bd);
+}
+.m-btn.is-danger:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+/* ============================================================================
+   7. SEMANTIC BADGES (6 Role Chromatics — >= 5.5:1 Contrast in Light & Dark)
+   ============================================================================ */
+.m-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--m-r-pill);
+  font-family: var(--m-font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.m-pill.is-violet { background: var(--m-role-amethyst-bg); color: var(--m-role-amethyst-fg); border-color: var(--m-role-amethyst-bd); }
+.m-pill.is-orange { background: var(--m-role-amber-bg);    color: var(--m-role-amber-fg);    border-color: var(--m-role-amber-bd); }
+.m-pill.is-teal   { background: var(--m-role-teal-bg);     color: var(--m-role-teal-fg);     border-color: var(--m-role-teal-bd); }
+.m-pill.is-berry  { background: var(--m-role-berry-bg);    color: var(--m-role-berry-fg);    border-color: var(--m-role-berry-bd); }
+.m-pill.is-gold   { background: var(--m-role-gold-bg);     color: var(--m-role-gold-fg);     border-color: var(--m-role-gold-bd); }
+.m-pill.is-slate  { background: var(--m-role-slate-bg);    color: var(--m-role-slate-fg);    border-color: var(--m-role-slate-bd); }
+
+/* ============================================================================
+   8. CHANGELOG / RELEASE NOTES / DOCS FEED (.m-changelog-*)
+      直接终结「标题+两空格+灰字裸排」程序员更新页反面教材！
+   ============================================================================ */
+.m-changelog-feed {
+  display: grid;
+  gap: var(--m-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-changelog-group {
+  display: grid;
+  gap: var(--m-space-3);
+}
+
+.m-changelog-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--m-space-3);
+  margin: var(--m-space-2) 0 0;
+}
+
+.m-changelog-item {
+  display: grid;
+  grid-template-columns: minmax(128px, 168px) minmax(0, 1fr);
+  gap: var(--m-space-2) var(--m-space-5);
+  align-items: start;
+  padding: var(--m-space-4) var(--m-space-5);
+  border-radius: var(--m-r-md);
+  background: var(--m-glass-strong);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  border: 1px solid var(--m-border);
+  transition:
+    transform var(--m-dur-fast) var(--m-ease-fluid),
+    border-color var(--m-dur-fast) ease,
+    box-shadow var(--m-dur-fast) ease;
+}
+.m-changelog-item:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--m-border-strong);
+  box-shadow: var(--m-glass-shadow);
+}
+
+.m-cl-head {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  min-width: 0;
+}
+.m-cl-title {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-h4);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  color: var(--m-fg-primary);
+}
+.m-cl-desc {
+  margin: 0;
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-body);
+  font-weight: 400;
+  line-height: var(--m-lh-body);
+  letter-spacing: var(--m-ls-body);
+  color: var(--m-fg-secondary);
+  max-width: var(--m-measure-body);
+  text-wrap: pretty;
+  line-break: strict;
+}
+
+/* Auto-upgrade legacy .announcement-* / .support-card pages to Miraduo VI v2.4 */
+html.mira-vi .announcement-page,
+html.mira-vi .community-dialog {
+  --announcement-paper: var(--m-bg-panel);
+  --announcement-ink: var(--m-fg-primary);
+  --announcement-muted: var(--m-fg-secondary);
+  --announcement-line: var(--m-border);
+  --announcement-tint: var(--m-bg-elevated);
+  --announcement-accent: var(--m-role-amethyst-fg);
+}
+html.mira-vi .announcement-copy {
+  gap: var(--m-space-4);
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-body);
+  line-height: var(--m-lh-body);
+  letter-spacing: var(--m-ls-body);
+}
+html.mira-vi .announcement-copy .announcement-changes {
+  list-style: none;
+  padding-inline-start: 0;
+  display: grid;
+  gap: var(--m-space-3);
+  width: 100%;
+}
+html.mira-vi .announcement-copy .announcement-entry {
+  display: grid;
+  grid-template-columns: minmax(124px, 164px) minmax(0, 1fr);
+  gap: var(--m-space-2) var(--m-space-5);
+  align-items: start;
+  padding: var(--m-space-4) var(--m-space-5);
+  border-radius: var(--m-r-md);
+  background: var(--m-bg-panel);
+  border: 1px solid var(--m-border);
+}
+html.mira-vi .announcement-copy .announcement-entry-title {
+  color: var(--m-fg-primary);
+  font-size: var(--m-text-h4);
+  font-weight: 700;
+  line-height: 1.44;
+  letter-spacing: -0.005em;
+}
+html.mira-vi .announcement-copy .announcement-entry p {
+  margin: 0;
+  color: var(--m-fg-secondary);
+  font-size: var(--m-text-body);
+  line-height: var(--m-lh-body);
+  letter-spacing: var(--m-ls-body);
+  max-width: var(--m-measure-body);
+}
+html.mira-vi .announcement-copy .announcement-section-label {
+  padding: 4px 12px;
+  border-radius: var(--m-r-pill);
+  background: var(--m-role-amber-bg);
+  color: var(--m-role-amber-fg);
+  border: 1px solid var(--m-role-amber-bd);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================================
+   9. FORMS, KEY-VALUE SPEC LISTS, TABLES & EMPTY STATES
+   ============================================================================ */
+.m-field {
+  display: grid;
+  gap: 6px;
+}
+.m-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--m-fg-primary);
+}
+.m-control {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: var(--m-r-sm);
+  border: 1px solid var(--m-border);
+  background: var(--m-bg-input);
+  color: var(--m-fg-primary);
+  font-family: var(--m-font-body);
+  font-size: var(--m-text-body);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  transition: border-color var(--m-dur-fast) ease, box-shadow var(--m-dur-fast) ease;
+}
+.m-control::placeholder {
+  color: var(--m-fg-muted);
+}
+.m-control:focus {
+  outline: none;
+  border-color: var(--m-focus-ring);
+  box-shadow: 0 0 0 3px rgba(255, 122, 47, 0.22);
+}
+
+.m-kv-list {
+  margin: 0;
+  display: grid;
+  border-radius: var(--m-r-md);
+  border: 1px solid var(--m-border);
+  background: var(--m-bg-panel);
+  overflow: hidden;
+}
+.m-kv-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+  gap: var(--m-space-4);
+  padding: 13px 18px;
+  align-items: baseline;
+}
+.m-kv-row + .m-kv-row {
+  border-top: 1px solid var(--m-border);
+}
+.m-kv-row dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-fg-primary);
+  letter-spacing: 0.005em;
+}
+.m-kv-row dd {
+  margin: 0;
+  font-size: var(--m-text-body);
+  line-height: var(--m-lh-body);
+  letter-spacing: var(--m-ls-body);
+  color: var(--m-fg-secondary);
+}
+
+.m-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--m-r-lg);
+  border: 1px solid var(--m-border);
+  background: var(--m-glass-strong);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+}
+.m-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.m-table th {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--m-fg-muted);
+  background: var(--m-bg-elevated);
+  border-bottom: 1px solid var(--m-border);
+  white-space: nowrap;
+}
+.m-table td {
+  padding: 13px 16px;
+  color: var(--m-fg-secondary);
+  border-bottom: 1px solid var(--m-border);
+  vertical-align: middle;
+}
+.m-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.m-table tbody tr:hover td {
+  background: var(--m-bg-elevated);
+}
+.m-table td strong {
+  color: var(--m-fg-primary);
+  font-weight: 700;
+}
+
+.m-empty {
+  padding: var(--m-space-10) var(--m-space-6);
+  border-radius: var(--m-r-lg);
+  border: 1px dashed var(--m-border-strong);
+  background: var(--m-bg-panel);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--m-space-2);
+}
+
+/* Responsive floor for all .m-* primitives */
+@media (max-width: 900px) {
+  .m-bento-grid,
+  .m-bento-grid.cols-3,
+  .m-bento-grid.cols-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .m-changelog-item,
+  html.mira-vi .announcement-copy .announcement-entry,
+  .m-kv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--m-space-2);
+    padding: var(--m-space-4);
+  }
+}

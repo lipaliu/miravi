@@ -1,0 +1,308 @@
+/* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=6 DENSITY=5 */
+/* ==========================================================================
+   miraduo v2.3 · ColorOS 17 Fluid Cloud × Amethyst Violet + Gradient Orange
+   Complementary Harmony:
+     - Primary Anchor: Deep Amethyst Violet (#54368E / #7C4FD6 / #DEC9FF)
+     - Complementary Energy: Sunset Gradient Orange (#FF5A1F -> #FF8A34 -> #FFB84D)
+   WCAG 2.2 AA+ audited across Light (凝光紫橙) & Dark (夜墨紫橙) modes.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Saira:wght@500;600;700;800&display=swap');
+
+@font-face {
+  font-family: 'Alimama ShuHeiTi';
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2'),
+       url('https://unpkg.com/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+:root[data-appearance="light"],
+:root[data-appearance="read"],
+:root.mira-vi-canvas.light {
+  color-scheme: light;
+
+  /* 1. Typography */
+  --mira-font-en: "Archivo", "Saira", "Avenir Next", -apple-system, sans-serif;
+  --mira-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
+  --m-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --m-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 2. Complementary Swatches: Amethyst Violet + Sunset Gradient Orange */
+  --m-white: #FAF8FF;
+  --m-ink: #0F0B19;
+  --m-amethyst-base: #9B85D7;
+  --m-amethyst-deep: #54368E;
+  --m-amethyst-bright: #7C4FD6;
+  --m-amethyst-glow: #DEC9FF;
+
+  --m-orange-deep: #B83D0A;
+  --m-orange-core: #FF6B2B;
+  --m-orange-mid: #FF8C38;
+  --m-orange-light: #FFB84D;
+  --m-orange-ink: #240E04;
+  --m-amber-base: #FF9A4D;
+  --m-orange-grad: linear-gradient(135deg, #FF5A1F 0%, #FF8633 52%, #FFB84D 100%);
+  --m-vo-grad: linear-gradient(120deg, #5D3AA3 0%, #8A5AF0 38%, #FF6B2B 74%, #FFB84D 100%);
+  --m-vo-rim-grad: linear-gradient(135deg, rgba(138, 90, 240, 0.56) 0%, rgba(255, 130, 46, 0.56) 100%);
+
+  /* 3. ColorOS 17 Luminous Frosted Light-Field Surfaces (紫×橙双色凝光) */
+  --m-bg-canvas: #F5F0FA;
+  --m-bg-panel: #FAF8FE;
+  --m-bg-solid: #FCFAFF;
+  --m-bg-elevated: #EFE9F8;
+  --m-bg-input: #FAF8FE;
+  --m-bg-selected: #EAE0F9;
+  --m-bg-smoked: linear-gradient(148deg, rgba(254, 252, 255, 0.80) 0%, rgba(246, 239, 254, 0.62) 55%, rgba(255, 241, 229, 0.54) 100%);
+  --m-glass-strong: linear-gradient(148deg, rgba(254, 252, 255, 0.90) 0%, rgba(244, 237, 253, 0.78) 65%, rgba(255, 240, 227, 0.72) 100%);
+  --m-glass-cloud: linear-gradient(142deg, rgba(253, 250, 255, 0.84) 0%, rgba(242, 234, 254, 0.70) 62%, rgba(255, 236, 219, 0.64) 100%);
+  --m-glass-cloud-dark: linear-gradient(142deg, rgba(34, 25, 54, 0.78) 0%, rgba(22, 16, 36, 0.84) 68%, rgba(56, 28, 18, 0.78) 100%);
+  --m-sidebar-frost: linear-gradient(180deg, rgba(251, 248, 255, 0.84) 0%, rgba(244, 237, 253, 0.78) 64%, rgba(253, 242, 234, 0.82) 100%);
+
+  /* Dual-Hue ColorOS 17 紫×渐变橙凝光底景 */
+  --m-stage-ambient:
+    radial-gradient(52% 42% at 86% 6%, rgba(255, 134, 51, 0.30) 0%, rgba(255, 184, 77, 0.14) 36%, transparent 60%),
+    radial-gradient(54% 44% at 10% 18%, rgba(138, 90, 240, 0.30) 0%, transparent 56%),
+    radial-gradient(48% 40% at 78% 72%, rgba(155, 114, 242, 0.22) 0%, transparent 56%),
+    radial-gradient(46% 38% at 18% 88%, rgba(255, 114, 46, 0.24) 0%, transparent 56%),
+    linear-gradient(155deg, #F7F2FC 0%, #EFE9FA 48%, #FAF2EC 100%);
+
+  /* Frosted Glass Borders, Blur & Complementary Rim Refraction */
+  --m-border: rgba(84, 54, 142, 0.13);
+  --m-border-strong: rgba(255, 118, 46, 0.30);
+  --m-rim-top: rgba(255, 254, 255, 0.96);
+  --m-rim-bottom: rgba(255, 134, 51, 0.34);
+  --m-divider: linear-gradient(90deg, transparent, rgba(138, 90, 240, 0.20) 24%, rgba(255, 122, 46, 0.26) 76%, transparent);
+  --m-glass-blur: blur(30px) saturate(185%) brightness(1.03);
+  --m-glass-shadow:
+    0 20px 48px -24px rgba(54, 28, 96, 0.20),
+    0 6px 22px -12px rgba(255, 114, 46, 0.14),
+    inset 0 1px 0 var(--m-rim-top),
+    inset 0 -1px 0 var(--m-rim-bottom);
+
+  /* Ink Hierarchy (WCAG AA+ >= 4.5:1) */
+  --m-fg-primary: #1F192B;
+  --m-fg-secondary: #4D455E;
+  --m-fg-muted: #665D78;
+  --m-fg-on-media: #FAF8FF;
+  --m-fg-on-media-sub: #E8E0F5;
+
+  /* Actions: Deep Amethyst & Complementary Gradient Orange */
+  --m-cta-bg: linear-gradient(135deg, #54368E 0%, #7C4FD6 100%);
+  --m-cta-orange-bg: linear-gradient(135deg, #FF7426 0%, #FF9640 56%, #FFC062 100%);
+  --m-cta-orange-fg: #240E04;
+  --m-cta-solid: #54368E;
+  --m-cta-fg: #FAF8FF;
+  --m-cta-shadow:
+    0 12px 28px -10px rgba(84, 54, 142, 0.48),
+    inset 0 1px 0 rgba(250, 248, 255, 0.38);
+  --m-cta-orange-shadow:
+    0 12px 28px -10px rgba(255, 102, 34, 0.56),
+    inset 0 1px 0 rgba(255, 247, 232, 0.65);
+  --m-btn-secondary-bg: rgba(253, 251, 255, 0.78);
+  --m-btn-secondary-fg: #1F192B;
+  --m-focus-ring: #FF7A2F;
+
+  /* 4 Chromatic Roles (Reading surface, >= 5.5:1 contrast) */
+  --m-role-amethyst-fg: #4D3082;
+  --m-role-amethyst-bg: #ECE3FA;
+  --m-role-amethyst-bd: rgba(84, 54, 142, 0.25);
+  --m-role-amber-fg: #A83708;
+  --m-role-amber-bg: #FFEEDF;
+  --m-role-amber-bd: rgba(255, 118, 46, 0.34);
+  --m-role-teal-fg: #165954;
+  --m-role-teal-bg: #E5F5F2;
+  --m-role-teal-bd: rgba(25, 94, 89, 0.24);
+  --m-role-berry-fg: #942D4E;
+  --m-role-berry-bg: #FCE9EF;
+  --m-role-berry-bd: rgba(153, 51, 83, 0.24);
+  --m-role-slate-fg: #3B4966;
+  --m-role-slate-bg: #E7ECF7;
+  --m-role-slate-bd: rgba(59, 73, 102, 0.22);
+  --m-role-gold-fg: #8C4A08;
+  --m-role-gold-bg: #FDF2DC;
+  --m-role-gold-bd: rgba(180, 108, 18, 0.28);
+
+  /* ColorOS 17 Concentric Geometry & Aurora Spring Motion */
+  --m-radius-input: 14px;
+  --m-radius-card: 22px;
+  --m-radius-panel: 28px;
+  --m-radius-cloud: 30px;
+  --m-radius-pill: 9999px;
+  --m-ease-fluid: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --m-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-press-scale: 0.968;
+
+  /* Shared --duo-* tokens mapped to Luminous Amethyst × Gradient Orange */
+  --duo-paper: #FAF8FE;
+  --duo-canvas: #F5F0FA;
+  --duo-raised: #FCFAFF;
+  --duo-quiet: #EFE9F8;
+  --duo-inset: #F7F2FC;
+  --duo-text: #1F192B;
+  --duo-sub: #4D455E;
+  --duo-line: #DDD2EE;
+  --duo-edge: #A192BD;
+  --duo-accent: #54368E;
+  --duo-on-accent: #FAF8FF;
+  --duo-selected: #EAE0F9;
+  --duo-selected-text: #462A78;
+  --duo-rose: #A83708;
+  --duo-hero-wash: #EFE7FA;
+  --duo-glass: rgb(32 25 50 / 80%);
+  --duo-glass-text: #FAF8FF;
+  --duo-focus: #FF7A2F;
+  --duo-error: #942D4E;
+  --duo-scene-auto: #E5D6F4;
+  --duo-nav-shadow: 0 12px 36px rgba(46, 24, 84, 0.12);
+  --duo-success: #165954;
+  --duo-attention: #A83708;
+  --duo-symbol-ink: #38274A;
+}
+
+:root[data-appearance="dark"],
+:root[data-appearance="media"],
+:root.mira-vi-canvas.dark,
+:root.dark[data-theme-scope="canvas"] {
+  color-scheme: dark;
+
+  /* ColorOS 17 Night-Ink Smoked Violet × Molten Sunset Orange */
+  --m-bg-canvas: #0D0B14;
+  --m-bg-panel: #171324;
+  --m-bg-solid: #1B172A;
+  --m-bg-elevated: #241F36;
+  --m-bg-input: #130F1E;
+  --m-bg-selected: #43305E;
+  --m-bg-smoked: linear-gradient(148deg, rgba(48, 38, 74, 0.60) 0%, rgba(23, 18, 36, 0.78) 64%, rgba(56, 28, 18, 0.64) 100%);
+  --m-glass-strong: linear-gradient(148deg, rgba(54, 42, 82, 0.76) 0%, rgba(22, 18, 35, 0.88) 68%, rgba(62, 31, 18, 0.76) 100%);
+  --m-glass-cloud: linear-gradient(142deg, rgba(46, 36, 72, 0.76) 0%, rgba(19, 15, 31, 0.86) 66%, rgba(58, 28, 16, 0.76) 100%);
+  --m-glass-cloud-dark: linear-gradient(142deg, rgba(46, 36, 72, 0.82) 0%, rgba(19, 15, 31, 0.90) 68%, rgba(58, 28, 16, 0.80) 100%);
+  --m-sidebar-frost: linear-gradient(180deg, rgba(28, 22, 44, 0.86) 0%, rgba(18, 14, 30, 0.88) 72%, rgba(36, 20, 18, 0.86) 100%);
+
+  --m-stage-ambient:
+    radial-gradient(50% 40% at 84% 8%, rgba(255, 118, 46, 0.24) 0%, rgba(255, 178, 72, 0.08) 38%, transparent 58%),
+    radial-gradient(52% 42% at 12% 20%, rgba(138, 90, 240, 0.26) 0%, transparent 56%),
+    radial-gradient(46% 38% at 22% 86%, rgba(255, 108, 38, 0.18) 0%, transparent 54%),
+    linear-gradient(160deg, #0D0B14 0%, #151024 52%, #130D14 100%);
+
+  --m-border: rgba(246, 242, 255, 0.12);
+  --m-border-strong: rgba(255, 146, 68, 0.34);
+  --m-rim-top: rgba(235, 222, 255, 0.28);
+  --m-rim-bottom: rgba(255, 140, 56, 0.36);
+  --m-divider: linear-gradient(90deg, transparent, rgba(222, 201, 255, 0.20) 24%, rgba(255, 146, 68, 0.30) 76%, transparent);
+  --m-glass-blur: blur(32px) saturate(180%);
+  --m-glass-shadow:
+    0 24px 56px -22px rgba(4, 2, 10, 0.86),
+    0 8px 24px -14px rgba(255, 114, 46, 0.22),
+    inset 0 1px 0 var(--m-rim-top),
+    inset 0 -1px 0 var(--m-rim-bottom);
+
+  --m-fg-primary: #FAF8FF;
+  --m-fg-secondary: #E2DAF0;
+  --m-fg-muted: #A99DBF;
+
+  --m-cta-bg: linear-gradient(135deg, #DEC9FF 0%, #D1B6FF 55%, #FFC480 100%);
+  --m-cta-orange-bg: linear-gradient(135deg, #FF7426 0%, #FF9640 54%, #FFC56E 100%);
+  --m-cta-orange-fg: #240E04;
+  --m-cta-solid: #D8C1FF;
+  --m-cta-fg: #24143B;
+  --m-cta-shadow:
+    inset 0 1px 0 rgba(255, 252, 255, 0.72),
+    0 12px 28px -10px rgba(212, 184, 255, 0.42),
+    0 6px 18px -8px rgba(255, 140, 56, 0.34);
+  --m-cta-orange-shadow:
+    0 12px 30px -10px rgba(255, 116, 38, 0.62),
+    inset 0 1px 0 rgba(255, 248, 232, 0.72);
+  --m-btn-secondary-bg: rgba(38, 31, 56, 0.76);
+  --m-btn-secondary-fg: #FAF8FF;
+  --m-focus-ring: #FFA45C;
+
+  --m-role-amethyst-fg: #E4D2FF;
+  --m-role-amethyst-bg: #43305E;
+  --m-role-amethyst-bd: rgba(219, 196, 255, 0.36);
+  --m-role-amber-fg: #FFB973;
+  --m-role-amber-bg: #472916;
+  --m-role-amber-bd: rgba(255, 148, 72, 0.42);
+  --m-role-teal-fg: #9BE8DC;
+  --m-role-teal-bg: #1D3735;
+  --m-role-teal-bd: rgba(155, 232, 220, 0.34);
+  --m-role-berry-fg: #FFA4BD;
+  --m-role-berry-bg: #462230;
+  --m-role-berry-bd: rgba(255, 164, 189, 0.34);
+  --m-role-slate-fg: #C5D4F5;
+  --m-role-slate-bg: #232B40;
+  --m-role-slate-bd: rgba(173, 194, 240, 0.30);
+  --m-role-gold-fg: #FFD17A;
+  --m-role-gold-bg: #423015;
+  --m-role-gold-bd: rgba(255, 200, 96, 0.36);
+
+  --duo-paper: #171324;
+  --duo-canvas: #0D0B14;
+  --duo-raised: #241F36;
+  --duo-quiet: #2F2745;
+  --duo-inset: #1D182D;
+  --duo-text: #FAF8FF;
+  --duo-sub: #E2DAF0;
+  --duo-line: #453A5E;
+  --duo-edge: #8676A3;
+  --duo-accent: #DBC4FF;
+  --duo-on-accent: #24143B;
+  --duo-selected: #43305E;
+  --duo-selected-text: #F0E2FF;
+  --duo-rose: #FFB973;
+  --duo-hero-wash: #2B203D;
+  --duo-glass: rgb(36 28 54 / 86%);
+  --duo-glass-text: #FAF8FF;
+  --duo-focus: #FFA45C;
+  --duo-error: #FFA4BD;
+  --duo-scene-auto: #322546;
+  --duo-nav-shadow: 0 10px 30px rgba(6, 4, 14, 0.58);
+  --duo-success: #9BE8DC;
+  --duo-attention: #FFB973;
+  --duo-symbol-ink: #F1D9EC;
+}
+
+:root {
+  --duo-media: #0D0B14;
+  --duo-on-media: #FAF8FF;
+  --duo-muted-on-media: #E2DAF0;
+  --duo-cold-white: #FAF8FF;
+  --duo-amethyst: #9B85D7;
+  --duo-amber: #FF9A4D;
+  --duo-font: var(--m-font-sans);
+
+  --duo-bg: var(--duo-canvas);
+  --duo-panel: var(--duo-raised);
+  --duo-action: var(--duo-accent);
+  --md-text: var(--duo-text);
+
+  --md-soft-surface: var(--duo-quiet);
+  --md-chocolate: var(--duo-text);
+  --md-rose: var(--duo-focus);
+  --md-deep-rose: var(--duo-accent);
+  --md-rose-tint: var(--duo-selected);
+  --md-canvas: var(--duo-canvas);
+  --md-surface: var(--duo-raised);
+  --md-paper: var(--duo-paper);
+  --md-muted: var(--duo-sub);
+  --md-line: var(--duo-line);
+  --md-border: var(--duo-line);
+  --md-action-primary: var(--duo-accent);
+  --md-selected: var(--duo-selected);
+  --md-info: var(--duo-accent);
+  --md-warning: var(--duo-attention);
+  --md-error: var(--duo-error);
+  --md-success: var(--duo-success);
+  --md-font: var(--duo-font);
+  --md-radius-control: 14px;
+  --md-radius-panel: 24px;
+  --md-radius-input: 14px;
+  --md-radius-button: 999px;
+  --md-radius-card: 22px;
+  --md-space-unit: 4px;
+  --md-control-height: 44px;
+  --md-motion-fast: 90ms;
+  --md-motion-normal: 280ms;
+}

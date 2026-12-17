@@ -1,0 +1,479 @@
+/* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
+@import url("./palette.css?v=20261217-vo8");
+@import url("./miraduo-vi.css?v=20261217-vo8");
+@import url("./design-system.css?v=20261217-vo8");
+
+html.mira-vi,
+html.mira-vi body {
+  --ink: var(--md-chocolate);
+  --muted: var(--md-muted);
+  --hair: var(--md-border);
+  --soft-bg: var(--md-soft-surface);
+  --surface-tint: var(--md-surface);
+  --accent: var(--md-action-primary);
+  --mira-ink: var(--md-chocolate);
+  --mira-muted: var(--md-muted);
+  --mira-purple: var(--md-action-primary);
+  --mira-line: var(--md-border);
+  --mira-lilac: var(--md-selected);
+  --mira-wash: var(--md-canvas);
+  --mira-font: var(--md-font);
+  --serif: var(--md-font);
+  overflow-x: clip;
+}
+
+html.mira-vi body:not(.mira-cover-page) {
+  background-color: var(--m-bg-canvas);
+  background-image: var(--m-stage-ambient);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--m-fg-primary);
+  font: 400 15.5px/1.6 var(--md-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mira-vi :where(button, input, select, textarea) {
+  font-family: var(--md-font);
+}
+
+.mira-vi body :where(h1, h2, h3, h4, .creation-greeting, .workspace-studio-title, #login-title) {
+  font-family: var(--mira-font-display, var(--md-font));
+  overflow-wrap: anywhere;
+}
+
+.mira-vi body:not(.mira-pika-page) :is(main, .production-intro, .page-header) h1 {
+  color: var(--md-chocolate);
+  font-family: var(--mira-font-display, var(--md-font));
+  font-size: clamp(26px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.mira-vi body :focus-visible {
+  outline: 2px solid var(--m-focus-ring);
+  outline-offset: 3px;
+}
+
+/* ColorOS 17 Frosted Glass Sidebar Rail */
+.mira-vi .workspace-sidebar,
+.mira-vi .shell > .rail {
+  background: var(--m-sidebar-frost);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  color: var(--m-fg-primary);
+  border-color: var(--m-border);
+  box-shadow: inset -1px 0 0 var(--m-rim-top), 10px 0 36px -18px rgba(42, 24, 78, 0.16);
+  font-family: var(--md-font);
+}
+
+.mira-vi body .workspace-brand {
+  padding: 22px 24px 18px;
+}
+
+.mira-vi body .workspace-brand img,
+.mira-vi .rail .mark img {
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+:root:is([data-appearance="dark"], [data-appearance="media"]) .workspace-brand img,
+:root:is([data-appearance="dark"], [data-appearance="media"]) .creation-welcome img,
+:root:is([data-appearance="dark"], [data-appearance="media"]) .login-modal-brand {
+  filter: brightness(0) invert(1);
+}
+
+.mira-vi body .workspace-sidebar :is(.workspace-nav a, .workspace-settings summary) {
+  color: var(--m-fg-secondary);
+  border-radius: 16px;
+  font: 600 14px/1.35 var(--md-font);
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 0.2s var(--m-ease-settle), border-color 0.2s ease, color 0.2s ease, transform 0.22s var(--m-ease-fluid), box-shadow 0.22s ease;
+}
+
+.mira-vi body .workspace-sidebar a:active {
+  transform: scale(var(--m-press-scale));
+}
+
+/* Hover state: subtle translucent frosted glass highlight (NOT heavy solid active pill!) */
+.mira-vi body .workspace-sidebar .workspace-nav a:is(:hover, :focus-visible) {
+  color: var(--m-fg-primary);
+  background: var(--m-bg-elevated);
+  border-color: var(--m-border);
+  transform: translateX(2px);
+}
+
+/* Sole Primary Active Nav Pill -> Complementary Sunset Gradient Orange! */
+.mira-vi body .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) {
+  color: var(--m-cta-orange-fg);
+  background: var(--m-cta-orange-bg);
+  border-color: transparent;
+  box-shadow: var(--m-cta-orange-shadow);
+  font-weight: 800;
+}
+
+/* Secondary Admin / Submenu links: stay lightweight transparent tree items unless truly active */
+.mira-vi body .workspace-sidebar .workspace-billing-menu a,
+.mira-vi body .workspace-sidebar .workspace-settings a {
+  min-height: 36px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--m-fg-muted);
+  background: transparent;
+  border: 1px solid transparent;
+}
+.mira-vi body .workspace-sidebar .workspace-billing-menu a:is(:hover, :focus-visible),
+.mira-vi body .workspace-sidebar .workspace-settings a:is(:hover, :focus-visible) {
+  color: var(--m-fg-primary);
+  background: var(--m-bg-elevated);
+  border-color: var(--m-border);
+}
+.mira-vi body .workspace-sidebar .workspace-billing-menu a[aria-current="page"],
+.mira-vi body .workspace-sidebar .workspace-settings a[aria-current="page"] {
+  color: var(--m-role-amber-fg);
+  background: var(--m-role-amber-bg);
+  border-color: var(--m-role-amber-bd);
+  font-weight: 700;
+}
+
+/* ColorOS 17 Differentiated Semantic Squircle Icon Badges per Module */
+.mira-vi .workspace-sidebar .vi-nav-icon {
+  height: 28px;
+  width: 28px;
+  padding: 5px;
+  flex: 0 0 28px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  transition: transform 0.24s var(--m-ease-fluid), background-color 0.2s ease, color 0.2s ease;
+}
+.mira-vi .workspace-sidebar a:hover .vi-nav-icon,
+.mira-vi .workspace-sidebar summary:hover .vi-nav-icon {
+  transform: scale(1.08);
+}
+
+/* Distinct functional color coding across the 4 official modules + workspace tools:
+   01) AI 电商视觉 (批量出图) -> Amethyst Violet
+   02) AI 短视频带货 (制片中心) -> Sunset Orange
+   03) AI 颜值变现 (惊艳 Agent) -> Coral Berry
+   04) AI 短剧带货 (微短剧工坊 Beta) -> Warm Amber Gold
+   05) 自由创作 -> Luminous Violet
+   06) 资产与主体 -> Teal Mint
+   07) 后台配置 -> Cool Silver-Slate (Admin)
+   08) 积分与计费 -> Warm Amber Gold (Billing) */
+.mira-vi .workspace-sidebar .sb-item-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.25;
+}
+.mira-vi .workspace-sidebar .sb-item-copy strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mira-vi .workspace-sidebar .sb-item-copy small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--m-fg-muted);
+  white-space: nowrap;
+}
+.mira-vi .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) .sb-item-copy small {
+  color: var(--m-cta-orange-fg);
+  opacity: 0.78;
+}
+.mira-vi .workspace-sidebar .sb-beta-pill {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--m-role-gold-bg);
+  color: var(--m-role-gold-fg);
+  border: 1px solid var(--m-role-gold-bd);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.mira-vi .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) .sb-beta-pill {
+  background: rgba(36, 14, 4, 0.16);
+  color: var(--m-cta-orange-fg);
+  border-color: rgba(36, 14, 4, 0.22);
+}
+
+.mira-vi .workspace-sidebar [data-workspace-page="ecommerce-vision"] .vi-nav-icon,
+.mira-vi .workspace-sidebar [data-workspace-page="create"] .vi-nav-icon {
+  background: var(--m-role-amethyst-bg);
+  color: var(--m-role-amethyst-fg);
+  border-color: var(--m-role-amethyst-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="shortvideo-hub"] .vi-nav-icon,
+.mira-vi .workspace-sidebar [data-workspace-page="talking-workflow"] .vi-nav-icon {
+  background: var(--m-role-amber-bg);
+  color: var(--m-role-amber-fg);
+  border-color: var(--m-role-amber-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="beauty-agent"] .vi-nav-icon,
+.mira-vi .workspace-sidebar [data-workspace-page="viral-library"] .vi-nav-icon {
+  background: var(--m-role-berry-bg);
+  color: var(--m-role-berry-fg);
+  border-color: var(--m-role-berry-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="drama-studio"] .vi-nav-icon {
+  background: var(--m-role-gold-bg);
+  color: var(--m-role-gold-fg);
+  border-color: var(--m-role-gold-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="free-creation"] .vi-nav-icon {
+  background: var(--m-role-amethyst-bg);
+  color: var(--m-role-amethyst-fg);
+  border-color: var(--m-role-amethyst-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="assets"] .vi-nav-icon {
+  background: var(--m-role-teal-bg);
+  color: var(--m-role-teal-fg);
+  border-color: var(--m-role-teal-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="settings"] .vi-nav-icon {
+  background: var(--m-role-slate-bg);
+  color: var(--m-role-slate-fg);
+  border-color: var(--m-role-slate-bd);
+}
+.mira-vi .workspace-sidebar [data-workspace-page="billing-hub"] .vi-nav-icon {
+  background: var(--m-role-gold-bg);
+  color: var(--m-role-gold-fg);
+  border-color: var(--m-role-gold-bd);
+}
+
+/* When a top-level item is active on the Sunset Orange Pill, give its icon a crisp translucent badge */
+.mira-vi .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) .vi-nav-icon {
+  background: rgba(36, 14, 4, 0.14);
+  color: var(--m-cta-orange-fg);
+  border-color: rgba(36, 14, 4, 0.18);
+}
+
+/* Section Labels with Color Indicators (Workspace vs Admin Separation) */
+.mira-vi .workspace-sidebar .workspace-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--m-fg-muted);
+  margin: 14px 4px 8px;
+}
+.mira-vi .workspace-sidebar .workspace-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--m-orange-grad);
+  flex-shrink: 0;
+}
+.mira-vi .workspace-sidebar [data-admin-only] .workspace-label::before {
+  background: var(--m-role-slate-fg);
+}
+
+/* Frosted Group Container for Studio Recents (对话 / 画布) & Admin Section */
+.mira-vi .workspace-sidebar .studio-recents {
+  margin-top: 12px;
+  padding: 10px 10px 8px;
+  border-radius: 18px;
+  background: rgba(138, 90, 240, 0.05);
+  border: 1px solid var(--m-border);
+}
+.mira-vi .workspace-sidebar [data-admin-only] {
+  margin-top: 14px;
+  padding: 6px 8px 10px;
+  border-radius: 18px;
+  background: rgba(59, 73, 102, 0.06);
+  border: 1px solid var(--m-border);
+}
+:root:is([data-appearance="dark"], [data-appearance="media"]) .mira-vi .workspace-sidebar .studio-recents {
+  background: rgba(255, 255, 255, 0.03);
+}
+:root:is([data-appearance="dark"], [data-appearance="media"]) .mira-vi .workspace-sidebar [data-admin-only] {
+  background: rgba(197, 212, 245, 0.035);
+}
+
+/* Distinct Glass Action Buttons (+) for 对话 / 画布 — never look like active purple pills! */
+.mira-vi .workspace-sidebar .studio-recents-tool {
+  border-radius: 10px;
+  border: 1px solid var(--m-border);
+  background: var(--m-btn-secondary-bg);
+  color: var(--m-fg-secondary);
+  transition: transform 0.24s var(--m-ease-fluid), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.mira-vi .workspace-sidebar .studio-recents-tool:hover {
+  background: var(--m-role-amber-bg);
+  color: var(--m-role-amber-fg);
+  border-color: var(--m-role-amber-bd);
+}
+.mira-vi .workspace-sidebar .studio-recents-tool:hover svg {
+  transform: rotate(90deg);
+}
+.mira-vi .workspace-sidebar .studio-recents-tool svg {
+  transition: transform 0.26s var(--m-ease-fluid);
+}
+
+/* Admin Billing Disclosure Summary: clean neutral default, warm gold tint on hover/open */
+.mira-vi body .workspace-sidebar .workspace-billing > summary {
+  color: var(--m-fg-secondary);
+  background: transparent;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.mira-vi body .workspace-sidebar .workspace-billing > summary:hover {
+  background: var(--m-bg-elevated);
+  color: var(--m-fg-primary);
+  border-color: var(--m-border);
+}
+.mira-vi body .workspace-sidebar .workspace-billing[open] > summary {
+  background: var(--m-role-gold-bg);
+  color: var(--m-role-gold-fg);
+  border-color: var(--m-role-gold-bd);
+}
+.mira-vi body .workspace-sidebar .workspace-billing-tools > summary {
+  color: var(--m-fg-muted);
+  background: transparent;
+  border-radius: 10px;
+}
+.mira-vi body .workspace-sidebar .workspace-billing-tools > summary:hover {
+  background: var(--m-bg-elevated);
+  color: var(--m-fg-primary);
+}
+.mira-vi body .workspace-sidebar .workspace-billing-menu {
+  border-left: 1px solid var(--m-border);
+}
+
+.mira-vi .workspace-sidebar :is(.workspace-label, .workspace-foot, .workspace-user small) {
+  color: var(--m-fg-muted);
+  font-family: var(--md-font);
+}
+
+.mira-vi body :is(.viral-main, .creation-records-main, .creation-page, .production-main, .tc-page, .usage-page, .al-page, .personal-library-main) {
+  color: var(--m-fg-primary);
+}
+
+.mira-vi :is(.viral-heading, .records-heading, .usage-heading, .tc-heading, .production-intro, .asset-heading, .creation-header) :is(p, small) {
+  color: var(--m-fg-muted);
+}
+
+/* ColorOS 17 Frosted Surfaces across workspace cards & composer */
+.mira-vi body :is(.viral-card, .auth-card, .lipstick-panel, .asset-entry, .tc-panel, .usage-report-section, .settings-card, .flow-card, .al-card, .card, .surface, .reference-tile, .creation-composer) {
+  background: var(--m-bg-smoked);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  color: var(--m-fg-primary);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-glass-shadow);
+  border-radius: var(--m-radius-panel);
+}
+
+.mira-vi body :is(dialog, .config-panel, .workspace-user-menu, .select-menu) {
+  color: var(--m-fg-primary);
+  background: var(--m-glass-strong);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  border: 1px solid var(--m-border-strong);
+  box-shadow: var(--m-glass-shadow);
+  border-radius: var(--m-radius-panel);
+}
+
+.mira-vi body dialog::backdrop {
+  background: rgba(14, 12, 21, 0.48);
+  backdrop-filter: blur(8px);
+}
+
+.mira-vi body :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], input[type="url"], textarea, select) {
+  color: var(--m-fg-primary);
+  background-color: var(--m-bg-input);
+  border: 1px solid var(--m-border-strong);
+  border-radius: var(--m-radius-input);
+  font-family: var(--md-font);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mira-vi body input[type="search"] {
+  border-radius: var(--m-radius-pill);
+}
+
+.mira-vi body :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], input[type="url"], textarea, select):focus {
+  border-color: var(--m-focus-ring);
+  box-shadow: 0 0 0 3px rgba(155, 133, 215, 0.24);
+}
+
+.mira-vi body :is(input, textarea)::placeholder {
+  color: var(--m-fg-muted);
+  opacity: 1;
+}
+
+.mira-vi body :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--md-action-primary);
+}
+
+.mira-vi body :is(.primary, .viral-primary, .account-primary, .tc-primary, .usage-primary, .creation-submit, #lip-generate, #login-submit, [data-vi-primary], #runs-search-submit) {
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  border: 0;
+  border-radius: var(--m-radius-pill);
+  box-shadow: var(--m-cta-shadow);
+  font-family: var(--md-font);
+  font-weight: 600;
+  min-height: 44px;
+  transition: transform 0.22s var(--m-ease-fluid), filter 0.18s ease, box-shadow 0.22s ease;
+}
+
+.mira-vi body :is(.primary, .viral-primary, .account-primary, .tc-primary, .usage-primary, .creation-submit, #lip-generate, #login-submit, [data-vi-primary], #runs-search-submit):hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.mira-vi body :is(.primary, .viral-primary, .account-primary, .tc-primary, .usage-primary, .creation-submit, #lip-generate, #login-submit, [data-vi-primary], #runs-search-submit):active:not(:disabled) {
+  transform: scale(var(--m-press-scale));
+}
+
+.mira-vi body :is(button.secondary, .secondary-button, .tc-tabs button, .viral-tabs button, .usage-button, #runs-refresh, .runs-pagination button) {
+  border: 1px solid var(--m-border-strong);
+  border-radius: var(--m-radius-pill);
+  color: var(--m-btn-secondary-fg);
+  background: var(--m-btn-secondary-bg);
+  min-height: 44px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.14s var(--m-ease-fluid);
+}
+
+.mira-vi .workspace-studio-header {
+  background: var(--m-glass-cloud);
+  backdrop-filter: var(--m-glass-blur);
+  -webkit-backdrop-filter: var(--m-glass-blur);
+  border-bottom: 1px solid var(--m-border);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mira-vi .workspace-sidebar,
+  .mira-vi .shell > .rail,
+  .mira-vi body :is(.viral-card, .auth-card, .lipstick-panel, .asset-entry, .tc-panel, .usage-report-section, .settings-card, .flow-card, .al-card, .card, .surface, .reference-tile, .creation-composer),
+  .mira-vi body :is(dialog, .config-panel, .workspace-user-menu, .select-menu),
+  .mira-vi .workspace-studio-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--m-bg-panel);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

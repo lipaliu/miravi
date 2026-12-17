@@ -1,0 +1,559 @@
+<!doctype html>
+<html class="mira-vi" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>miraduo · 网页端 VI 设计系统与工程标准 v2.4</title>
+{% include "miraduo_brand_head.html" %}
+<link rel="stylesheet" href="/static/miraduo/v2/design-system-portal.css?v=20261217-vo9">
+<script src="/static/announcement-content.js?v=20261217-vo9" defer></script>
+</head>
+<body class="m-ds-page">
+
+<header class="m-ds-topbar" aria-label="VI 规范顶部导航">
+  <div class="m-ds-topbar-left">
+    <a class="m-ds-brand" href="/" aria-label="miraduo 首页">
+      <img src="/static/miraduo/v2/wordmark.png" alt="miraduo">
+    </a>
+    <span class="m-pill is-orange">VI v2.4</span>
+  </div>
+
+  <nav class="m-ds-nav" aria-label="规范目录">
+    <a href="#sec-logo">品牌标志</a>
+    <a href="#sec-color">色彩对比</a>
+    <a href="#sec-type">字体字距</a>
+    <a href="#sec-space">间距圆角</a>
+    <a href="#sec-changelog">更新页对比</a>
+    <a href="#sec-components">标准组件</a>
+    <a href="#sec-ai-kit">AI 规则</a>
+  </nav>
+
+  <div class="m-ds-topbar-right">
+    <button type="button" class="m-btn is-secondary" data-miraduo-theme-toggle="1">
+      <span class="cos-theme-dot" aria-hidden="true"></span>
+      <span data-theme-label>夜墨紫橙</span>
+    </button>
+    <a class="m-btn is-ghost" href="/">官网</a>
+    <a class="m-btn is-primary" href="/free-creation">进入工作台</a>
+  </div>
+</header>
+
+<main class="m-page">
+  <!-- HERO SUMMARY -->
+  <section class="m-ds-hero" aria-label="设计系统总览">
+    <div class="m-ds-hero-meta">
+      <span class="m-pill is-violet">Single Source of Truth</span>
+      <span class="m-pill is-teal">WCAG 2.2 AA+ · 22/22 达标</span>
+      <span class="m-pill is-gold">工程师 &amp; AI 双端可执行标准</span>
+    </div>
+    <h1 class="m-type-h1">Miraduo 网页端完整 VI 设计系统（v2.4）</h1>
+    <p class="m-type-lead">
+      把字体家族、9 级字号与行高、字间距、中文防孤字行宽、紫橙凝光双色体系、6 大模块色标、间距圆角及所有高频页面组件写成硬性 CSS 与机器可读规范。无论是工程师新建设置/公告/反馈页，还是 AI 编程工具生成新模块，只需引入 <code class="m-type-code">site.css</code> 与 <code class="m-type-code">MIRADUO_UI_RULES.md</code>，绝不再出现“标题+两空格+灰字裸排”的失控界面。
+    </p>
+    <div class="m-ds-hero-actions">
+      <a class="m-btn is-primary" href="#sec-changelog">查看 13 条更新动态 1:1 重做对比 ↓</a>
+      <button type="button" class="m-btn is-violet" id="ds-copy-ai-prompt">一键复制 AI 编程硬规则</button>
+      <a class="m-btn is-secondary" href="#sec-type">直接查阅字体与字间距表</a>
+    </div>
+  </section>
+
+  <!-- 1. LOGO & SAFE ZONE -->
+  <section class="m-section" id="sec-logo" aria-label="品牌标志规范">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">01 · BRAND IDENTITY</p>
+        <h2 class="m-type-h2">品牌标志与安全留白规范</h2>
+      </div>
+      <span class="m-type-caption">沿用 miraduo 原版小写字标，禁止替换字体或拉扯比例</span>
+    </div>
+    <div class="m-bento-grid">
+      <div class="m-card">
+        <div class="m-ds-logo-stage is-light">
+          <img src="/static/miraduo/v2/wordmark.png" alt="miraduo 浅底标志">
+          <span class="m-ds-logo-note">凝光紫橙底 · 原色深紫墨</span>
+        </div>
+        <dl class="m-kv-list" style="margin-top:14px;">
+          <div class="m-kv-row"><dt>最小展示高度</dt><dd class="m-tnum">顶栏 22px · 页脚 24px · 移动端绝不低于 20px</dd></div>
+          <div class="m-kv-row"><dt>四周安全留白</dt><dd class="m-tnum">&ge; 0.5× 字标高度（如 24px 字标四周留白 &ge; 12px）</dd></div>
+        </dl>
+      </div>
+      <div class="m-card">
+        <div class="m-ds-logo-stage is-dark">
+          <img src="/static/miraduo/v2/wordmark.png" alt="miraduo 深底反白标志">
+          <span class="m-ds-logo-note">夜墨紫橙 / 视频底 · 纯净反白</span>
+        </div>
+        <dl class="m-kv-list" style="margin-top:14px;">
+          <div class="m-kv-row"><dt>深底反白规则</dt><dd><code class="m-type-code">filter: brightness(0) invert(1)</code></dd></div>
+          <div class="m-kv-row"><dt>严禁行为</dt><dd>不得改全大写 MIRADUO、不得加厚重霓虹发光或粗黑描边</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COLOR SYSTEM -->
+  <section class="m-section" id="sec-color" aria-label="色彩系统规范">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">02 · COLOR &amp; CONTRAST</p>
+        <h2 class="m-type-h2">紫晶 × 落日渐变橙补色与六色模块语义（点击复制变量）</h2>
+      </div>
+      <span class="m-type-caption">所有文本对比度 &ge; 4.5:1，按钮 &ge; 6.8:1，深浅双模式自动切换</span>
+    </div>
+
+    <div class="m-ds-swatch-grid">
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-bg-canvas)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-bg-canvas);color:var(--m-fg-primary);">Canvas</span>
+        <span class="m-ds-swatch-info"><strong>画布底色</strong><code>--m-bg-canvas (#F5F0FA / #0D0B14)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-bg-panel)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-bg-panel);color:var(--m-fg-primary);">Panel</span>
+        <span class="m-ds-swatch-info"><strong>卡片面板层</strong><code>--m-bg-panel (#FAF8FE / #171324)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-fg-primary)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-fg-primary);color:var(--m-bg-canvas);">15.2:1</span>
+        <span class="m-ds-swatch-info"><strong>主文字 Primary</strong><code>--m-fg-primary (#1F192B / #FAF8FF)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-fg-secondary)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-fg-secondary);color:var(--m-bg-canvas);">8.0:1</span>
+        <span class="m-ds-swatch-info"><strong>正文次字 Secondary</strong><code>--m-fg-secondary (#4D455E / #E2DAF0)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-cta-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-cta-bg);color:var(--m-cta-fg);">Amethyst</span>
+        <span class="m-ds-swatch-info"><strong>紫晶主锚点（01 电商视觉）</strong><code>--m-cta-bg (#54368E → #7C4FD6)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-cta-orange-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-cta-orange-bg);color:var(--m-cta-orange-fg);">Sunset Orange</span>
+        <span class="m-ds-swatch-info"><strong>落日渐变橙（唯一主行动 CTA）</strong><code>--m-cta-orange-bg (#FF7426 → #FFC062)</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-role-berry-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-role-berry-bg);color:var(--m-role-berry-fg);">Berry</span>
+        <span class="m-ds-swatch-info"><strong>莓粉（03 颜值变现 / 警示）</strong><code>--m-role-berry-bg / -fg</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-role-gold-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-role-gold-bg);color:var(--m-role-gold-fg);">Gold</span>
+        <span class="m-ds-swatch-info"><strong>暖金（04 微短剧 Beta / 计费）</strong><code>--m-role-gold-bg / -fg</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-role-teal-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-role-teal-bg);color:var(--m-role-teal-fg);">Teal</span>
+        <span class="m-ds-swatch-info"><strong>烟青（资产主体 / 成功态）</strong><code>--m-role-teal-bg / -fg</code></span>
+      </button>
+      <button type="button" class="m-ds-swatch" data-copy="var(--m-role-slate-bg)">
+        <span class="m-ds-swatch-chip" style="background:var(--m-role-slate-bg);color:var(--m-role-slate-fg);">Slate</span>
+        <span class="m-ds-swatch-info"><strong>冷岩灰（系统配置 / 管理区）</strong><code>--m-role-slate-bg / -fg</code></span>
+      </button>
+    </div>
+
+    <div class="m-ds-ban-strip" role="note">
+      <span>严禁工程师手写裸色：</span>
+      <span class="m-ds-ban-chip">#FFFFFF</span>
+      <span class="m-ds-ban-chip">#000000</span>
+      <span class="m-ds-ban-chip">#333333</span>
+      <span class="m-ds-ban-chip">#666666</span>
+      <span class="m-ds-ban-chip">#999999</span>
+      <span>所有界面必须调用 <code class="m-type-code">var(--m-*)</code>，禁止出现浅色硬编码覆盖深色模式。</span>
+    </div>
+  </section>
+
+  <!-- 3. COMPLETE WEB TYPOGRAPHY SPEC -->
+  <section class="m-section" id="sec-type" aria-label="网页字体与字间距完整规范">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">03 · WEB TYPOGRAPHY &amp; CJK SPACING</p>
+        <h2 class="m-type-h2">网页端字体栈、9 级字号 / 行高 / 字间距 / 最大行宽标准</h2>
+      </div>
+      <span class="m-type-caption">点击任意语义类名即可复制，严禁手写任意零散字号与行高</span>
+    </div>
+
+    <div class="m-bento-grid">
+      <div class="m-card">
+        <h3 class="m-type-h3">字体家族锁定（4 组标准栈）</h3>
+        <dl class="m-kv-list" style="margin-top:12px;">
+          <div class="m-kv-row"><dt>英文展示标题</dt><dd><code class="m-type-code">--m-font-display-en</code>：Archivo (112–125 宽体) &rarr; Saira &rarr; Avenir Next</dd></div>
+          <div class="m-kv-row"><dt>中文大标题</dt><dd><code class="m-type-code">--m-font-display-cn</code>：Alimama ShuHeiTi &rarr; PingFang SC &rarr; Noto Sans SC</dd></div>
+          <div class="m-kv-row"><dt>中文界面正文</dt><dd><code class="m-type-code">--m-font-body</code>：PingFang SC &rarr; Hiragino Sans GB &rarr; Noto Sans SC &rarr; Microsoft YaHei</dd></div>
+          <div class="m-kv-row"><dt>等宽数字 / 代码</dt><dd><code class="m-type-code">--m-font-code</code>：SF Mono &rarr; Menlo &rarr; Consolas + <code class="m-type-code">tabular-nums</code></dd></div>
+        </dl>
+      </div>
+      <div class="m-card">
+        <h3 class="m-type-h3">中文网页排版 5 条硬红线（杜绝裸排感）</h3>
+        <dl class="m-kv-list" style="margin-top:12px;">
+          <div class="m-kv-row"><dt>正文黄金行距</dt><dd>14px 正文固定 <strong class="m-tnum">line-height: 1.68</strong> + <strong class="m-tnum">letter-spacing: +0.01em</strong>，不挤不散</dd></div>
+          <div class="m-kv-row"><dt>最大行宽红线</dt><dd>单段中文最大 <strong class="m-tnum">62ch</strong>（约 34–38 个汉字），严禁横跨 1200px 整屏</dd></div>
+          <div class="m-kv-row"><dt>防末尾孤字折行</dt><dd>标题 <code class="m-type-code">text-wrap: balance</code>，正文 <code class="m-type-code">text-wrap: pretty; line-break: strict</code></dd></div>
+          <div class="m-kv-row"><dt>标题与正文分离</dt><dd>严禁「标题  正文」塞进同一个灰色 <code class="m-type-code">&lt;p&gt;</code>，必须主色加粗标题 + 次色正文</dd></div>
+          <div class="m-kv-row"><dt>功能词与数字</dt><dd>界面功能词 <span class="m-ui-ref">「换一批」</span> 自动轻紫强调，中英/数字间保留半角空格</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="m-ds-type-list">
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-orange">Hero</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-hero">.m-type-hero</button></div>
+          <div class="m-ds-type-specs">Size: clamp(40px, 5.2vw, 68px)<br>Weight: 800 · LH: 1.06<br>LS: -0.025em · Max: 18ch</div>
+        </div>
+        <div class="m-type-hero" style="font-size:clamp(32px,3.6vw,48px);">AI CREATIVE TOOLS</div>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-violet">Page H1</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-h1">.m-type-h1</button></div>
+          <div class="m-ds-type-specs">Size: clamp(24px, 2.2vw, 32px)<br>Weight: 700 · LH: 1.24<br>LS: -0.02em · Max: 32ch</div>
+        </div>
+        <div class="m-type-h1">做可以变现的内容 · 商业 AI 制片平台</div>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-violet">Section H2</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-h2">.m-type-h2</button></div>
+          <div class="m-ds-type-specs">Size: clamp(19px, 1.6vw, 24px)<br>Weight: 700 · LH: 1.32<br>LS: -0.015em · Max: 38ch</div>
+        </div>
+        <div class="m-type-h2">四大正式业务板块与工作台交互规范</div>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-teal">Card H3</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-h3">.m-type-h3</button></div>
+          <div class="m-ds-type-specs">Size: 16px · Weight: 700<br>LH: 1.42 · LS: -0.008em<br>Max: 42ch</div>
+        </div>
+        <div class="m-type-h3">Seedream 5.5 锁人脸批量商拍出图引擎</div>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-gold">Entry H4</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-h4">.m-type-h4</button></div>
+          <div class="m-ds-type-specs">Size: 14.5px · Weight: 700<br>LH: 1.46 · LS: 0em<br>条目主标题专用（必用主文字色）</div>
+        </div>
+        <div class="m-type-h4">首页与动态 · 视频打包下载 · Kling 4.5 首尾帧</div>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-slate">Lead</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-lead">.m-type-lead</button></div>
+          <div class="m-ds-type-specs">Size: 15.5px · Weight: 400<br>LH: 1.66 · LS: +0.006em<br>Max: 62ch</div>
+        </div>
+        <p class="m-type-lead">上传成衣平铺图或人台图，自动完成模特锁脸拟合与 14 类目详情组图生成，大幅压缩传统棚拍周期。</p>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-slate">Body</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-body">.m-type-body</button></div>
+          <div class="m-ds-type-specs">Size: 14px · Weight: 400<br>LH: 1.68 · LS: +0.01em<br>Max: 62ch · text-wrap: pretty</div>
+        </div>
+        <p class="m-type-body">提交反馈时可直接关联本人最近的 100 条任务，支持按任务名称、模型、编号、日期及扣费状态快速筛选，无需手动复制任务编号。</p>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-slate">Caption</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-caption">.m-type-caption</button></div>
+          <div class="m-ds-type-specs">Size: 12.5px · Weight: 500<br>LH: 1.52 · LS: +0.015em</div>
+        </div>
+        <p class="m-type-caption m-tnum">2026-12-17 14:28 · 本月消费 1,280 积分 · 最多支持 10 张截图（每张 &le; 5 MB）</p>
+      </div>
+
+      <div class="m-ds-type-row">
+        <div class="m-ds-type-meta">
+          <div class="m-ds-type-meta-head"><span class="m-pill is-orange">Micro</span><button type="button" class="m-ds-filter-btn" data-copy=".m-type-micro">.m-type-micro</button></div>
+          <div class="m-ds-type-specs">Size: 11px · Weight: 700<br>LH: 1.35 · LS: +0.06em<br>UPPERCASE 眉标/徽标专用</div>
+        </div>
+        <div class="m-type-micro">FLUID CLOUD · BETA SHOWCASE · 01 ECOMMERCE VISION</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SPACING & CONCENTRIC RADII -->
+  <section class="m-section" id="sec-space" aria-label="间距网格与同心圆角">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">04 · SPACING &amp; CONCENTRIC GEOMETRY</p>
+        <h2 class="m-type-h2">4px 基准间距体系与同心圆角层级</h2>
+      </div>
+      <span class="m-type-caption">遵循 Apple Bento 公式：外圆角 = 内圆角 + 内边距</span>
+    </div>
+    <div class="m-bento-grid">
+      <div class="m-card">
+        <h3 class="m-type-h3" style="margin-bottom:14px;">Spacing Scale（4px 整数倍）</h3>
+        <div class="m-ds-space-list m-tnum">
+          <div class="m-ds-space-row"><code>--m-space-1</code><span>4px</span><span class="m-ds-space-bar" style="width:12px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-2</code><span>8px</span><span class="m-ds-space-bar" style="width:24px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-3</code><span>12px</span><span class="m-ds-space-bar" style="width:36px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-4</code><span>16px</span><span class="m-ds-space-bar" style="width:52px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-6</code><span>24px</span><span class="m-ds-space-bar" style="width:84px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-8</code><span>32px</span><span class="m-ds-space-bar" style="width:120px;"></span></div>
+          <div class="m-ds-space-row"><code>--m-space-12</code><span>48px</span><span class="m-ds-space-bar" style="width:184px;"></span></div>
+        </div>
+      </div>
+      <div class="m-card">
+        <h3 class="m-type-h3" style="margin-bottom:14px;">Concentric Radii（严禁随意写 3px / 7px / 19px）</h3>
+        <div class="m-ds-radii-grid m-tnum">
+          <div class="m-ds-radius-box" style="border-radius:8px;"><strong>XS · 8px</strong><code>微标签/代码</code></div>
+          <div class="m-ds-radius-box" style="border-radius:12px;"><strong>SM · 12px</strong><code>输入框/小项</code></div>
+          <div class="m-ds-radius-box" style="border-radius:16px;"><strong>MD · 16px</strong><code>日志行/内卡片</code></div>
+          <div class="m-ds-radius-box" style="border-radius:22px;"><strong>LG · 22px</strong><code>标准 Bento 卡</code></div>
+          <div class="m-ds-radius-box" style="border-radius:28px;"><strong>XL · 28px</strong><code>大面板/浮窗</code></div>
+          <div class="m-ds-radius-box" style="border-radius:9999px;"><strong>Pill · 9999px</strong><code>按钮/胶囊</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LIVE BEFORE vs AFTER: USER'S SCREENSHOT REDESIGNED 1:1 -->
+  <section class="m-section" id="sec-changelog" aria-label="反面教材对比：程序员更新动态裸排重做">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">05 · LIVE BEFORE vs AFTER</p>
+        <h2 class="m-type-h2">反面案例 1:1 实时重做：把“程序员裸排更新页”套进 Miraduo VI</h2>
+      </div>
+      <span class="m-type-caption">右侧 13 条内容由标准解析器 <code class="m-type-code">renderAnnouncementContent()</code> 实时自动生成，零手工排版</span>
+    </div>
+
+    <div class="m-ds-compare-controls">
+      <div class="m-ds-filter-bar" role="group" aria-label="对比视图模式">
+        <button type="button" class="m-ds-filter-btn is-active" data-compare-mode="split">左右 1:1 对比</button>
+        <button type="button" class="m-ds-filter-btn" data-compare-mode="after">仅看 VI 标准成品</button>
+        <button type="button" class="m-ds-filter-btn" data-compare-mode="before">仅看裸排反例</button>
+      </div>
+      <div class="m-ds-filter-bar" id="ds-cl-filters" role="group" aria-label="更新分类筛选">
+        <button type="button" class="m-ds-filter-btn is-active" data-cl-filter="all">全部 13 条</button>
+        <button type="button" class="m-ds-filter-btn" data-cl-filter="导航体验">导航体验</button>
+        <button type="button" class="m-ds-filter-btn" data-cl-filter="下载预览">下载预览</button>
+        <button type="button" class="m-ds-filter-btn" data-cl-filter="创作能力">创作能力</button>
+        <button type="button" class="m-ds-filter-btn" data-cl-filter="资产计费">资产计费</button>
+        <button type="button" class="m-ds-filter-btn" data-cl-filter="账号反馈">账号反馈</button>
+      </div>
+    </div>
+
+    <div class="m-ds-compare-grid" id="ds-compare-grid" data-mode="split">
+      <!-- BAD EXAMPLE -->
+      <article class="m-ds-bad-pane" aria-label="禁止示例：程序员直接裸排">
+        <div class="m-ds-pane-head">
+          <span class="m-pill is-berry">❌ 禁止示例 · 程序员裸排（原截图还原）</span>
+          <span class="m-type-caption">无层级 / 无容器 / 孤字折行</span>
+        </div>
+        <!-- vi-ignore-start: intentional reproduction of bad programmer layout for side-by-side comparison -->
+        <div class="m-ds-bad-canvas">
+          <p>首页与动态&nbsp;&nbsp;&nbsp;「自由创作」更名为「首页」，移到左侧导航首位。动态栏同步迁移，点「换一批」看更多更新，点「查看全部」回顾往期，详情页可看封面大图。</p>
+          <p>视频打包下载&nbsp;&nbsp;&nbsp;多选视频可打包下载各自选中的版本。单个节点还可「下载全部版本」。</p>
+          <p>原图预览&nbsp;&nbsp;&nbsp;高清预览自动切换为原图，切换版本保留缩放。多图可单张或打包下载。</p>
+          <p>生成进度查询&nbsp;&nbsp;&nbsp;可「刷新进度」查看等待名额、排队和生成状态，也可展开原批次点「查询批次」。</p>
+          <p>Midjourney 参考图&nbsp;&nbsp;&nbsp;可只写提示词，也可添加最多 4 张参考图。读取失败时会指出是哪一张。</p>
+          <p>Kling 4.5 首尾帧&nbsp;&nbsp;&nbsp;第一张图指定首帧，第二张图指定尾帧。只想固定开场，上传一张即可。</p>
+          <p>口播动作与复刻&nbsp;&nbsp;&nbsp;按包装选动作，先预览再复刻。同一任务成功读取商品只扣一次积分。</p>
+          <p>团队服装筛选&nbsp;&nbsp;&nbsp;在团队资产库先筛品牌，再按一级、二级分类找款式。</p>
+          <p>积分明细&nbsp;&nbsp;&nbsp;获授权的内部账号可点击画布列表中的积分，查看每笔消耗和对应作品。</p>
+          <p>昵称与登录名&nbsp;&nbsp;&nbsp;在「个人资料」中可分别修改显示名称和登录用户名。</p>
+          <p>反馈中心&nbsp;&nbsp;&nbsp;可直接粘贴截图，每条消息最多 10 张，每张不超过 5 MB。提交后可查看处理进度及技术团队回复。</p>
+          <p>关联生成任务&nbsp;&nbsp;&nbsp;提交反馈时可直接关联本人最近的 100 条任务，支持按任务名、模型、编号、日期及扣费状态筛选，无需手动复制任务编号。</p>
+          <p>反馈跟进与评价&nbsp;&nbsp;&nbsp;收到处理结果后可选择「已解决」或「仍有问题」。结单后支持评价服务，问题再次出现时可重新打开原反馈。</p>
+        </div>
+        <!-- vi-ignore-end -->
+        <div class="m-ds-bad-callout">
+          <strong>5 项核心违规：</strong>① 标题与正文同字重同灰色（仅靠空格隔开） ② 纯白死底+无色相纯灰 ③ 行宽无上限导致末尾单字折行 ④ 零分类标签与视觉扫描锚点 ⑤ 深色模式下直接刺眼失效。
+        </div>
+      </article>
+
+      <!-- GOOD STANDARD EXAMPLE (AUTO-RENDERED BY announcement-content.js) -->
+      <article class="m-ds-good-pane" aria-label="标准示例：Miraduo VI v2.4 自动渲染">
+        <div class="m-ds-pane-head">
+          <span class="m-pill is-teal">✅ Miraduo VI v2.4 标准渲染（同一份纯文本自动解析）</span>
+          <span class="m-type-caption">双栏层级 / 自动分类 / 1.68 行高 / +0.01em 字距</span>
+        </div>
+        <div class="m-ds-good-body" id="ds-changelog-mount"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. STANDARD COMPONENTS -->
+  <section class="m-section" id="sec-components" aria-label="标准网页组件库">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">06 · PLUG-AND-PLAY COMPONENTS</p>
+        <h2 class="m-type-h2">工程师 &amp; AI 直接套用的标准组件</h2>
+      </div>
+      <span class="m-type-caption">全部基于 <code class="m-type-code">.m-*</code> 类名，自动兼容凝光紫橙 &amp; 夜墨紫橙</span>
+    </div>
+
+    <div class="m-bento-grid">
+      <div class="m-card" style="display:grid;gap:14px;align-content:start;">
+        <h3 class="m-type-h3">按钮体系（单屏只允许 1 个落日橙主 CTA）</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="m-btn is-primary">主行动 CTA</button>
+          <button type="button" class="m-btn is-violet">紫晶次主按钮</button>
+          <button type="button" class="m-btn is-secondary">玻璃次级按钮</button>
+          <button type="button" class="m-btn is-ghost">幽灵文字</button>
+          <button type="button" class="m-btn is-danger">停止 / 删除</button>
+          <button type="button" class="m-btn is-primary" disabled>禁用态</button>
+        </div>
+        <h3 class="m-type-h3" style="margin-top:6px;">六色语义胶囊（对比度均 &ge; 5.7:1）</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="m-pill is-violet">01 电商视觉</span>
+          <span class="m-pill is-orange">02 短视频带货</span>
+          <span class="m-pill is-berry">03 颜值变现</span>
+          <span class="m-pill is-gold">04 微短剧 Beta</span>
+          <span class="m-pill is-teal">已通过校验</span>
+          <span class="m-pill is-slate">系统后台</span>
+        </div>
+      </div>
+
+      <div class="m-card" style="display:grid;gap:14px;">
+        <h3 class="m-type-h3">标准表单控件（聚焦态落日橙光环）</h3>
+        <div class="m-field">
+          <label class="m-field-label" for="ds-demo-input">任务标题 / 商业卖点</label>
+          <input id="ds-demo-input" class="m-control" type="text" placeholder="例如：春季羊绒大衣平铺图批量生成 14 类目商拍组图…">
+        </div>
+        <div class="m-field">
+          <label class="m-field-label" for="ds-demo-select">所属正式板块</label>
+          <select id="ds-demo-select" class="m-control">
+            <option>01 · AI 电商视觉（批量出图）</option>
+            <option>02 · AI 短视频带货（制片中心）</option>
+            <option>03 · AI 颜值变现（惊艳 Agent）</option>
+            <option>04 · AI 短剧带货（微短剧工坊 Beta）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-table-wrap">
+      <table class="m-table">
+        <thead>
+          <tr>
+            <th>任务编号</th>
+            <th>所属板块</th>
+            <th>调度引擎</th>
+            <th>状态</th>
+            <th>消耗积分</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#MD-20261217-01</strong></td>
+            <td>AI 电商视觉（批量出图）</td>
+            <td>Seedream 5.5 锁人脸 · 14 类目组图</td>
+            <td><span class="m-pill is-teal">已完成</span></td>
+            <td class="m-tnum"><strong>24</strong> 积分</td>
+          </tr>
+          <tr>
+            <td><strong>#MD-20261217-02</strong></td>
+            <td>AI 短视频带货（制片中心）</td>
+            <td>Seedance 2.5 4K · 57 套爆款复刻</td>
+            <td><span class="m-pill is-orange">生成中 72%</span></td>
+            <td class="m-tnum"><strong>12</strong> 积分</td>
+          </tr>
+          <tr>
+            <td><strong>#MD-20261217-03</strong></td>
+            <td>AI 颜值变现（惊艳 Agent）</td>
+            <td>一键九宫格美学大片</td>
+            <td><span class="m-pill is-berry">排队中</span></td>
+            <td class="m-tnum"><strong>8</strong> 积分</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. AI & ENGINEER INTEGRATION KIT -->
+  <section class="m-section" id="sec-ai-kit" aria-label="程序员与 AI 接入方式">
+    <div class="m-section-head">
+      <div>
+        <p class="m-type-micro">07 · ENGINEER &amp; AI ENFORCEMENT</p>
+        <h2 class="m-type-h2">让程序员和 AI「往里一套就符合审美」的三步闭环</h2>
+      </div>
+      <button type="button" class="m-btn is-primary" id="ds-copy-ai-prompt-2">复制 AI 约束规则</button>
+    </div>
+
+    <div class="m-bento-grid">
+      <div class="m-card" style="display:grid;gap:12px;">
+        <h3 class="m-type-h3">1. 页面唯一入口（引入 2 行即生效）</h3>
+        <pre class="m-ds-codeblock">&lt;html class="mira-vi" lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="/static/miraduo/v2/site.css"&gt;
+  &lt;script src="/static/miraduo/v2/appearance.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</pre>
+        <p class="m-type-caption"><code class="m-type-code">site.css</code> 已自动串联 <code class="m-type-code">palette.css</code> + <code class="m-type-code">miraduo-vi.css</code> + <code class="m-type-code">design-system.css</code>。</p>
+      </div>
+      <div class="m-card" style="display:grid;gap:12px;">
+        <h3 class="m-type-h3">2. 提 PR / AI 写完必跑的自动质检门禁</h3>
+        <pre class="m-ds-codeblock"># 自动拦截纯白/纯黑/纯灰、裸排公告、紧行距与违规圆角
+node scripts/check_miraduo_vi.mjs app/templates/新页面.html app/static/新样式.css</pre>
+        <p class="m-type-caption">配合根目录 <code class="m-type-code">MIRADUO_UI_RULES.md</code> 与 <code class="m-type-code">design-model.yaml</code>，AI 写完自动过门禁。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const RAW_PROGRAMMER_CHANGELOG = [
+    '首页与动态  「自由创作」更名为「首页」，移到左侧导航首位。动态栏同步迁移，点「换一批」看更多更新，点「查看全部」回顾往期，详情页可看封面大图。',
+    '视频打包下载  多选视频可打包下载各自选中的版本。单个节点还可「下载全部版本」。',
+    '原图预览  高清预览自动切换为原图，切换版本保留缩放。多图可单张或打包下载。',
+    '生成进度查询  可「刷新进度」查看等待名额、排队和生成状态，也可展开原批次点「查询批次」。',
+    'Midjourney 参考图  可只写提示词，也可添加最多 4 张参考图。读取失败时会指出是哪一张。',
+    'Kling 4.5 首尾帧  第一张图指定首帧，第二张图指定尾帧。只想固定开场，上传一张即可。',
+    '口播动作与复刻  按包装选动作，先预览再复刻。同一任务成功读取商品只扣一次积分。',
+    '团队服装筛选  在团队资产库先筛品牌，再按一级、二级分类找款式。',
+    '积分明细  获授权的内部账号可点击画布列表中的积分，查看每笔消耗和对应作品。',
+    '昵称与登录名  在「个人资料」中可分别修改显示名称和登录用户名。',
+    '反馈中心  可直接粘贴截图，每条消息最多 10 张，每张不超过 5 MB。提交后可查看处理进度及技术团队回复。',
+    '关联生成任务  提交反馈时可直接关联本人最近的 100 条任务，支持按任务名、模型、编号、日期及扣费状态筛选，无需手动复制任务编号。',
+    '反馈跟进与评价  收到处理结果后可选择「已解决」或「仍有问题」。结单后支持评价服务，问题再次出现时可重新打开原反馈。',
+  ].join('\n\n');
+
+  const AI_RULE_SNIPPET = `【Miraduo 网页 VI 强制标准 v2.4】
+1. 必须读取 design-model.yaml 与 MIRADUO_UI_RULES.md，页面根标签加 class="mira-vi"，仅引入 /static/miraduo/v2/site.css 与 appearance.js。
+2. 严禁手写 #fff/#000/#333/#666/#999，所有颜色必须使用 var(--m-*)，自动兼容浅色凝光紫橙与深色夜墨紫橙。
+3. 字体与字间距锁定：正文 14px / line-height: 1.68 / letter-spacing: +0.01em / max-width: 62ch / text-wrap: pretty；数字与积分加 .m-tnum。
+4. 严禁把「标题  正文」塞进同一灰色 <p>；公告/更新日志必须使用 .m-changelog-feed > .m-changelog-item 或 window.renderAnnouncementContent()；设置说明用 .m-kv-list；数据表用 .m-table-wrap > .m-table。
+5. 单屏仅允许 1 个落日橙主按钮 (.m-btn.is-primary)，完成编写后必须通过 node scripts/check_miraduo_vi.mjs 零报错校验。`;
+
+  function toast(msg, tag) {
+    if (typeof window.cosFluidToast === 'function') {
+      window.cosFluidToast(msg, tag || 'VI STANDARD');
+    }
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(`已复制：${label}`, 'COPIED')).catch(() => toast(label, 'COPY'));
+    } else {
+      toast(label, 'COPY');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const mount = document.getElementById('ds-changelog-mount');
+    if (mount && typeof window.renderAnnouncementContent === 'function') {
+      mount.appendChild(window.renderAnnouncementContent(RAW_PROGRAMMER_CHANGELOG));
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.dataset.copy));
+    });
+
+    ['ds-copy-ai-prompt', 'ds-copy-ai-prompt-2'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', () => copyText(AI_RULE_SNIPPET, 'Miraduo AI 约束规则 v2.4'));
+    });
+
+    const compareGrid = document.getElementById('ds-compare-grid');
+    document.querySelectorAll('[data-compare-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-compare-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (compareGrid) compareGrid.dataset.mode = btn.dataset.compareMode;
+      });
+    });
+
+    document.querySelectorAll('[data-cl-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.clFilter;
+        document.querySelectorAll('[data-cl-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        mount?.querySelectorAll('.m-changelog-item').forEach((item) => {
+          item.hidden = !(cat === 'all' || item.dataset.clCat === cat);
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

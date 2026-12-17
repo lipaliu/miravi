@@ -1,0 +1,244 @@
+<!doctype html>
+<html class="mira-vi" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ '作品详情 · 资产与主体' if asset_detail else '自由创作' }} · miraduo</title>
+<link rel="stylesheet" href="{{ public_static_url('account.css') }}">
+<script src="{{ public_static_url('account.js') }}"></script>
+{% include "workspace_head.html" %}
+<link rel="stylesheet" href="{{ public_static_url('free-creation.css') }}&amp;rev=vi-result-20261123">
+<script src="{{ public_static_url('creation-uploads.js') }}" defer></script>
+<script src="{{ public_static_url('creation-result-cost.js') }}" defer></script>
+<script src="{{ public_static_url('creation-results.js') }}&amp;rev=video-model-feedback-20261127" defer></script>
+<script src="{{ public_static_url('creation-reference-video.js') }}&amp;rev=subject-audio-mention-list-20261112" defer></script>
+<script src="{{ public_static_url('creation-reference-shelf.js') }}" defer></script>
+<link rel="stylesheet" href="{{ public_static_url('creation-subjects.css') }}&amp;rev=subject-audio-pause-icon-20261112">
+<script src="{{ public_static_url('creation-subjects.js') }}&amp;rev=subject-audio-pause-icon-20261112" defer></script>
+<script src="{{ public_static_url('free-creation-audio-core.js') }}&amp;rev=audio-reference-name-20261112" defer></script>
+<script src="{{ public_static_url('free-creation-audio.js') }}&amp;rev=audio-record-reference-20261112" defer></script>
+<script src="{{ public_static_url('free-creation.js') }}&amp;rev=video-model-feedback-20261127" defer></script>
+<link rel="stylesheet" href="{{ public_static_url('free-creation-audio.css') }}&amp;rev=vi-result-20261123">
+<link rel="stylesheet" href="{{ public_static_url('studio-hub.css') }}">
+<link rel="stylesheet" href="{{ public_static_url('free-creation-destination.css') }}">
+{% set canvas_available = request.app.state.canvas_enabled|default(false) %}
+{% if canvas_available and not asset_detail %}<script type="module" src="/canvas/free-creation-destination.js?v=20261125-project-actions"></script>{% endif %}
+<link rel="stylesheet" href="/static/workspace-studio-header.css?v=20261123-page-title">
+{% include "miraduo_brand_head.html" %}
+</head>
+<body class="workspace-shell mira-workspace creation-view workspace-studio-page" data-canvas-enabled="{{ 'true' if request.app.state.canvas_enabled|default(false) else 'false' }}">
+<div class="cos-ambient-field" aria-hidden="true">
+  <span class="cos-orb cos-orb-violet"></span>
+  <span class="cos-orb cos-orb-orange"></span>
+  <span class="cos-orb cos-orb-fusion"></span>
+</div>
+{% set studio_mode = 'assets' if asset_detail else 'generate' %}
+{% include "workspace_sidebar.html" %}
+
+  <header class="creation-header workspace-studio-header">
+    <div class="conversation-heading">
+      <h1 class="workspace-studio-title">{{ '资产与主体' if asset_detail else '自由创作' }}</h1>
+      <span id="creation-title" hidden></span>
+      <nav class="cos-studio-topbar" aria-label="四大正式业务切换">
+        <a class="is-active" href="/free-creation?module=ecommerce-vision" data-studio-mod="ecommerce-vision">AI 电商视觉</a>
+        <a href="/free-creation?module=shortvideo-hub" data-studio-mod="shortvideo-hub">AI 短视频带货</a>
+        <a href="/free-creation?module=beauty-agent" data-studio-mod="beauty-agent">AI 颜值变现</a>
+        <a href="/free-creation?module=drama-studio" data-studio-mod="drama-studio">AI 短剧带货 Beta</a>
+      </nav>
+    </div>
+    <div class="cos-studio-header-tools">
+      <a class="cos-glass-pill cos-surface-pill" href="/">← 官网</a>
+      <button type="button" class="cos-glass-pill cos-surface-pill cos-ripple-host" data-miraduo-theme-toggle="1">
+        <span class="cos-theme-dot" aria-hidden="true"></span>
+        <span data-theme-label>夜墨紫橙</span>
+      </button>
+      <a class="workspace-studio-records" href="/assets?view=history&amp;source={{ 'canvas' if canvas_available and request.query_params.get('view') == 'canvas' else 'free' }}">创作记录</a>
+    </div>
+  </header>
+
+<main class="creation-page">
+  {% if asset_detail %}<p id="asset-detail-loading" role="status">正在读取作品…</p>{% endif %}
+  <p class="account-banner" data-account-error role="alert" hidden></p>
+
+  <dialog id="creation-history-dialog" class="creation-dialog creation-history-dialog" aria-labelledby="creation-history-title" aria-describedby="creation-history-description">
+    <header><span class="creation-history-mark" data-creation-icon="History" aria-hidden="true"></span><div><h2 id="creation-history-title">切换对话</h2><p id="creation-history-description">最近使用的创作对话</p></div><button type="button" data-close aria-label="关闭历史创作">×</button></header>
+    <div class="creation-history-search"><label class="creation-sr-only" for="creation-history-search">搜索历史创作</label><input id="creation-history-search" type="search" maxlength="200" placeholder="搜索对话" autocomplete="off"><button id="creation-new" type="button">新对话</button></div>
+    <div class="creation-history-scroll"><div id="creation-history-items" aria-label="历史创作列表"></div><p id="creation-history-status" role="status" aria-live="polite"></p><button id="creation-history-retry" type="button" hidden>重新加载</button></div>
+    <footer class="creation-history-footer"><span id="creation-history-count"></span><span>按最近更新排序</span></footer>
+  </dialog>
+
+  <div class="creation-content"{% if asset_detail %} hidden{% endif %}{% if request.query_params.get('conversation') or request.query_params.get('draft') or request.query_params.get('remix') %} data-detail-view{% endif %}>
+    <div id="creation-empty" class="creation-welcome">
+      <img src="/static/miraduo/v2/wordmark.png" alt="miraduo" width="164" height="52" draggable="false">
+      <h2 class="creation-greeting">输入一句商业创意，由流体云全程透明交付</h2>
+    </div>
+
+    <!-- 4 Official Modules Interactive Sub-Tabs Bar (e.g. 穿搭换衣 / 爆款复刻57套 / 智能口播) -->
+    <section class="cos-module-subtabs cos-glass" id="cos-module-subtabs" aria-label="当前业务板块子功能">
+      <span class="cos-badge is-orange" id="cos-module-badge">01 · AI 电商视觉（批量出图）</span>
+      <div class="cos-subtab-list" id="cos-subtab-list" role="tablist" aria-label="模块子能力切换"></div>
+    </section>
+
+    <!-- ColorOS 17 Fluid Cloud 3-Tense Run Stream (Violet->Orange Fluid Energy Beam + Resident Stop) -->
+    <section class="cos-run-cloud cos-glass" id="cos-run-cloud" aria-label="流体云任务运行状态">
+      <div class="cos-run-beam" id="cos-run-beam" aria-hidden="true"></div>
+      <div class="cos-run-cloud-head">
+        <div class="cos-run-tenses">
+          <span class="cos-badge is-orange">流体云运行态</span>
+          <span><i class="cos-run-dot" aria-hidden="true"></i><span id="cos-run-state-text">已就绪 · 切换上方业务子 Tab 或点击下方样片即刻预检</span></span>
+        </div>
+        <div class="cos-run-controls">
+          <span class="cos-run-receipt" id="cos-run-receipt">0 排队 · 本月余量 12,800 积分</span>
+          <button type="button" class="cos-stop-btn" id="cos-run-stop" disabled>停止任务</button>
+        </div>
+      </div>
+      <div class="cos-run-steps">
+        <div class="cos-run-step" data-cos-step="1" data-state="done">
+          <div class="cos-run-step-top"><span>读取平铺商品与锁脸资产</span><time>就绪</time></div>
+          <p>自动匹配品牌模特 ID、服装版型或自拍人像特征</p>
+        </div>
+        <div class="cos-run-step" data-cos-step="2" data-state="queued">
+          <div class="cos-run-step-top"><span>调度 Seedream 5.5 / Seedance 2.5</span><time>待命</time></div>
+          <p>按批量商拍、57 套爆款动作或九宫格模板执行渲染</p>
+        </div>
+        <div class="cos-run-step" data-cos-step="3" data-state="queued">
+          <div class="cos-run-step-top"><span>交付原色高清图或挂车成片</span><time>待命</time></div>
+          <p>支持批量打包下载、送入画布精修与投流直出</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pika Studio Inspiration Feed (Strictly mapped 1-to-1 to the 4 Official Modules) -->
+    <section class="cos-studio-feed cos-glass" aria-label="四大正式板块样片直达">
+      <div class="cos-studio-feed-head">
+        <span class="cos-studio-feed-title">四大板块样片直达 · 点击一键切换模块并填入商业提示词</span>
+        <span class="cos-studio-feed-meta">Seedream 5.5 锁人脸 · 14类组图/12类海报 · 57套爆款动作 · 惊艳 Agent · 微短剧 Beta</span>
+      </div>
+      <div class="cos-studio-feed-grid">
+        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="ecommerce-vision" data-studio-title="AI 电商视觉 · 批量商拍" data-studio-preset="【AI 电商视觉 · Seedream 5.5 锁人脸】上传女装/男装平铺图，锁定品牌固定模特面容，批量输出 14 类目详情组图与高定商拍大片，省去外拍与摄影棚成本。">
+          <img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI 电商视觉样片">
+          <span class="cos-studio-tile-cap">平铺批量商拍<em>01 电商视觉</em></span>
+        </button>
+        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="shortvideo-hub" data-studio-title="AI 短视频带货 · 制片中心" data-studio-preset="【AI 短视频带货 · 制片中心】调用 57 套爆款复刻运镜与穿搭换衣引擎，保留成衣面料垂坠与真实肤色，衔接智能口播输出 9:16 可挂车投流视频。">
+          <img src="/static/mira/cover/still-city-original.png" alt="AI 短视频带货样片">
+          <span class="cos-studio-tile-cap">穿搭与 57 套复刻<em>02 短视频带货</em></span>
+        </button>
+        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="beauty-agent" data-studio-title="AI 颜值变现 · 惊艳 Agent" data-studio-preset="【AI 颜值变现 · 惊艳 Agent】上传一张本人自拍，极简一键生成 9 张统一杂志光影的九宫格美学大片与爆款氛围感颜值转场视频。">
+          <img src="/static/viral-library/lipstick-reference-poster.jpg" alt="AI 颜值变现样片">
+          <span class="cos-studio-tile-cap">九宫格与转场<em>03 颜值变现</em></span>
+        </button>
+        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="drama-studio" data-studio-title="AI 短剧带货 · Beta 展厅" data-studio-preset="【AI 短剧带货 · 微短剧工坊 Beta】用街拍成本制作影视级 AI 定制微短剧：暮色天际线双人对手戏，锁定角色面容并自然软植品牌核心单品。">
+          <img src="/static/mira/cover/still-dusk-original.png" alt="AI 短剧带货 Beta 样片">
+          <span class="cos-studio-tile-cap">定制微短剧软植<em>04 微短剧 Beta</em></span>
+        </button>
+      </div>
+    </section>
+
+    {% if canvas_available and not asset_detail %}
+    <nav id="free-creation-destinations" class="free-creation-destinations" aria-label="创作方式" hidden>
+      <span class="free-creation-pill" aria-hidden="true"></span>
+      <a href="/free-creation" data-destination="generate" aria-current="page">生成</a>
+      <a href="/free-creation?view=canvas" data-destination="canvas">画布</a>
+    </nav>
+    {% endif %}
+
+    <div id="free-creation-generate">
+      <section id="creation-messages" aria-label="创作记录"></section>
+      <form id="creation-form" class="creation-composer">
+        <p id="creation-independent-hint" class="creation-independent-hint" hidden>每次生成都是独立的，不会参考之前的内容</p>
+        <div id="creation-references" class="creation-reference-shelf" hidden></div>
+        <div id="creation-reference-errors" role="status" aria-live="polite"></div>
+        <div id="creation-reference-status" class="creation-reference-status" role="status" aria-live="polite" hidden></div>
+        <div class="creation-input-row">
+          <div id="creation-material-picker" class="creation-material-picker">
+            <div id="creation-reference-stack" class="creation-reference-stack" role="group" tabindex="0" aria-label="参考素材，按回车查看全部" aria-controls="creation-references" aria-expanded="false" hidden></div>
+            <button type="button" id="creation-add" class="creation-upload" aria-label="添加参考素材" title="添加参考素材（也可拖入或粘贴文件）"><span data-creation-icon="Plus" aria-hidden="true"></span></button>
+          </div>
+          <label class="creation-sr-only" for="creation-input">创作想法</label>
+          <div class="creation-input-wrap">
+            <textarea id="creation-input" rows="3" maxlength="2000" placeholder="描述你想生成的画面，输入 @ 引用素材…" aria-autocomplete="list" aria-controls="creation-mentions" aria-expanded="false"></textarea>
+            <div id="creation-mentions" class="creation-mentions" role="dialog" aria-label="引用素材" hidden></div>
+          </div>
+        </div>
+        <div class="creation-toolbar">
+          <div class="creation-tools">
+            <label class="creation-sr-only" for="creation-mode">生成类型</label>
+            <select id="creation-mode"><option value="video">视频生成</option><option value="image">图片生成</option><option value="audio">音频生成</option></select>
+            <label class="creation-sr-only" for="creation-model">生成模型</label><select id="creation-model"></select>
+            <button type="button" id="creation-settings-toggle" aria-expanded="false" aria-controls="creation-settings" aria-haspopup="dialog"><span data-creation-icon="RectangleHorizontal" aria-hidden="true"></span><span id="creation-settings-summary">16:9 · 720P</span><span data-creation-icon="Ellipsis" aria-hidden="true"></span></button>
+            <button type="button" id="creation-duration-toggle" aria-expanded="false" aria-controls="creation-duration-panel" aria-haspopup="dialog"><span data-creation-icon="Clock" aria-hidden="true"></span><span id="creation-duration-summary">5秒</span></button>
+            <label id="creation-audio-field" class="creation-audio" title="生成声音：开启"><input id="creation-audio" type="checkbox" role="switch" aria-label="生成声音" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><g class="audio-waves"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g><path class="audio-muted" d="m16 9 6 6m0-6-6 6"/></svg></label>
+            <button type="button" id="creation-assets" title="从资产库选择" aria-label="从资产库选择" aria-haspopup="dialog"><span data-creation-icon="Library" aria-hidden="true"></span></button>
+            <button type="button" id="creation-polish" aria-label="优化提示词" title="优化提示词" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L19 9l-4-4L4 16Zm9-9 4 4m3-8v3m-1.5-1.5h3"/></svg></button>
+            <button type="button" id="creation-advanced-toggle" aria-label="高级设置" title="高级设置" aria-expanded="false" aria-controls="creation-advanced"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+            <button type="button" id="creation-reference-mention" aria-label="引用参考" aria-controls="creation-mentions" aria-expanded="false" aria-haspopup="dialog" data-tooltip="引用参考"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></button>
+          </div>
+          <div class="creation-submit-actions"><span id="creation-quote" role="button" tabindex="0" aria-live="polite" aria-atomic="true" title="点击刷新预估，最终按实际用量结算" hidden></span><button type="submit" class="creation-primary" id="creation-send" aria-label="生成视频" title="生成视频" disabled><span data-creation-icon="ArrowUp" aria-hidden="true"></span></button></div>
+        </div>
+        <div id="creation-advanced" class="creation-advanced" hidden>
+          <h2>高级设置</h2>
+          <label for="creation-auto-check" hidden><span>自动校验素材 <small>检测到人像后自动校验，已认证的素材可直接复用。</small></span><input type="checkbox" role="switch" id="creation-auto-check" checked></label>
+          <p>人物素材通过校验后显示 ✓。真人照片请使用已授权的真人资产。</p>
+        </div>
+        <div id="creation-settings" class="creation-settings creation-parameter-panel" role="dialog" aria-label="画面参数" hidden>
+          <section class="creation-parameter-section">
+            <h2 id="creation-ratio-heading">选择比例</h2>
+            <select id="creation-ratio" aria-label="画面比例" hidden><option>16:9</option></select>
+            <div id="creation-ratio-options" class="creation-option-strip creation-ratio-options" role="group" aria-labelledby="creation-ratio-heading"></div>
+          </section>
+          <section class="creation-parameter-section">
+            <h2 id="creation-resolution-heading">选择清晰度</h2>
+            <select id="creation-resolution" aria-label="清晰度" hidden></select>
+            <div id="creation-resolution-options" class="creation-option-strip" role="group" aria-labelledby="creation-resolution-heading"></div>
+          </section>
+          <section id="creation-quality-section" class="creation-parameter-section" hidden>
+            <h2 id="creation-quality-heading">画质</h2>
+            <select id="creation-quality" aria-label="图片画质" hidden></select>
+            <div id="creation-quality-options" class="creation-option-strip" role="group" aria-labelledby="creation-quality-heading"></div>
+            <p class="image-muted">画质会影响生成耗时及实际费用。</p>
+          </section>
+        </div>
+        <div id="creation-duration-panel" class="creation-parameter-panel creation-duration-panel" role="dialog" aria-label="视频时长" hidden>
+          <section id="creation-duration-field" class="creation-parameter-section">
+            <h2 id="creation-duration-heading">选择视频生成时长</h2>
+            <select id="creation-duration" aria-label="视频时长" hidden></select>
+            <div class="creation-duration-control">
+              <div class="creation-duration-track"><input id="creation-duration-slider" type="range" min="4" max="15" step="1" value="5" aria-label="视频生成时长"><div id="creation-duration-ticks" aria-hidden="true"></div></div>
+              <label class="creation-duration-number"><input id="creation-duration-number" type="number" min="4" max="15" step="1" value="5" aria-label="时长秒数"><span aria-hidden="true">s</span></label>
+            </div>
+          </section>
+        </div>
+      </form>
+      {% include "free_creation_audio.html" %}
+      <button id="creation-bottom" class="creation-bottom" type="button" hidden>回到底部</button>
+      <span id="creation-material-limit" hidden></span>
+      <p id="creation-upload-status" role="status" aria-live="polite"></p>
+      <p id="creation-status" role="status" aria-live="polite"></p>
+      <button id="creation-remix-retry" type="button" hidden>重试准备</button>
+      <p id="creation-demo" class="creation-demo" hidden>演示模式 · 不消耗积分</p>
+    </div>
+
+    {% if canvas_available %}
+    <section id="free-creation-canvas" aria-label="画布" hidden>
+      <div class="free-creation-gallery">
+        <div class="free-creation-gallery-heading"><a href="/assets?view=history&amp;source=canvas">全部</a></div>
+        <div class="free-creation-cards">
+          <button type="button" class="free-creation-new-canvas" id="free-creation-new-canvas">
+            <span data-creation-icon="Plus" aria-hidden="true">＋</span>新建画布
+          </button>
+          <div class="free-creation-canvas-skeleton" aria-hidden="true"></div>
+          <div class="free-creation-canvas-skeleton" aria-hidden="true"></div>
+          <div class="free-creation-canvas-skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p id="free-creation-canvas-status" role="status"></p>
+      <button type="button" id="free-creation-canvas-retry" hidden>重试加载画布</button>
+    </section>
+    {% endif %}
+  </div>
+</main>
+
+<input type="file" multiple id="creation-file" accept="image/*,video/*" hidden aria-label="选择参考文件">
+<script src="{{ public_static_url('creation-polish.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,2719 @@
+/* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=6 DENSITY=5 */
+/* ==========================================================================
+   miraduo v2.3 · Pika Art × ColorOS 17 Fluid Cloud × Purple + Gradient Orange
+   Complementary Palette:
+     - Violet Anchor: #54368E / #7C4FD6 / #DEC9FF
+     - Sunset Gradient Orange: #FF5A1F -> #FF8633 -> #FFB84D
+   Motion Architecture (6 Distinct Families, GPU transform/opacity/clip-path):
+     1. Typographic + SVG Caustic Stroke Self-Draw & Top Scroll Beam
+     2. Single-rAF Scroll Parallax (Hero Depth + Bento Photo Crop)
+     3. Staggered Clip-Path / Scale-Settle Section Reveals (visible-first)
+     4. Physics: 3D Optical Card Tilt + Magnetic Orange CTA + Tactile Click Ripple
+     5. State Transitions: Sliding Liquid Pill Glider + View-Transition Gallery
+     6. Fluid Cloud Morphing + Caustic Video Wipe + Live Run-Stream Energy Bar
+   ========================================================================== */
+
+:root {
+  --cos-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
+  --cos-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --cos-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Mode (Default): ColorOS 17 凝光紫 × 渐变橙毛玻璃 */
+  --cos-page-bg: #F5F0FA;
+  --cos-section-alt: rgba(238, 229, 252, 0.42);
+  --cos-ink: #1F192B;
+  --cos-ink-sub: #4D455E;
+  --cos-ink-muted: #665D78;
+  --cos-ink-hero: #FAF8FF;
+  --cos-ink-hero-sub: #EAE2F6;
+
+  /* Complementary Violet + Sunset Gradient Orange Tokens */
+  --cos-accent: #54368E;
+  --cos-accent-hi: #7C4FD6;
+  --cos-accent-soft: #ECE3FA;
+  --cos-accent-hero: #DEC9FF;
+  --cos-accent-fg: #FAF8FF;
+
+  --cos-orange-em: #B83D0A;
+  --cos-orange-hero: #FFB866;
+  --cos-orange-grad: linear-gradient(135deg, #FF7426 0%, #FF9640 54%, #FFC062 100%);
+  --cos-orange-deep-grad: linear-gradient(135deg, #E84E14 0%, #FF7828 54%, #FFA84C 100%);
+  --cos-vo-grad: linear-gradient(120deg, #5C39A4 0%, #8B5CF6 38%, #FF6E27 76%, #FFB84D 100%);
+  --cos-orange-ink: #240E04;
+  --cos-orange-shadow:
+    0 12px 28px -10px rgba(255, 106, 36, 0.56),
+    inset 0 1px 0 rgba(255, 248, 232, 0.72);
+  --cos-amber-bg: #FFEEDF;
+  --cos-amber-fg: #A83708;
+  --cos-amber-glow: #FF9C4A;
+  --cos-teal-bg: #E5F5F2;
+  --cos-teal-fg: #165954;
+  --cos-berry-bg: #FCE9EF;
+  --cos-berry-fg: #942D4E;
+  --cos-dark-ink: #24143B;
+
+  /* Multi-layer ColorOS 17 Frosted Glass (Violet + Warm Orange Dual Refraction) */
+  --cos-glass-bg: linear-gradient(148deg, rgba(254, 252, 255, 0.78) 0%, rgba(245, 238, 254, 0.58) 54%, rgba(255, 240, 227, 0.52) 100%);
+  --cos-glass-hover: linear-gradient(148deg, rgba(254, 253, 255, 0.90) 0%, rgba(247, 241, 255, 0.76) 56%, rgba(255, 242, 230, 0.70) 100%);
+  --cos-glass-hero: linear-gradient(142deg, rgba(36, 25, 58, 0.58) 0%, rgba(20, 15, 34, 0.70) 64%, rgba(62, 28, 16, 0.54) 100%);
+  --cos-glass-hero-hover: linear-gradient(142deg, rgba(48, 34, 76, 0.72) 0%, rgba(26, 19, 44, 0.82) 64%, rgba(78, 36, 18, 0.68) 100%);
+  --cos-glass-mega: linear-gradient(150deg, rgba(253, 251, 255, 0.88) 0%, rgba(243, 235, 254, 0.80) 62%, rgba(255, 239, 225, 0.78) 100%);
+  --cos-glass-mega-hero: linear-gradient(150deg, rgba(32, 23, 52, 0.84) 0%, rgba(18, 13, 30, 0.90) 66%, rgba(58, 26, 14, 0.82) 100%);
+  --cos-glass-blur: blur(30px) saturate(185%) brightness(1.03);
+  --cos-glass-blur-heavy: blur(38px) saturate(190%);
+  --cos-glass-border: rgba(84, 54, 142, 0.14);
+  --cos-glass-border-hi: rgba(255, 122, 46, 0.48);
+  --cos-glass-border-hero: rgba(255, 236, 220, 0.24);
+  --cos-glass-rim-top: rgba(255, 254, 255, 0.94);
+  --cos-glass-rim-hero: rgba(249, 244, 255, 0.30);
+  --cos-glass-rim-bottom: rgba(255, 136, 54, 0.36);
+  --cos-glass-shadow:
+    0 22px 50px -24px rgba(52, 26, 94, 0.20),
+    0 8px 24px -14px rgba(255, 114, 46, 0.16),
+    inset 0 1px 0 var(--cos-glass-rim-top),
+    inset 0 -1px 0 var(--cos-glass-rim-bottom);
+  --cos-glass-shadow-hero:
+    0 24px 56px -22px rgba(8, 5, 18, 0.64),
+    inset 0 1px 0 var(--cos-glass-rim-hero),
+    inset 0 -1px 0 rgba(255, 146, 68, 0.34);
+
+  /* Dual-Tone Caustic Light-Field Highlight */
+  --cos-caustic-violet: rgba(138, 90, 240, 0.22);
+  --cos-caustic-orange: rgba(255, 130, 46, 0.24);
+  --cos-scrim-hero: linear-gradient(180deg, rgba(16, 11, 28, 0.42) 0%, rgba(16, 11, 28, 0.08) 34%, rgba(20, 12, 26, 0.22) 60%, rgba(13, 10, 21, 0.82) 100%);
+  --cos-scrim-bento: linear-gradient(180deg, rgba(16, 11, 28, 0.02) 32%, rgba(18, 11, 28, 0.80) 100%);
+
+  /* Motion & Geometry */
+  --cos-nav-h: 76px;
+  --cos-r-pill: 999px;
+  --cos-r-cloud: 30px;
+  --cos-r-card: 24px;
+  --cos-r-inner: 16px;
+  --cos-ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --cos-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-appearance="dark"],
+:root[data-appearance="media"] {
+  --cos-page-bg: #0D0B14;
+  --cos-section-alt: rgba(30, 22, 46, 0.50);
+  --cos-ink: #FAF8FF;
+  --cos-ink-sub: #E1D9EF;
+  --cos-ink-muted: #A99DBF;
+
+  --cos-accent: #DEC9FF;
+  --cos-accent-hi: #ECE0FF;
+  --cos-accent-soft: #43305E;
+  --cos-accent-fg: #24143B;
+
+  --cos-orange-em: #FFB463;
+  --cos-amber-bg: #472916;
+  --cos-amber-fg: #FFB973;
+  --cos-teal-bg: #1D3735;
+  --cos-teal-fg: #9BE8DC;
+  --cos-berry-bg: #462230;
+  --cos-berry-fg: #FFA4BD;
+
+  --cos-glass-bg: linear-gradient(148deg, rgba(48, 37, 74, 0.58) 0%, rgba(22, 18, 35, 0.78) 64%, rgba(56, 26, 16, 0.62) 100%);
+  --cos-glass-hover: linear-gradient(148deg, rgba(60, 46, 92, 0.72) 0%, rgba(28, 22, 46, 0.86) 64%, rgba(72, 34, 18, 0.74) 100%);
+  --cos-glass-mega: linear-gradient(150deg, rgba(38, 28, 60, 0.88) 0%, rgba(17, 13, 28, 0.92) 68%, rgba(58, 26, 14, 0.84) 100%);
+  --cos-glass-border: rgba(244, 238, 255, 0.13);
+  --cos-glass-border-hi: rgba(255, 148, 72, 0.52);
+  --cos-glass-rim-top: rgba(235, 222, 255, 0.28);
+  --cos-glass-rim-bottom: rgba(255, 144, 62, 0.36);
+  --cos-glass-shadow:
+    0 24px 56px -22px rgba(4, 2, 10, 0.86),
+    0 10px 28px -14px rgba(255, 114, 46, 0.24),
+    inset 0 1px 0 var(--cos-glass-rim-top),
+    inset 0 -1px 0 var(--cos-glass-rim-bottom);
+  --cos-caustic-violet: rgba(186, 152, 255, 0.22);
+  --cos-caustic-orange: rgba(255, 140, 56, 0.26);
+}
+
+/* Base Page Substrate + Animated Dual-Hue Caustic Orbs behind Frosted Glass */
+html.mira-vi,
+html.mira-vi body.mira-cover-page {
+  overflow-x: clip;
+}
+
+html.mira-vi body.mira-cover-page {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cos-page-bg);
+  background-image: var(--m-stage-ambient);
+  background-attachment: fixed;
+  color: var(--cos-ink);
+  font-family: var(--cos-font-sans);
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed GPU-composited Ambient Caustic Light-Field Orbs (Violet + Gradient Orange) */
+.cos-ambient-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.cos-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.44;
+  will-change: transform;
+}
+.cos-orb-violet {
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(138, 90, 240, 0.56) 0%, rgba(138, 90, 240, 0) 70%);
+  animation: cosDriftA 18s ease-in-out infinite alternate;
+}
+.cos-orb-orange {
+  width: 42vw;
+  height: 42vw;
+  max-width: 580px;
+  max-height: 580px;
+  top: 24%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(255, 118, 42, 0.52) 0%, rgba(255, 184, 77, 0.24) 44%, rgba(255, 118, 42, 0) 72%);
+  animation: cosDriftB 21s ease-in-out infinite alternate;
+}
+.cos-orb-fusion {
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  bottom: -14%;
+  left: 32%;
+  background: radial-gradient(circle, rgba(255, 140, 56, 0.36) 0%, rgba(138, 90, 240, 0.32) 48%, rgba(138, 90, 240, 0) 72%);
+  animation: cosDriftC 24s ease-in-out infinite alternate;
+}
+
+@keyframes cosDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(6vw, 8vh, 0) scale(1.12); }
+}
+@keyframes cosDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.04); }
+  100% { transform: translate3d(-7vw, 10vh, 0) scale(0.94); }
+}
+@keyframes cosDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); }
+  100% { transform: translate3d(5vw, -7vh, 0) scale(1.10); }
+}
+
+/* Top Fixed Scroll Progress Energy Beam (Violet -> Gradient Orange) */
+.cos-scroll-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 160;
+  pointer-events: none;
+  background: var(--cos-vo-grad);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Static subtle film grain layer */
+body.mira-pika-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hide legacy cover chrome */
+html.mira-vi body.mira-pika-page > main.cover > header.topbar,
+html.mira-vi body.mira-pika-page > main.cover > button.previous,
+html.mira-vi body.mira-pika-page > main.cover > button.next,
+html.mira-vi body.mira-pika-page > main.cover > .bottom,
+html.mira-vi body.mira-pika-page > main.cover > .cover-footer {
+  display: none;
+}
+
+/* Shared ColorOS 17 Frosted Glass Utility + Dual-Tone Caustic Pointer Sheen + 3D Tilt */
+.cos-glass {
+  position: relative;
+  overflow: hidden;
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+  transition: transform 0.28s var(--cos-ease-spring), border-color 0.22s ease, box-shadow 0.28s var(--cos-ease-out), background-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cos-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(220px circle at var(--lx, 50%) var(--ly, 25%), var(--cos-caustic-orange), transparent 62%),
+      radial-gradient(360px circle at var(--lx, 50%) var(--ly, 25%), var(--cos-caustic-violet), transparent 72%);
+    transition: opacity 0.24s ease;
+  }
+  .cos-glass:hover::after {
+    opacity: 1;
+  }
+}
+
+.cos-tilt {
+  transform-style: preserve-3d;
+  transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+}
+
+/* ColorOS 17 Click Tactile Ripple */
+.cos-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.cos-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 168, 76, 0.56) 0%, rgba(138, 90, 240, 0.28) 54%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: cosRipple 0.62s var(--cos-ease-out) forwards;
+}
+@keyframes cosRipple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+
+.cos-pressable {
+  transition: transform 0.22s var(--cos-ease-spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+}
+.cos-pressable:active {
+  transform: scale(0.968);
+}
+
+/* Section Clip-Path & Scale-Settle Reveals (Visible by default; animated only when .js-motion added!) */
+.js-motion .cos-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.975);
+  clip-path: inset(0 0 10% 0 round 24px);
+  transition: opacity 0.65s var(--cos-ease-out), transform 0.72s var(--cos-ease-spring), clip-path 0.72s var(--cos-ease-out);
+  transition-delay: var(--stagger, 0ms);
+}
+.js-motion .cos-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 24px);
+}
+
+/* ==========================================================================
+   PART 1: ColorOS 17 Adaptive Frosted Header + Live Fluid Cloud Island
+   ========================================================================== */
+.cos-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  min-height: var(--cos-nav-h);
+  padding: 14px clamp(14px, 2.2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.cos-header > * {
+  pointer-events: auto;
+}
+
+.cos-header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cos-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+  box-shadow: var(--cos-glass-shadow-hero);
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.22s var(--cos-ease-spring);
+}
+.cos-brand img {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter 0.22s ease;
+}
+.cos-header.is-scrolled .cos-brand {
+  background: var(--cos-glass-bg);
+  border-color: var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+}
+:root[data-appearance="light"] .cos-header.is-scrolled .cos-brand img {
+  filter: none;
+}
+
+/* ColorOS 17 Live Fluid Cloud Capsule -> Spring Expanded Card */
+.cos-cloud-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cos-cloud-pill {
+  height: 40px;
+  padding: 0 13px 0 10px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border-hero);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.26s var(--cos-ease-spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+.cos-cloud-pill:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  border-color: var(--cos-amber-glow);
+}
+.cos-cloud-pill:active {
+  transform: scale(0.96);
+}
+.cos-header.is-scrolled .cos-cloud-pill {
+  background: var(--cos-glass-bg);
+  border-color: var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+  color: var(--cos-ink);
+}
+
+/* Complementary Violet -> Sunset Orange Live Audio Wave Bars */
+.cos-cloud-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  width: 16px;
+  justify-content: center;
+}
+.cos-cloud-wave i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-accent-hero);
+  animation: cosWave 1.15s ease-in-out infinite;
+}
+.cos-cloud-wave i:nth-child(2) {
+  animation-delay: 0.18s;
+  height: 12px;
+  background: var(--cos-orange-grad);
+}
+.cos-cloud-wave i:nth-child(3) {
+  animation-delay: 0.36s;
+  height: 8px;
+  background: var(--cos-amber-glow);
+}
+.cos-cloud-pill.is-muted .cos-cloud-wave i {
+  animation: cosWaveIdle 2.2s ease-in-out infinite;
+}
+
+@keyframes cosWave {
+  0%, 100% { transform: scaleY(0.42); }
+  50% { transform: scaleY(1.08); }
+}
+@keyframes cosWaveIdle {
+  0%, 100% { transform: scaleY(0.48); opacity: 0.72; }
+  50% { transform: scaleY(0.86); opacity: 1; }
+}
+
+.cos-cloud-card {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: min(362px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: var(--cos-r-cloud);
+  background: var(--cos-glass-mega-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid var(--cos-glass-border-hero);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  opacity: 0;
+  transform: translateY(-12px) scale(0.90);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.42s var(--cos-ease-spring);
+}
+.cos-header.is-scrolled .cos-cloud-card {
+  background: var(--cos-glass-mega);
+  border-color: var(--cos-glass-border-hi);
+  box-shadow: var(--cos-glass-shadow);
+  color: var(--cos-ink);
+}
+.cos-cloud-card.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cos-cloud-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cos-cloud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--cos-r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+}
+.cos-cloud-close {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border-hero);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.cos-header.is-scrolled .cos-cloud-close {
+  border-color: var(--cos-glass-border);
+}
+
+.cos-cloud-now {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cos-cloud-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--cos-amber-glow);
+}
+.cos-cloud-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cos-cloud-now h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.cos-cloud-now p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  opacity: 0.80;
+}
+
+/* Fluid Cloud Violet -> Orange Animated Progress Track */
+.cos-cloud-meter {
+  height: 4px;
+  border-radius: var(--cos-r-pill);
+  background: rgba(250, 248, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.cos-header.is-scrolled .cos-cloud-meter {
+  background: rgba(84, 54, 142, 0.14);
+}
+.cos-cloud-meter i {
+  display: block;
+  width: 58%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cos-vo-grad);
+  animation: cosMeterSweep 3.4s ease-in-out infinite alternate;
+}
+@keyframes cosMeterSweep {
+  0% { transform: translateX(-12%) scaleX(0.65); }
+  100% { transform: translateX(82%) scaleX(1); }
+}
+
+.cos-cloud-tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.cos-cloud-track {
+  padding: 7px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--cos-glass-border-hero);
+  background: rgba(250, 248, 255, 0.08);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--cos-ease-spring), background-color 0.18s ease, border-color 0.18s ease;
+}
+.cos-header.is-scrolled .cos-cloud-track {
+  border-color: var(--cos-glass-border);
+  background: rgba(84, 54, 142, 0.06);
+}
+.cos-cloud-track.is-active {
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  border-color: transparent;
+}
+.cos-cloud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Center Pika Art Floating Frosted Pill Nav */
+.cos-nav-wrap {
+  position: relative;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.cos-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 6px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid var(--cos-glass-border-hero);
+  box-shadow: var(--cos-glass-shadow-hero);
+  transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.cos-header.is-scrolled .cos-nav-pill {
+  background: var(--cos-glass-bg);
+  border-color: var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+}
+
+.cos-nav-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--cos-ink-hero);
+  font-family: var(--cos-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: var(--cos-r-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--cos-ease-spring);
+}
+.cos-header.is-scrolled .cos-nav-item {
+  color: var(--cos-ink);
+}
+.cos-nav-item:hover,
+.cos-nav-item.is-open {
+  background: rgba(255, 134, 51, 0.24);
+  color: var(--cos-ink-hero);
+}
+.cos-header.is-scrolled .cos-nav-item:hover,
+.cos-header.is-scrolled .cos-nav-item.is-open {
+  background: var(--cos-amber-bg);
+  color: var(--cos-amber-fg);
+}
+.cos-nav-item:active {
+  transform: scale(0.96);
+}
+.cos-caret {
+  font-size: 10px;
+  opacity: 0.72;
+  transition: transform 0.26s var(--cos-ease-spring);
+}
+.cos-nav-item.is-open .cos-caret {
+  transform: rotate(180deg);
+}
+
+/* ColorOS 17 Spring-Expanded Frosted Mega-Menu */
+.cos-mega {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  width: min(980px, calc(100vw - 32px));
+  padding: 22px 24px;
+  border-radius: var(--cos-r-cloud);
+  background: var(--cos-glass-mega-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid var(--cos-glass-border-hero);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  opacity: 0;
+  transform: translateX(-50%) translateY(-10px) scale(0.95);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.36s var(--cos-ease-spring);
+}
+.cos-header.is-scrolled .cos-mega {
+  background: var(--cos-glass-mega);
+  border-color: var(--cos-glass-border-hi);
+  box-shadow: var(--cos-glass-shadow);
+  color: var(--cos-ink);
+}
+.cos-mega.is-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cos-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 228px;
+  gap: 18px;
+  align-items: start;
+}
+.cos-mega-col {
+  min-width: 0;
+}
+.cos-mega-col h4 {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cos-amber-glow);
+  text-transform: uppercase;
+}
+.cos-header.is-scrolled .cos-mega-col h4 {
+  color: var(--cos-orange-em);
+}
+.cos-mega-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.cos-mega-col a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  white-space: normal;
+  transition: background-color 0.16s ease, transform 0.18s var(--cos-ease-spring);
+}
+.cos-mega-col a > span:first-child {
+  min-width: 0;
+}
+.cos-mega-col a:hover {
+  background: rgba(255, 134, 51, 0.18);
+  transform: translateX(3px);
+}
+.cos-header.is-scrolled .cos-mega-col a:hover {
+  background: var(--cos-amber-bg);
+}
+
+.cos-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-accent-soft);
+  color: var(--cos-accent);
+  white-space: nowrap;
+}
+.cos-badge.is-amber,
+.cos-badge.is-orange {
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+}
+.cos-badge.is-teal {
+  background: var(--cos-teal-bg);
+  color: var(--cos-teal-fg);
+}
+
+.cos-mega-preview {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--cos-glass-border-hero);
+}
+.cos-mega-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cos-mega-preview-cap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--cos-glass-hero);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--cos-ink-hero);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Header Right Action Pills */
+.cos-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cos-glass-pill {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border-hero);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.22s var(--cos-ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cos-glass-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--cos-amber-glow);
+}
+.cos-glass-pill:active {
+  transform: scale(0.965);
+}
+.cos-header.is-scrolled .cos-glass-pill,
+.cos-surface-pill {
+  background: var(--cos-glass-bg);
+  border-color: var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+  color: var(--cos-ink);
+}
+
+/* Dual-color Violet -> Orange Theme Indicator Dot */
+.cos-theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-vo-grad);
+  box-shadow: 0 0 10px rgba(255, 134, 51, 0.72);
+}
+
+/* Primary Complementary Sunset Gradient Orange CTA Pill (Magnetic-ready!) */
+.cos-cta-pill {
+  height: 42px;
+  padding: 0 19px;
+  border-radius: var(--cos-r-pill);
+  border: 0;
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  box-shadow: var(--cos-orange-shadow);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 0.24s var(--cos-ease-spring), filter 0.18s ease, box-shadow 0.22s ease;
+}
+.cos-cta-pill:hover {
+  transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 2px), 0) scale(1.02);
+  filter: brightness(1.05);
+}
+.cos-cta-pill:active {
+  transform: scale(0.96);
+}
+
+/* Secondary Amethyst Violet Pill CTA */
+.cos-violet-pill {
+  height: 42px;
+  padding: 0 19px;
+  border-radius: var(--cos-r-pill);
+  border: 0;
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  box-shadow: var(--m-cta-shadow);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.24s var(--cos-ease-spring), filter 0.18s ease;
+}
+.cos-violet-pill:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   PART 2: Pika Art Full-Bleed Hero (Original Film + Violet×Orange Motion)
+   ========================================================================== */
+html.mira-vi body.mira-pika-page main.cover {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 112px clamp(16px, 3vw, 44px) 28px;
+  box-sizing: border-box;
+  overflow: clip;
+  background-color: var(--m-ink);
+  z-index: 2;
+}
+
+html.mira-vi body.mira-pika-page main.cover .media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: 0;
+  will-change: transform;
+}
+
+html.mira-vi body.mira-pika-page main.cover .shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cos-scrim-hero);
+  pointer-events: none;
+}
+
+/* Top-Right ColorOS 17 Frosted Fluid Promo Card */
+.cos-promo-card {
+  position: absolute;
+  top: 92px;
+  right: clamp(16px, 3vw, 36px);
+  z-index: 20;
+  width: min(352px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 114px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid var(--cos-glass-border-hero);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  animation: cosFloatEnter 0.85s var(--cos-ease-spring) both;
+}
+.cos-promo-body {
+  padding: 16px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cos-promo-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--cos-r-pill);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+}
+.cos-promo-body h3 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--cos-ink-hero);
+}
+.cos-promo-body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--cos-ink-hero-sub);
+}
+.cos-promo-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: transform 0.22s var(--cos-ease-spring);
+}
+.cos-promo-btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+}
+.cos-promo-media {
+  position: relative;
+}
+.cos-promo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cos-promo-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border-hero);
+  background: rgba(16, 11, 28, 0.58);
+  backdrop-filter: blur(12px);
+  color: var(--cos-ink-hero);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+/* Center Wide-Extended Headline + Self-Drawing Violet->Orange SVG Stroke + Frosted Composer */
+.cos-hero-center {
+  position: relative;
+  z-index: 10;
+  width: min(840px, 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  will-change: transform;
+}
+
+@keyframes cosFloatEnter {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.cos-hero-h1-wrap {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  animation: cosFloatEnter 0.72s var(--cos-ease-spring) both;
+}
+
+html.mira-vi body.mira-pika-page main.cover h1.cos-hero-h1,
+.cos-hero-h1 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: clamp(36px, 5.6vw, 70px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--cos-ink-hero);
+  text-shadow: 0 12px 36px rgba(10, 6, 22, 0.58);
+  overflow-wrap: anywhere;
+}
+.cos-hero-h1 em {
+  font-style: normal;
+  color: var(--cos-orange-hero);
+  text-shadow: 0 10px 34px rgba(255, 114, 46, 0.36);
+}
+
+/* Self-drawing Complementary Violet -> Gradient Orange SVG Caustic Arc */
+.cos-hero-arc {
+  width: min(360px, 72vw);
+  height: 14px;
+  margin-top: 4px;
+  overflow: visible;
+}
+.cos-hero-arc path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 380;
+  stroke-dashoffset: 0;
+  animation: cosDrawArc 1.15s var(--cos-ease-out) 0.18s backwards;
+}
+@keyframes cosDrawArc {
+  0% { stroke-dashoffset: 380; opacity: 0.2; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.cos-hero-sub {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  line-height: 1.58;
+  color: var(--cos-ink-hero-sub);
+  animation: cosFloatEnter 0.8s var(--cos-ease-spring) 0.1s both;
+}
+
+/* ColorOS 17 Frosted Floating Prompt Composer */
+.cos-hero-prompt {
+  width: min(716px, 100%);
+  padding: 8px 8px 8px 10px;
+  border-radius: 26px;
+  background: linear-gradient(142deg, rgba(254, 252, 255, 0.90) 0%, rgba(244, 236, 254, 0.82) 60%, rgba(255, 240, 226, 0.80) 100%);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid rgba(255, 246, 236, 0.88);
+  box-shadow:
+    0 24px 58px -18px rgba(10, 6, 24, 0.60),
+    0 6px 26px -10px rgba(255, 118, 46, 0.30),
+    inset 0 1px 0 rgba(255, 254, 255, 0.96);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 10px;
+  animation: cosFloatEnter 0.86s var(--cos-ease-spring) 0.18s both;
+  transition: transform 0.26s var(--cos-ease-spring), box-shadow 0.26s ease;
+}
+.cos-hero-prompt:focus-within {
+  transform: translateY(-2.5px) scale(1.008);
+  box-shadow:
+    0 28px 66px -18px rgba(255, 108, 36, 0.44),
+    0 0 0 3px rgba(255, 148, 72, 0.56);
+}
+:root[data-appearance="dark"] .cos-hero-prompt {
+  background: var(--cos-glass-mega-hero);
+  border-color: var(--cos-glass-border-hi);
+}
+
+.cos-prompt-plus {
+  width: 44px;
+  height: 44px;
+  border-radius: 18px;
+  background: rgba(84, 54, 142, 0.12);
+  color: var(--cos-dark-ink);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.22s var(--cos-ease-spring);
+}
+:root[data-appearance="dark"] .cos-prompt-plus {
+  background: rgba(255, 148, 72, 0.16);
+  color: var(--cos-amber-fg);
+}
+.cos-prompt-plus:hover {
+  background: var(--cos-amber-bg);
+  color: var(--cos-amber-fg);
+  transform: rotate(90deg) scale(1.06);
+}
+
+.cos-prompt-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cos-dark-ink);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 4px;
+  outline: none;
+}
+.cos-prompt-input::placeholder {
+  color: var(--cos-ink-muted);
+}
+:root[data-appearance="dark"] .cos-prompt-input {
+  color: var(--cos-ink-hero);
+}
+
+.cos-prompt-go {
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  border: 0;
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  box-shadow: var(--cos-orange-shadow);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.24s var(--cos-ease-spring), filter 0.18s ease;
+}
+.cos-prompt-go:hover {
+  transform: scale(1.07);
+  filter: brightness(1.06);
+}
+.cos-prompt-go:active {
+  transform: scale(0.94);
+}
+
+/* 3 ColorOS 17 Frosted Quick-Launch Capsules */
+.cos-quick-cards {
+  width: min(766px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  animation: cosFloatEnter 0.92s var(--cos-ease-spring) 0.26s both;
+}
+.cos-quick-card {
+  padding: 10px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--cos-glass-border-hero);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  box-shadow: var(--cos-glass-shadow-hero);
+  color: var(--cos-ink-hero);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+}
+.cos-quick-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: var(--cos-amber-glow);
+  background: var(--cos-glass-hero-hover);
+}
+.cos-quick-card:active {
+  transform: scale(0.968);
+}
+.cos-quick-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--cos-glass-border-hero);
+}
+.cos-quick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cos-quick-text {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.cos-quick-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cos-quick-text small {
+  font-size: 11.5px;
+  color: var(--cos-ink-hero-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Frosted Model Dock Strip (Violet & Orange Alternating Dots) */
+.cos-model-strip {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+}
+.cos-model-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--cos-r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cos-ink-hero);
+  white-space: nowrap;
+}
+.cos-model-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-accent-hero);
+}
+.cos-model-chip.is-amber i {
+  background: var(--cos-orange-grad);
+  box-shadow: 0 0 8px rgba(255, 134, 51, 0.75);
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL SECTIONS (Purple + Sunset Orange Complementary Highlights)
+   ========================================================================== */
+.cos-section {
+  position: relative;
+  z-index: 2;
+  padding: clamp(56px, 6.8vw, 96px) clamp(18px, 3.6vw, 48px);
+}
+.cos-section.is-alt {
+  background: var(--cos-section-alt);
+}
+
+.cos-container {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.cos-sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.cos-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--cos-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cos-orange-em);
+}
+
+.cos-h2 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: clamp(26px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--cos-ink);
+  overflow-wrap: anywhere;
+}
+.cos-h2 em {
+  font-style: normal;
+  color: var(--cos-orange-em);
+}
+.cos-h2 em.is-violet {
+  color: var(--cos-accent);
+}
+
+.cos-sec-lead {
+  margin: 10px 0 0;
+  max-width: 600px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cos-ink-sub);
+}
+
+/* PART 3: What's New 5-Card Frosted Strip */
+.cos-news-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.cos-news-card {
+  border-radius: var(--cos-r-card);
+  text-decoration: none;
+  color: var(--cos-ink);
+  display: flex;
+  flex-direction: column;
+}
+.cos-news-card:hover {
+  --ty: -5px;
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-news-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.cos-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.52s var(--cos-ease-out);
+}
+.cos-news-card:hover .cos-news-thumb img {
+  transform: scale(1.06);
+}
+.cos-news-body {
+  padding: 15px 16px 18px;
+  display: grid;
+  gap: 7px;
+}
+.cos-news-body h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cos-news-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cos-ink-sub);
+}
+
+/* PART 4: 8-App Studio Matrix */
+.cos-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.cos-app-card {
+  padding: 12px;
+  border-radius: var(--cos-r-card);
+  text-decoration: none;
+  color: var(--cos-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.cos-app-card:hover {
+  --ty: -5px;
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-app-thumb {
+  border-radius: var(--cos-r-inner);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.cos-app-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.52s var(--cos-ease-out);
+}
+.cos-app-card:hover .cos-app-thumb img {
+  transform: scale(1.06);
+}
+.cos-app-card h3 {
+  margin: 0 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cos-app-card p {
+  margin: 0 4px 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cos-ink-sub);
+}
+
+/* PART 5: ColorOS 17 Sliding Liquid Glider Tabs + Pika Parallax Bento + Live Stage */
+.cos-biz-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+}
+.cos-tab-glider {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-orange-grad);
+  box-shadow: var(--cos-orange-shadow);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.38s var(--cos-ease-spring), width 0.34s var(--cos-ease-spring), opacity 0.2s ease;
+}
+.cos-biz-tabs.has-glider .cos-tab-glider,
+.cos-mood-bar.has-glider .cos-tab-glider {
+  opacity: 1;
+}
+.cos-biz-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: var(--cos-r-pill);
+  border: 0;
+  background: transparent;
+  color: var(--cos-ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, transform 0.18s var(--cos-ease-spring);
+}
+.cos-biz-tab:hover {
+  color: var(--cos-ink);
+}
+.cos-biz-tab.is-active {
+  color: var(--cos-orange-ink);
+}
+.cos-biz-tabs:not(.has-glider) .cos-biz-tab.is-active {
+  background: var(--cos-orange-grad);
+  box-shadow: var(--cos-orange-shadow);
+}
+
+.cos-pika-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.cos-pb-card {
+  position: relative;
+  min-height: 344px;
+  border-radius: 28px;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+  transition: transform 0.32s var(--cos-ease-spring), border-color 0.22s ease;
+}
+.cos-pb-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-pb-wide { grid-column: span 7; }
+.cos-pb-narrow { grid-column: span 5; }
+.cos-pb-media {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.04);
+  will-change: transform;
+}
+.cos-pb-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--cos-scrim-bento);
+}
+.cos-pb-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px 26px;
+  display: grid;
+  gap: 12px;
+}
+.cos-pb-content h3 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cos-ink-hero);
+  max-width: 24ch;
+}
+.cos-pb-pill {
+  justify-self: start;
+  padding: 8px 16px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+  color: var(--cos-ink-hero);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.24s var(--cos-ease-spring);
+}
+.cos-pb-card:hover .cos-pb-pill {
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  border-color: transparent;
+  transform: translateX(4px);
+}
+
+/* Interactive 4-Module Live Video Frosted Sheet + Caustic Wipe Shimmer */
+.cos-biz-stage {
+  padding: clamp(20px, 2.8vw, 32px);
+  border-radius: var(--cos-r-cloud);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: center;
+}
+.cos-biz-info {
+  display: grid;
+  gap: 16px;
+}
+.cos-biz-tag {
+  justify-self: start;
+  padding: 5px 12px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-amber-bg);
+  color: var(--cos-amber-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cos-biz-info h3 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cos-ink);
+}
+.cos-biz-info p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--cos-ink-sub);
+}
+.cos-biz-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cos-biz-bullets li {
+  padding: 12px 14px;
+  border-radius: var(--cos-r-inner);
+  background: var(--m-bg-elevated);
+  border: 1px solid var(--cos-glass-border);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--cos-ink);
+  display: grid;
+  gap: 4px;
+  transition: transform 0.22s var(--cos-ease-spring), border-color 0.2s ease;
+}
+.cos-biz-bullets li:hover {
+  transform: translateY(-2px);
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-biz-bullets li span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cos-ink-sub);
+}
+.cos-biz-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cos-biz-visual {
+  display: grid;
+  gap: 12px;
+}
+.cos-biz-visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cos-ink-sub);
+}
+.cos-biz-video-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--m-ink);
+  border: 1px solid var(--cos-glass-border-hi);
+}
+.cos-biz-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cos-biz-video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(138, 90, 240, 0.36) 46%, rgba(255, 134, 51, 0.42) 56%, transparent 82%);
+  transform: translateX(-130%);
+  opacity: 0;
+}
+.cos-biz-video-wrap.is-wiping::after {
+  animation: cosWipeBeam 0.65s var(--cos-ease-out);
+}
+@keyframes cosWipeBeam {
+  0% { transform: translateX(-130%); opacity: 1; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+
+/* PART 6: Popular Models Matrix (6 Frosted Cards with 3D Tilt) */
+.cos-models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.cos-model-card {
+  padding: 22px;
+  border-radius: var(--cos-r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cos-model-card:hover {
+  --ty: -5px;
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-model-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cos-model-top h3 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cos-ink);
+}
+.cos-model-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--cos-ink-sub);
+  flex: 1;
+}
+.cos-model-specs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cos-glass-border);
+  font-family: var(--cos-font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cos-ink-muted);
+}
+
+/* PART 7: Same Shot · 4 Moods Interactive Stage (Includes 紫橙凝光!) */
+.cos-mood-stage {
+  position: relative;
+  border-radius: var(--cos-r-cloud);
+  overflow: hidden;
+  aspect-ratio: 16 / 8.2;
+  min-height: 360px;
+  border: 1px solid var(--cos-glass-border-hi);
+  box-shadow: var(--cos-glass-shadow);
+  background-color: var(--m-ink);
+}
+.cos-mood-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: filter 0.55s var(--cos-ease-out), transform 0.65s var(--cos-ease-out);
+}
+.cos-mood-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(56% 52% at 14% 20%, rgba(138, 90, 240, 0.36) 0%, transparent 62%),
+    radial-gradient(54% 50% at 86% 74%, rgba(255, 118, 42, 0.38) 0%, transparent 62%);
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease;
+}
+.cos-mood-stage[data-mood="vo-caustic"] img {
+  filter: contrast(1.08) saturate(1.22);
+  transform: scale(1.02);
+}
+.cos-mood-stage[data-mood="vo-caustic"] .cos-mood-rim {
+  opacity: 1;
+}
+.cos-mood-stage[data-mood="dusk"] img {
+  filter: contrast(1.08) saturate(1.18) sepia(0.24);
+}
+.cos-mood-stage[data-mood="silver"] img {
+  filter: grayscale(0.92) contrast(1.18) brightness(1.04);
+}
+.cos-mood-overlay {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cos-mood-cap {
+  padding: 9px 16px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+  color: var(--cos-ink-hero);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cos-mood-bar {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+}
+.cos-mood-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: var(--cos-r-pill);
+  border: 0;
+  background: transparent;
+  color: var(--cos-ink-hero-sub);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, transform 0.16s var(--cos-ease-spring);
+}
+.cos-mood-btn.is-active {
+  color: var(--cos-orange-ink);
+}
+.cos-mood-bar:not(.has-glider) .cos-mood-btn.is-active {
+  background: var(--cos-orange-grad);
+}
+
+/* PART 8: Made with miraduo Gallery (View-Transition ready) */
+.cos-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.cos-gal-item {
+  position: relative;
+  margin: 0;
+  border-radius: var(--cos-r-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--cos-glass-border);
+  box-shadow: var(--cos-glass-shadow);
+  transition: transform 0.3s var(--cos-ease-spring), border-color 0.22s ease;
+}
+.cos-gal-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--cos-ease-out);
+}
+.cos-gal-item:hover img {
+  transform: scale(1.05);
+}
+.cos-gal-cap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: var(--cos-glass-hero);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border-hero);
+  color: var(--cos-ink-hero);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.cos-gal-cap span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cos-amber-glow);
+  white-space: nowrap;
+}
+
+/* PART 9: FAQ Glass Accordion & Research Cards */
+.cos-faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+.cos-faq-item {
+  border-radius: 22px;
+  padding: 0 22px;
+}
+.cos-faq-item summary {
+  list-style: none;
+  padding: 19px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cos-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cos-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.cos-faq-item summary::after {
+  content: "+";
+  width: 30px;
+  height: 30px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-amber-bg);
+  color: var(--cos-amber-fg);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--cos-ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+.cos-faq-item[open] summary::after {
+  transform: rotate(45deg);
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+}
+.cos-faq-item p {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--cos-ink-sub);
+}
+
+.cos-research-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.cos-res-card {
+  padding: 22px;
+  border-radius: var(--cos-r-card);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.cos-res-card:hover {
+  --ty: -4px;
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-res-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cos-orange-em);
+}
+.cos-res-card h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cos-ink);
+}
+.cos-res-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--cos-ink-sub);
+}
+
+/* PART 10: Final Luminous Violet × Gradient Orange CTA Sheet & Pika Footer */
+.cos-final-cta {
+  margin-top: 56px;
+  padding: clamp(38px, 5vw, 64px) clamp(20px, 4vw, 48px);
+  border-radius: 34px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  border-color: var(--cos-glass-border-hi);
+}
+.cos-final-cta h2 {
+  margin: 0;
+  font-family: var(--cos-font-display);
+  font-size: clamp(28px, 3.8vw, 46px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--cos-ink);
+}
+.cos-final-cta p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--cos-ink-sub);
+}
+.cos-final-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cos-footer {
+  position: relative;
+  z-index: 2;
+  padding: 56px clamp(18px, 3.6vw, 48px) 36px;
+  border-top: 1px solid var(--cos-glass-border);
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+}
+.cos-footer-cols {
+  width: min(1240px, 100%);
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.cos-footer-brand {
+  height: 26px;
+  width: auto;
+  display: block;
+  margin-bottom: 12px;
+}
+:root[data-appearance="dark"] .cos-footer-brand {
+  filter: brightness(0) invert(1);
+}
+.cos-footer-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--cos-ink-sub);
+  max-width: 260px;
+}
+.cos-footer-col h4 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cos-ink);
+}
+.cos-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.cos-footer-col a {
+  text-decoration: none;
+  font-size: 13.5px;
+  color: var(--cos-ink-sub);
+  transition: color 0.16s ease;
+}
+.cos-footer-col a:hover {
+  color: var(--cos-orange-em);
+}
+.cos-footer-inner {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--cos-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--cos-ink-muted);
+}
+.cos-footer-links {
+  display: inline-flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cos-footer-links button,
+.cos-footer-links a {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--cos-ink-sub);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.cos-footer-links button:hover,
+.cos-footer-links a:hover {
+  color: var(--cos-orange-em);
+}
+
+/* ColorOS 17 Fluid Cloud Toast Notification (with Violet->Orange Progress Line) */
+.cos-fluid-toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 200;
+  transform: translateX(-50%) translateY(-16px) scale(0.90);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  padding: 10px 18px 12px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-mega);
+  backdrop-filter: var(--cos-glass-blur-heavy);
+  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
+  border: 1px solid var(--cos-glass-border-hi);
+  box-shadow: var(--cos-glass-shadow);
+  color: var(--cos-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.24s ease, transform 0.38s var(--cos-ease-spring);
+}
+.cos-fluid-toast::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--cos-vo-grad);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.cos-fluid-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.cos-fluid-toast.is-show::after {
+  animation: cosToastBar 2.6s linear forwards;
+}
+@keyframes cosToastBar {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+/* ==========================================================================
+   INTERIOR STUDIO (/free-creation): Pika × ColorOS 17 Purple+Orange Workbench
+   ========================================================================== */
+body.creation-view .workspace-studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+}
+
+.cos-studio-topbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-bg);
+  border: 1px solid var(--cos-glass-border);
+}
+.cos-studio-topbar a {
+  padding: 6px 13px;
+  border-radius: var(--cos-r-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cos-ink-sub);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--cos-ease-spring);
+}
+.cos-studio-topbar a.is-active {
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  box-shadow: var(--cos-orange-shadow);
+}
+
+/* Module Sub-Tabs Bar inside /free-creation (e.g. 穿搭换衣 / 爆款复刻57套 / 智能口播) */
+.cos-module-subtabs {
+  width: min(980px, 100%);
+  margin: 0 auto 16px;
+  padding: 12px 18px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cos-subtab-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cos-subtab-pill {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border);
+  background: var(--m-bg-elevated);
+  color: var(--cos-ink-sub);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--cos-ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.cos-subtab-pill:hover {
+  color: var(--cos-ink);
+  border-color: var(--cos-glass-border-hi);
+  transform: translateY(-1px);
+}
+.cos-subtab-pill.is-active {
+  background: var(--m-cta-bg);
+  color: var(--m-cta-fg);
+  border-color: transparent;
+  box-shadow: var(--m-cta-shadow);
+}
+
+.cos-studio-feed {
+  width: min(980px, 100%);
+  margin: 0 auto 24px;
+  padding: 18px 20px;
+  border-radius: var(--cos-r-cloud);
+}
+.cos-studio-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cos-studio-feed-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cos-ink);
+}
+.cos-studio-feed-meta {
+  font-size: 12px;
+  color: var(--cos-ink-muted);
+}
+
+.cos-studio-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cos-studio-tile {
+  position: relative;
+  border: 1px solid var(--cos-glass-border);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  aspect-ratio: 16 / 10;
+  cursor: pointer;
+  background-color: var(--m-ink);
+  text-align: left;
+  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+.cos-studio-tile:hover {
+  --ty: -4px;
+  border-color: var(--cos-glass-border-hi);
+  box-shadow: 0 14px 32px -14px rgba(255, 118, 46, 0.36);
+}
+.cos-studio-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--cos-ease-out);
+}
+.cos-studio-tile:hover img {
+  transform: scale(1.06);
+}
+.cos-studio-tile-cap {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--cos-glass-hero);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--cos-ink-hero);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cos-studio-tile-cap em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--cos-amber-glow);
+  white-space: nowrap;
+}
+
+/* ColorOS 17 Fluid Cloud Run-Stream Panel (with Violet->Orange Fluid Progress Beam) */
+.cos-run-cloud {
+  position: relative;
+  width: min(980px, 100%);
+  margin: 0 auto 20px;
+  padding: 18px 20px 16px;
+  border-radius: var(--cos-r-cloud);
+  display: grid;
+  gap: 14px;
+}
+.cos-run-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--cos-vo-grad);
+  transform-origin: left center;
+  transform: scaleX(0.18);
+  transition: transform 0.55s var(--cos-ease-spring);
+}
+.cos-run-cloud.is-running .cos-run-beam {
+  animation: cosRunShimmer 1.8s ease-in-out infinite;
+}
+@keyframes cosRunShimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+
+.cos-run-cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cos-run-tenses {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cos-ink);
+}
+.cos-run-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-orange-grad);
+  display: inline-block;
+  margin-right: 6px;
+}
+.cos-run-cloud.is-running .cos-run-dot {
+  animation: cosPulse 1.4s ease-in-out infinite;
+}
+@keyframes cosPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.28); }
+}
+
+.cos-run-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cos-run-receipt {
+  font-family: var(--cos-font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cos-ink-muted);
+}
+.cos-stop-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--cos-r-pill);
+  border: 1px solid var(--cos-glass-border-hi);
+  background: var(--cos-berry-bg);
+  color: var(--cos-berry-fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, transform 0.2s var(--cos-ease-spring);
+}
+.cos-stop-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.cos-run-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cos-run-step {
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--m-bg-elevated);
+  border: 1px solid var(--cos-glass-border);
+  display: grid;
+  gap: 4px;
+  transition: transform 0.28s var(--cos-ease-spring), border-color 0.24s ease, background-color 0.24s ease;
+}
+.cos-run-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cos-ink);
+}
+.cos-run-step-top time {
+  font-family: var(--cos-font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cos-ink-muted);
+}
+.cos-run-step p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cos-ink-sub);
+}
+.cos-run-step[data-state="active"] {
+  border-color: var(--cos-glass-border-hi);
+  background: var(--cos-amber-bg);
+  transform: translateY(-2px);
+}
+.cos-run-step[data-state="active"] .cos-run-step-top,
+.cos-run-step[data-state="active"] .cos-run-step-top time {
+  color: var(--cos-amber-fg);
+}
+.cos-run-step[data-state="stopped"] {
+  opacity: 0.72;
+}
+
+/* Workspace Studio Header Single-Row Layout + Dark/Light Native Usage Pill */
+html.mira-vi body.workspace-studio-page > .workspace-studio-header {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border-bottom: 1px solid var(--cos-glass-border);
+}
+html.mira-vi body.workspace-studio-page > .workspace-studio-header h1.workspace-studio-title {
+  font-size: clamp(20px, 1.7vw, 24px);
+  color: var(--cos-ink);
+  flex-shrink: 0;
+}
+html.mira-vi body.workspace-studio-page > .workspace-studio-header .conversation-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+html.mira-vi body.workspace-studio-page > .workspace-studio-header .cos-studio-header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+html.mira-vi body.workspace-studio-page > .workspace-studio-header .workspace-header-actions {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+html.mira-vi body.workspace-studio-page > .workspace-studio-header .cos-glass-pill {
+  height: 36px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+html.mira-vi #usage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--cos-r-pill);
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  border: 1px solid var(--cos-glass-border);
+  color: var(--cos-ink-sub);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+html.mira-vi #usage-badge:hover {
+  border-color: var(--cos-glass-border-hi);
+  color: var(--cos-ink);
+}
+html.mira-vi #usage-badge .usage-badge-amount {
+  color: var(--cos-orange-em);
+  font-weight: 700;
+}
+@media (max-width: 1240px) {
+  html.mira-vi body.workspace-studio-page > .workspace-studio-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* Composer spacing & Sunset Orange Send Button */
+body.creation-view .creation-input-row {
+  gap: 24px;
+}
+body.creation-view .creation-input-wrap {
+  padding-left: 8px;
+}
+body.creation-view .creation-composer textarea#creation-input {
+  padding: 4px 12px !important;
+  box-sizing: border-box;
+}
+html.mira-vi body.creation-view #creation-settings-toggle,
+html.mira-vi body.creation-view #creation-duration-toggle {
+  background: var(--m-btn-secondary-bg);
+  color: var(--cos-ink-sub);
+  border: 1px solid var(--cos-glass-border);
+  border-radius: 10px;
+}
+html.mira-vi body.creation-view #creation-settings-toggle:hover,
+html.mira-vi body.creation-view #creation-duration-toggle:hover,
+html.mira-vi body.creation-view #creation-settings-toggle[aria-expanded="true"],
+html.mira-vi body.creation-view #creation-duration-toggle[aria-expanded="true"] {
+  background: var(--cos-accent-soft);
+  color: var(--cos-ink);
+  border-color: var(--cos-glass-border-hi);
+}
+html.mira-vi body.creation-view .creation-tools .creation-audio:has(input:checked) {
+  background: var(--cos-accent-soft);
+  color: var(--cos-accent);
+}
+body.creation-view #creation-send:not(:disabled) {
+  background: var(--cos-orange-grad);
+  color: var(--cos-orange-ink);
+  box-shadow: var(--cos-orange-shadow);
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE FLOOR (320 / 375 / 414 / 768 / 1280 / 1440)
+   ========================================================================== */
+@media (max-width: 1360px) {
+  .cos-nav-item {
+    padding: 7px 9px;
+    font-size: 12.5px;
+  }
+  .cos-glass-pill {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .cos-cta-pill {
+    padding: 0 15px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 1140px) {
+  .cos-nav-wrap {
+    display: none;
+  }
+  .cos-promo-card {
+    display: none;
+  }
+  .cos-news-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cos-apps-grid,
+  .cos-gallery-grid,
+  .cos-research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cos-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .cos-quick-cards,
+  .cos-biz-stage,
+  .cos-models-grid,
+  .cos-studio-feed-grid,
+  .cos-run-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cos-pb-wide,
+  .cos-pb-narrow {
+    grid-column: span 12;
+    min-height: 260px;
+  }
+  .cos-news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cos-cloud-pill span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .cos-header-right .cos-glass-pill[data-pm-open-login] {
+    display: none;
+  }
+  .cos-news-grid,
+  .cos-apps-grid,
+  .cos-gallery-grid,
+  .cos-research-grid,
+  .cos-biz-bullets,
+  .cos-footer-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cos-mood-stage {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cos-glass,
+  .cos-brand,
+  .cos-cloud-pill,
+  .cos-cloud-card,
+  .cos-nav-pill,
+  .cos-mega,
+  .cos-glass-pill,
+  .cos-promo-card,
+  .cos-hero-prompt,
+  .cos-quick-card,
+  .cos-model-strip,
+  .cos-biz-tabs,
+  .cos-pb-pill,
+  .cos-mood-cap,
+  .cos-mood-bar,
+  .cos-gal-cap,
+  .cos-footer,
+  .cos-fluid-toast {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--m-bg-panel);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cos-orb,
+  .cos-cloud-wave i,
+  .cos-cloud-meter i,
+  .cos-hero-arc path,
+  .cos-promo-card,
+  .cos-hero-h1-wrap,
+  .cos-hero-sub,
+  .cos-hero-prompt,
+  .cos-quick-cards,
+  .cos-run-cloud.is-running .cos-run-dot,
+  .cos-run-cloud.is-running .cos-run-beam {
+    animation: none;
+  }
+  .js-motion .cos-reveal {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
