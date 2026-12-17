@@ -37,15 +37,68 @@ html.mira-vi :is(code, pre, .m-type-code, .cos-wf-step) {
   font-family: var(--m-font-code) !important;
 }
 
-/* 1. Global Workspace Canvas & Typography Override (beats legacy body.mira-editorial / .viral-page / .usage-page) */
-html.mira-vi body:is(.mira-editorial, .viral-page, .workspace-shell, .account-page):not(.mira-cover-page),
-html.mira-vi body:has(.usage-page) {
-  background-color: var(--m-bg-canvas);
-  background-image: var(--m-stage-ambient);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: var(--m-fg-primary);
-  font-family: var(--m-font-body);
+/* 0b. UNIVERSAL LEGACY CSS VARIABLE BRIDGE (Kills all hardcoded light surface tokens in Dark & Light modes) */
+html.mira-vi,
+html.mira-vi body,
+html.mira-vi .commerce-workspace,
+html.mira-vi body.points-experience.commerce-workspace,
+html.mira-vi body.points-experience.commerce-workspace[data-admin],
+html.mira-vi .commerce-page .payment-workspace {
+  --bill-paper: var(--m-bg-canvas) !important;
+  --bill-card: var(--m-bg-panel) !important;
+  --bill-ink: var(--m-fg-primary) !important;
+  --bill-muted: var(--m-fg-muted) !important;
+  --bill-line: var(--m-border) !important;
+  --bill-accent: var(--m-role-amethyst-fg) !important;
+  --bill-soft: var(--m-bg-elevated) !important;
+
+  --admin-ink: var(--m-fg-primary) !important;
+  --admin-muted: var(--m-fg-muted) !important;
+  --admin-line: var(--m-border) !important;
+  --admin-soft: var(--m-bg-elevated) !important;
+  --admin-accent: var(--m-role-amber-fg) !important;
+
+  --commerce-paper: var(--m-bg-canvas) !important;
+  --commerce-ink: var(--m-fg-primary) !important;
+  --commerce-rose: var(--m-role-amber-fg) !important;
+  --commerce-line: var(--m-border) !important;
+
+  --pay-surface: var(--m-bg-panel) !important;
+  --pay-success: var(--m-role-teal-fg) !important;
+  --pay-success-bg: var(--m-role-teal-bg) !important;
+  --pay-attention: var(--m-role-amber-fg) !important;
+  --pay-attention-bg: var(--m-role-amber-bg) !important;
+  --pay-error: var(--m-role-berry-fg) !important;
+  --pay-error-bg: var(--m-role-berry-bg) !important;
+
+  --announcement-paper: var(--m-bg-panel) !important;
+  --announcement-ink: var(--m-fg-primary) !important;
+  --announcement-muted: var(--m-fg-muted) !important;
+  --announcement-line: var(--m-border) !important;
+  --announcement-tint: var(--m-bg-elevated) !important;
+  --announcement-accent: var(--m-role-amber-fg) !important;
+
+  --si-ink: var(--m-fg-primary) !important;
+  --si-line: var(--m-border) !important;
+  --si-accent: var(--m-role-amber-fg) !important;
+
+  --surface: var(--m-bg-panel) !important;
+  --mira-surface: var(--m-bg-elevated) !important;
+  --card: var(--m-bg-panel) !important;
+  --bg: var(--m-bg-canvas) !important;
+  --cream: var(--m-bg-elevated) !important;
+}
+
+/* 1. Global Workspace Canvas & Typography Override (beats legacy body.mira-editorial / .viral-page / billing-ui.css !important) */
+html.mira-vi body:not(.mira-cover-page),
+html.mira-vi body:is(.mira-editorial, .viral-page, .workspace-shell, .account-page, .commerce-workspace, .points-experience):not(.mira-cover-page),
+html.mira-vi body:has(:is(.usage-page, .tc-page, .calls-page, .billing-control-page, .credits-page, .commerce-page, .admin-content-frame)) {
+  background-color: var(--m-bg-canvas) !important;
+  background-image: var(--m-stage-ambient) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: var(--m-fg-primary) !important;
+  font-family: var(--m-font-body) !important;
 }
 
 /* 2. Production Studio (/, /studio, /v1 -> production.html body.mira-editorial) */
@@ -302,42 +355,247 @@ html.mira-vi .support-message {
   color: var(--m-fg-primary);
 }
 
-/* 6. Usage, Credits, Billing, Account & Admin Settings */
-html.mira-vi .usage-card,
-html.mira-vi .usage-panel,
-html.mira-vi .usage-dialog {
-  background: var(--m-glass-strong);
+/* 6. Universal Commerce, Points, Billing, Credits, Usage, Account & Admin Dark/Light Parity Lock
+   Beats every legacy hardcoded flat white background rule across all 34 templates */
+html.mira-vi body .commerce-page :is(
+  #admin,
+  .commerce-admin-panel,
+  #commerce-orders,
+  #commerce-operations,
+  #commerce-reports,
+  #payment-launch,
+  #payment-test-orders,
+  #bank-settlements,
+  .package-card,
+  .card,
+  .editor,
+  #package-editors .editor,
+  #config-review,
+  .receipt-confirmation,
+  .payment-desk,
+  .payment-report,
+  #entitlement-history section,
+  #commerce-reports section
+),
+html.mira-vi body :is(
+  .tc-card,
+  .tc-panel,
+  .calls-metric,
+  .calls-table-card,
+  .calls-filter,
+  .usage-card,
+  .usage-panel,
+  .usage-records-panel,
+  #usage-panel-users,
+  .usage-report-filter,
+  .billing-control-page section,
+  .billing-control-page .billing-audiences section,
+  .credits-card,
+  .credits-section,
+  .admin-content-frame,
+  .summary-card,
+  .account-overview,
+  .account-inline-form,
+  .account-panel,
+  .auth-card,
+  .tc-dialog,
+  .tc-drawer,
+  #calls-detail,
+  .usage-dialog,
+  .users-dialog,
+  .account-confirm-dialog,
+  .al-dialog,
+  .support-image-dialog,
+  .billing-control-page dialog
+) {
+  background: var(--m-glass-strong) !important;
   backdrop-filter: var(--m-glass-blur);
   -webkit-backdrop-filter: var(--m-glass-blur);
-  border: 1px solid var(--m-border);
-  border-radius: var(--m-r-lg);
-  color: var(--m-fg-primary);
+  border: 1px solid var(--m-border) !important;
+  border-radius: var(--m-r-lg) !important;
+  box-shadow: var(--m-glass-shadow) !important;
+  color: var(--m-fg-primary) !important;
 }
-html.mira-vi .usage-page th,
-html.mira-vi .usage-dialog th {
-  background: var(--m-bg-elevated);
-  color: var(--m-fg-muted);
-  border-bottom: 1px solid var(--m-border);
+
+/* Elevated sub-surfaces inside Commerce / Billing / Admin / Asset / Support pages */
+html.mira-vi body .commerce-page :is(
+  .config-lock-bar,
+  .admin-base-rules,
+  .admin-package-columns,
+  .admin-version,
+  .package-credits,
+  .summary > div,
+  #wallet.summary > div,
+  #current-recharge,
+  .payment-provider,
+  .payment-badge,
+  .payment-message,
+  .payment-empty,
+  .payment-check,
+  .payment-metrics > div,
+  .payment-guide a,
+  .receipt-confirm-summary,
+  .admin-package-state,
+  .package-disclaimer,
+  #status:not(:empty),
+  .commerce-admin-panel .fields > label:has(input[type="checkbox"])
+),
+html.mira-vi body :is(
+  .billing-hub-nav,
+  .commerce-admin-nav,
+  .customer-page-nav,
+  .billing-related-pages > nav,
+  .billing-section-jumps,
+  .tc-badge,
+  .tc-warning,
+  .tc-issue-state,
+  .usage-state,
+  .usage-creative-prompt p,
+  .user-state,
+  .user-more,
+  #users-bulk,
+  .account-session-badge,
+  .account-center-notice,
+  .account-form-notice,
+  .account-banner,
+  .account-status,
+  .calls-model,
+  .notice,
+  .community-tag,
+  .announcement-tag,
+  .al-scope,
+  .ta-portrait-tabs,
+  .ta-members-intro,
+  .ta-invites .ta-row,
+  .ta-folder,
+  .ta-certification-badge,
+  .support-reply,
+  .support-inbox-page .support-message,
+  .creation-subject-stage,
+  .creation-subject-main,
+  .creation-subject-strip,
+  .creation-subject-token,
+  .creation-subject-audio-row,
+  .records-list .run-state
+) {
+  background: var(--m-bg-elevated) !important;
+  color: var(--m-fg-primary) !important;
+  border-color: var(--m-border) !important;
 }
-html.mira-vi .usage-page :is(th, td),
-html.mira-vi .usage-dialog :is(th, td) {
-  border-bottom-color: var(--m-border);
-  color: var(--m-fg-secondary);
+
+/* Preserve readable hover/active states on nav bars & expandable summaries */
+html.mira-vi body :is(.billing-hub-nav, .commerce-admin-nav, .customer-page-nav) a {
+  color: var(--m-fg-secondary) !important;
+  background: transparent !important;
 }
-html.mira-vi .usage-page input,
-html.mira-vi .usage-page select,
-html.mira-vi .usage-page button:not(.usage-primary) {
-  background: var(--m-bg-input);
-  border-color: var(--m-border);
-  color: var(--m-fg-primary);
+html.mira-vi body :is(.billing-hub-nav, .commerce-admin-nav, .customer-page-nav) a:is(:hover, :focus-visible, [aria-current="page"]),
+html.mira-vi body .commerce-page .admin-package-summary:hover,
+html.mira-vi body .commerce-page details[open] > .admin-package-summary,
+html.mira-vi body .commerce-page .payment-guide a:hover,
+html.mira-vi body :is(.al-scope, .al-categories, .ta-portrait-tabs, .ah-tabs, .ah-filters) button[aria-pressed="true"] {
+  background: var(--m-bg-selected) !important;
+  color: var(--m-fg-primary) !important;
+  border-color: var(--m-border-strong) !important;
 }
-html.mira-vi .usage-page .usage-primary,
-html.mira-vi .usage-dialog .usage-primary {
-  background: var(--m-cta-orange-bg);
-  color: var(--m-cta-orange-fg);
-  border-color: transparent;
+
+/* Guarantee 100% crisp ink contrast across all legacy text / heading / metric elements */
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page, .account-page, .admin-content-frame) :is(h1, h2, h3, h4, strong, legend, summary, .admin-package-price, .admin-package-points) {
+  color: var(--m-fg-primary) !important;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page, .account-page, .admin-content-frame) :is(.muted, small, p, label, .tc-muted, .usage-muted, .tc-sub, .calls-footnote, .tc-empty, .billing-audience-note, .admin-related-links, .admin-package-columns span, .admin-package-title small, .package-audience, .package-validity, .admin-package-rights label) {
+  color: var(--m-fg-secondary) !important;
+}
+html.mira-vi body .commerce-page #admin .config-lock-bar p {
+  color: var(--m-fg-primary) !important;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page) a:not(.customer-primary-action):not(.customer-secondary-action):not([aria-current="page"]) {
+  color: var(--m-role-amber-fg) !important;
+}
+html.mira-vi body .calls-money {
+  color: var(--m-role-amber-fg) !important;
+}
+html.mira-vi body .commerce-page .payment-workspace [data-tone="success"] {
+  background: var(--m-role-teal-bg) !important;
+  color: var(--m-role-teal-fg) !important;
+}
+html.mira-vi body .commerce-page .payment-workspace [data-tone="attention"] {
+  background: var(--m-role-amber-bg) !important;
+  color: var(--m-role-amber-fg) !important;
+}
+html.mira-vi body .commerce-page .payment-workspace [data-tone="error"] {
+  background: var(--m-role-berry-bg) !important;
+  color: var(--m-role-berry-fg) !important;
+}
+
+/* Tables across Commerce, Usage, Credits, Team-Credits, Calls & Admin */
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .usage-dialog, .billing-control-page, .credits-page, .admin-content-frame) th {
+  background: var(--m-bg-elevated) !important;
+  color: var(--m-fg-muted) !important;
+  border-bottom: 1px solid var(--m-border) !important;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .usage-dialog, .billing-control-page, .credits-page, .admin-content-frame) td {
+  color: var(--m-fg-primary) !important;
+  border-bottom: 1px solid var(--m-border) !important;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page) tbody tr:hover {
+  background: var(--m-bg-elevated) !important;
+}
+
+/* Form Controls, Readonly Fields & Buttons across all 34 legacy templates */
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page, .account-page, .admin-content-frame, .support-page, .tc-dialog, .tc-drawer, .usage-dialog, .users-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea, .workspace-select-toggle) {
+  background: var(--m-bg-input) !important;
+  border: 1px solid var(--m-border-strong) !important;
+  color: var(--m-fg-primary) !important;
+  border-radius: var(--m-r-sm);
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .usage-page, .admin-content-frame) :is(input:disabled, input:read-only, textarea:read-only, [readonly], #config-fields:disabled .workspace-select-toggle) {
+  background: var(--m-bg-elevated) !important;
+  color: var(--m-fg-secondary) !important;
+  -webkit-text-fill-color: var(--m-fg-secondary) !important;
+  border-color: var(--m-border) !important;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page, .account-page, .admin-content-frame, .support-page, .tc-dialog, .tc-drawer, .usage-dialog, .users-dialog) :is(button, .tc-button, .calls-button, .usage-button, .account-secondary, .customer-secondary-action, .payment-secondary) {
+  background: var(--m-btn-secondary-bg) !important;
+  border: 1px solid var(--m-border-strong) !important;
+  color: var(--m-btn-secondary-fg) !important;
   border-radius: var(--m-r-pill);
-  font-weight: 700;
+}
+html.mira-vi body :is(.commerce-page, .tc-page, .calls-page, .usage-page, .billing-control-page, .credits-page, .account-page, .admin-content-frame, .support-page) :is(button, .tc-button, .calls-button, .usage-button, .account-secondary, .customer-secondary-action):hover:not(:disabled) {
+  background: var(--m-bg-elevated) !important;
+  border-color: var(--m-focus-ring) !important;
+}
+
+/* Unified High-Contrast Sunset Orange Primary CTAs across Commerce / Billing / Credits / Admin */
+html.mira-vi body :is(
+  .commerce-page button[type="submit"],
+  .commerce-page #config-unlock,
+  .commerce-page #receipt-confirm-submit,
+  .commerce-page .customer-primary-action,
+  .commerce-page .package-card:is([data-package="merchant"], [data-package="bulk"], [data-package="studio"]) button,
+  .usage-page .usage-primary,
+  .usage-dialog .usage-primary,
+  .tc-page .tc-primary,
+  .tc-dialog .tc-primary,
+  .tc-drawer .tc-primary,
+  .calls-page .calls-primary,
+  .credits-page .credits-primary,
+  .account-page .account-primary,
+  .billing-control-page button[type="submit"],
+  .admin-content-frame .primary
+) {
+  background: var(--m-cta-orange-bg) !important;
+  color: var(--m-cta-orange-fg) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--m-r-pill) !important;
+  box-shadow: var(--m-cta-orange-shadow) !important;
+  font-weight: 700 !important;
+}
+
+/* Asset cards & history tiles */
+html.mira-vi body :is(.al-card, .al-cover, .ta-cover, .ah-thumb) {
+  background: var(--m-bg-panel) !important;
+  color: var(--m-fg-primary) !important;
+  border-color: var(--m-border) !important;
 }
 
 /* Auto-injected Universal Header Tools (Theme Toggle & Home Pill on any workspace header) */

@@ -2507,7 +2507,7 @@ html.mira-vi body.creation-view button.cos-subtab-card:active {
 }
 .cos-subtab-name {
   font-family: var(--cos-font-display);
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.018em;
@@ -2640,25 +2640,20 @@ html.mira-vi body.creation-view button.cos-wf-slot:hover {
   color: var(--cos-ink-sub);
 }
 
-/* Always-On Brand m Logo Cursor (Desktop pointer:fine only; text inputs keep native I-beam) */
+/* Always-On Brand m Logo Cursor (Homepage Cover ONLY; interior workspace keeps native OS pointer) */
 @media (hover: hover) and (pointer: fine) {
-  html.has-brand-cursor,
-  html.has-brand-cursor a,
-  html.has-brand-cursor button,
-  html.has-brand-cursor [role="button"],
-  html.has-brand-cursor summary,
-  html.has-brand-cursor label {
+  html.has-brand-cursor body.mira-cover-page,
+  html.has-brand-cursor body.mira-cover-page a,
+  html.has-brand-cursor body.mira-cover-page button,
+  html.has-brand-cursor body.mira-cover-page [role="button"],
+  html.has-brand-cursor body.mira-cover-page summary,
+  html.has-brand-cursor body.mira-cover-page label {
     cursor: none !important;
   }
-  html.has-brand-cursor input,
-  html.has-brand-cursor textarea,
-  html.has-brand-cursor select {
+  html.has-brand-cursor body.mira-cover-page input,
+  html.has-brand-cursor body.mira-cover-page textarea,
+  html.has-brand-cursor body.mira-cover-page select {
     cursor: text !important;
-  }
-  html.has-brand-cursor canvas,
-  html.has-brand-cursor #free-creation-canvas,
-  html.has-brand-cursor #free-creation-canvas * {
-    cursor: auto !important;
   }
 }
 

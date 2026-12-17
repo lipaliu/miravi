@@ -3,7 +3,7 @@
    miraduo v2.6 · 4 Official Business Modules × 2×2 Independent Workflows × Kinetic Cursor
    Official Modules (Locked):
      01. ecommerce  -> AI电商图片
-     02. shortvideo -> AI短视频带货（服装换衣爆款 / 口播视频 / 爆款复刻 / 直播间）
+     02. shortvideo -> AI短视频带货（服装短视频爆款换装复刻 / 口播视频 / 爆款复刻 / 直播间）
      03. beauty     -> AI颜值变现（一键九宫格 / 颜值转场）
      04. drama      -> AI微短剧带货（微短剧工坊）
    ========================================================================== */
@@ -35,7 +35,7 @@
       id: 'editorial',
       short: '样片 · 高定动态',
       name: '高定成衣动态秀场',
-      sub: 'AI短视频带货 · 服装换衣爆款',
+      sub: 'AI短视频带货 · 服装短视频爆款换装复刻',
       video: '/static/mira/cover/film-05-original.mp4',
       poster: '/static/miraduo/v2/media/creative-cover.jpg',
     },
@@ -102,7 +102,7 @@
         {
           title: '四大带货工作流',
           items: [
-            { label: '服装换衣爆款', href: '/free-creation?module=shortvideo-hub&workflow=apparel-swap' },
+            { label: '服装短视频爆款换装复刻', href: '/free-creation?module=shortvideo-hub&workflow=apparel-swap' },
             { label: '口播视频', href: '/free-creation?module=shortvideo-hub&workflow=talking-video' },
             { label: '爆款复刻（57 套动作）', href: '/free-creation?module=shortvideo-hub&workflow=viral-clone' },
             { label: '直播间', href: '/free-creation?module=shortvideo-hub&workflow=live-room' },
@@ -126,7 +126,7 @@
         },
       ],
       img: '/static/mira/cover/still-city-original.png',
-      cap: 'AI短视频带货 · 服装换衣爆款、口播视频、爆款复刻、直播间',
+      cap: 'AI短视频带货 · 服装短视频爆款换装复刻、口播视频、爆款复刻、直播间',
     },
     beauty: {
       cols: [
@@ -209,17 +209,17 @@
     },
     shortvideo: {
       tag: 'AI短视频带货',
-      title: '服装换衣爆款、口播视频、爆款复刻、直播间独立成流',
-      desc: '四大高频短视频带货工作流各自独立，点击任一入口直接进入专属流程，一键生成能挂车、能投流的商业带货成片。',
+      title: '服装短视频爆款换装复刻、口播视频、爆款复刻、直播间独立成流',
+      desc: '四大高频短视频带货工作流各自独立，点击任一入口直接进入专属流程，一键生成爆款挂车带货成片。',
       bullets: [
-        ['服装换衣爆款', '传成衣图 + 选模特动作，100% 还原面料垂坠与肤色'],
+        ['服装短视频爆款换装复刻', '找对标参考视频，一键换成自家衣服，直出爆款挂车视频'],
         ['口播视频', '信息流真人讲解与美妆口红高反光微距同步直出'],
         ['爆款复刻', '内置 57 套高转化商业动作，一键替换自家商品'],
         ['直播间', 'AI 虚拟人与实景直播间搭建、脚本及高转化切片'],
       ],
       video: '/static/mira/cover/film-city-original.mp4',
       poster: '/static/mira/cover/still-city-original.png',
-      label: 'AI短视频带货样片 · 服装换衣爆款直出',
+      label: 'AI短视频带货样片 · 服装短视频爆款换装复刻直出',
       ctaHref: '/free-creation?module=shortvideo-hub',
       ctaLabel: '进入 AI短视频带货 →',
     },
@@ -325,18 +325,18 @@
       subtabs: [
         {
           id: 'apparel-swap',
-          label: '服装换衣爆款',
-          desc: '上传成衣图与模特参考动作，自动贴合面料版型完成换衣，直出 9:16 挂车带货视频。',
-          steps: ['传成衣图', '选模特动作', '自动换衣出片'],
+          label: '服装短视频爆款换装复刻',
+          desc: '找对标爆款参考视频，一键换成自家衣服，自动贴合面料版型，直出爆款挂车带货视频。',
+          steps: ['找对标参考', '一键换自家衣服', '直出爆款带货视频'],
           mode: 'video',
           nativeHref: '/production',
           img: '/static/mira/cover/still-city-original.png',
           slots: [
-            { step: '01', title: '上传要换的服装图', hint: '支持平铺、挂拍、人台或实拍成衣，100% 保留纹理', action: 'upload' },
-            { step: '02', title: '选定出镜人物 / 模特', hint: '从资产库选取已授权模特或固定品牌形象', action: 'assets' },
-            { step: '03', title: '选定参考动作视频', hint: '套用街拍走秀、转身展示等动作完成动态换装', action: 'prompt' },
+            { step: '01', title: '上传对标爆款参考视频', hint: '导入想复刻的同行爆款服装视频或动作运镜', action: 'upload' },
+            { step: '02', title: '上传自家衣服图', hint: '支持平铺、挂拍、人台或实拍成衣，一键替换上身', action: 'upload' },
+            { step: '03', title: '选定出镜人物 / 模特', hint: '锁定品牌固定模特形象，直出爆款挂车带货视频', action: 'assets' },
           ],
-          prompt: '【服装换衣爆款】将上传的新款剪裁成衣精准换装至目标模特，延续参考视频的自然步态与都市街拍运镜，完整保留面料垂坠感与真实肤色，直出 9:16 挂车短视频。',
+          prompt: '【服装短视频爆款换装复刻】以对标爆款参考视频的动作与运镜为蓝本，一键换成自家新款成衣，精准贴合面料垂坠感与真实肤色，直出爆款挂车带货视频。',
         },
         {
           id: 'talking-video',
@@ -887,8 +887,8 @@
         });
       }, { passive: true });
 
-      /* 6b. Always-On Brand m Logo Cursor (Direct 1:1 Zero-Lag 60/120fps Display-Matched Tracking) */
-      if (!document.getElementById('cos-cursor-aura')) {
+  /* 6b. Always-On Brand m Logo Cursor (Homepage Cover ONLY; interior workspace keeps native OS pointer) */
+      if (document.body.classList.contains('mira-cover-page') && !document.getElementById('cos-cursor-aura')) {
         const aura = document.createElement('div');
         aura.id = 'cos-cursor-aura';
         aura.className = 'cos-cursor-aura';
@@ -1212,12 +1212,13 @@
       const urlMod = params.get('module');
       const urlWf = params.get('workflow') || '';
       const qPrompt = params.get('prompt') || '';
+      const isAssetDetailPage = /^\/assets\/[^/]+/.test(location.pathname);
       const isNativeDeepLink = Boolean(
         params.get('conversation')
         || params.get('draft')
         || params.get('remix')
         || params.get('view') === 'canvas'
-        || document.querySelector('.creation-content[data-detail-view], .creation-content[hidden]')
+        || isAssetDetailPage
       );
       const initMod = STUDIO_MODULES[urlMod] ? urlMod : 'ecommerce-vision';
 

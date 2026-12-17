@@ -53,7 +53,7 @@ cp ./overlay/app/templates/miraduo_brand_head.html /path/to/ark-workflow-agent/a
 ```js
 {
   id: 'apparel-swap',
-  label: '服装换衣爆款',
+  label: '服装短视频爆款换装复刻',
   nativeHref: '/production',   // 指向你们线上真实功能路由（如 /production、/talking-workflow、/viral-library、/image-generate 等）
   directNavigate: true,        // 设为 true 后，点击该卡片将直接跳转到 nativeHref 对应线上功能页；设为 false 则在站内展开三步专属工作流视图
 }
@@ -69,12 +69,12 @@ cp ./overlay/app/templates/miraduo_brand_head.html /path/to/ark-workflow-agent/a
    - 浏览器标签页显示紫橙通透版 `m` 图标；4 份本地 `.woff2` 字体全部 HTTP `200`；
    - 顶栏左置无框纯净 `miraduo` 标志，右置仅 `浅色模式/深色模式` 与 `登录`（无「免费体验」）；
    - 中间主标题呈现珠光渐变 5 句上下滚动大字 + **`用`** + **紫橙流光渐变官方 `miraduo` Logo** + **`以变现为目标的AI内容智能体`**；
-   - 背景视频点开即自动播放，点击左右毛玻璃箭头（`‹` / `›`）丝滑无黑屏切换 6 条原片；桌面鼠标常驻变为紫橙 `m` 品牌标志；
+   - 背景视频点开即自动播放，点击左右毛玻璃箭头（`‹` / `›`）丝滑无黑屏切换 6 条原片；桌面鼠标仅在官网首页变为紫橙 `m` 品牌标志，进入工作台与各后台页面后恢复系统原生鼠标；
    - 点击 `登录` 正常弹出原版手机号验证码 / 密码 / 微信登录弹窗。
 2. **工作台（`/free-creation`）与线上既有路由**：
    - 左侧栏展示 `AI电商图片`、`AI短视频带货`、`AI颜值变现`、`AI微短剧带货`、`资产与主体`（原站通知铃铛、历史对话/画布、后台管理与计费菜单 100% 保留）；
-   - 打开 `AI短视频带货` 展示等高 `520×280px` 的 **2×2 四大独立工作流卡片**（`服装换衣爆款`、`口播视频`、`爆款复刻`、`直播间`），点击可进入独立三步工作流或直跳线上真实页面；
-   - 打开已有对话（`?conversation=`）、画布（`?view=canvas`）、`/production`、`/viral-library`、`/assets`、`/announcements` 均正常可用且视觉完全一致。
+   - 打开 `AI短视频带货` 展示等高 `520×280px` 的 **2×2 四大独立工作流卡片**（`服装短视频爆款换装复刻`、`口播视频`、`爆款复刻`、`直播间`），点击可进入独立三步工作流或直跳线上真实页面；
+   - 打开已有对话（`?conversation=`）、画布（`?view=canvas`）、`/production`、`/viral-library`、`/assets`、`/announcements`、`/points#admin`、`/credits`、`/admin/billing` 均正常可用，深浅双模式无任何白底白字。
 3. **后续防退化门禁**：
    - 将仓库根目录的 `MIRADUO_UI_RULES.md` 接入团队 `CLAUDE.md` / `.cursorrules` / `AGENTS.md`；
    - 每次新增页面提 PR 前执行：`node scripts/check_miraduo_vi.mjs <新增文件>`，退出码为 `0` 即合标。
