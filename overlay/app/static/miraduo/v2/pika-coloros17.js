@@ -176,8 +176,8 @@
         ['14 类目组图 + 12 类海报', '覆盖详情页主图、氛围组图与促销海报'],
         ['男女装全品类批量并发', '单次上传批量生成可直接上架的高清商拍图'],
       ],
-      video: '/static/viral-library/floating-outfit-showcase-20261106.mp4',
-      poster: '/static/viral-library/floating-outfit-showcase-20261106-poster.jpg',
+      video: '/static/mira/cover/film-03-original.mp4',
+      poster: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
       label: 'AI 电商视觉样片 · 成衣批量商拍与上身拟合',
       ctaHref: '/free-creation?module=ecommerce-vision',
       ctaLabel: '进入 AI 电商视觉 →',
@@ -801,6 +801,42 @@
         fcInput.value = first.prompt;
         fcInput.dispatchEvent(new Event('input', { bubbles: true }));
         startPreviewRun(first.label);
+      }
+    }
+
+    if (document.body.classList.contains('mira-workspace') && !document.querySelector('.cos-ambient-field')) {
+      const field = document.createElement('div');
+      field.className = 'cos-ambient-field';
+      field.setAttribute('aria-hidden', 'true');
+      field.innerHTML = '<span class="cos-orb cos-orb-violet"></span><span class="cos-orb cos-orb-orange"></span><span class="cos-orb cos-orb-fusion"></span>';
+      document.body.prepend(field);
+    }
+
+    const wsHeader = document.querySelector('body > .production-header, body > .workspace-studio-header, .announcement-page-header');
+    if (wsHeader && !wsHeader.querySelector('[data-miraduo-theme-toggle]')) {
+      const tools = document.createElement('div');
+      tools.className = 'cos-auto-header-tools';
+      const isDark = document.documentElement.dataset.appearance === 'dark' || document.documentElement.dataset.appearance === 'media';
+      tools.innerHTML = `
+        <a class="cos-glass-pill cos-surface-pill" href="/login">← 官网</a>
+        <button type="button" class="cos-glass-pill cos-surface-pill cos-ripple-host" data-miraduo-theme-toggle="1">
+          <span class="cos-theme-dot" aria-hidden="true"></span>
+          <span data-theme-label>${isDark ? '凝光紫橙' : '夜墨紫橙'}</span>
+        </button>
+      `;
+      const actions = wsHeader.querySelector('.workspace-header-actions');
+      if (actions) wsHeader.insertBefore(tools, actions);
+      else wsHeader.appendChild(tools);
+      document.querySelectorAll('#workspace-sidebar .workspace-footer [data-miraduo-theme-toggle]').forEach((dup) => dup.remove());
+      if (typeof window.miraBindThemeButtons === 'function') window.miraBindThemeButtons();
+    }
+
+    if (document.getElementById('workspace-sidebar') && !subtabsBox) {
+      const routeToMod = { '/': 'shortvideo-hub', '/studio': 'shortvideo-hub', '/v1': 'shortvideo-hub', '/production': 'shortvideo-hub', '/talking-workflow': 'shortvideo-hub', '/viral-library': 'shortvideo-hub' };
+      const mapped = routeToMod[location.pathname];
+      if (mapped) {
+        document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => a.removeAttribute('aria-current'));
+        document.querySelector(`#workspace-sidebar [data-module-link="${mapped}"]`)?.setAttribute('aria-current', 'page');
       }
     }
 

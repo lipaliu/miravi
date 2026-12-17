@@ -2196,9 +2196,337 @@
 +  }
 +}
 
+--- /dev/null
++++ b/app/static/miraduo/v2/workspace-coloros17-all.css
+@@ -0,0 +1,324 @@
++/* finesse · register=product · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=coloros17-universal-workspace · D=fluid-spring-micro · E=luminous-frosted-glass · SOUL=9 SPECTACLE=3 DENSITY=6 */
++/* ============================================================================
++   miraduo v2.5 · Universal ColorOS 17 Purple × Sunset Orange Parity Layer
++   Guarantees ALL 34 templates in ark-workflow-agent (/, /studio, /production,
++   /viral-library, /assets, /announcements, /help, /credits, /points, /account,
++   /admin/*) inherit the EXACT same ColorOS 17 Luminous Frost & Dark Night-Ink
++   aesthetic — completely eliminating legacy hardcoded flat white walls.
++   ============================================================================ */
++
++/* 1. Global Workspace Canvas & Typography Override (beats legacy body.mira-editorial / .viral-page / .usage-page) */
++html.mira-vi body:is(.mira-editorial, .viral-page, .workspace-shell, .account-page):not(.mira-cover-page),
++html.mira-vi body:has(.usage-page) {
++  background-color: var(--m-bg-canvas);
++  background-image: var(--m-stage-ambient);
++  background-repeat: no-repeat;
++  background-attachment: fixed;
++  color: var(--m-fg-primary);
++  font-family: var(--m-font-body);
++}
++
++/* 2. Production Studio (/, /studio, /v1 -> production.html body.mira-editorial) */
++html.mira-vi body.mira-editorial .production-header {
++  background: var(--m-glass-strong);
++  backdrop-filter: var(--m-glass-blur);
++  -webkit-backdrop-filter: var(--m-glass-blur);
++  border-bottom: 1px solid var(--m-border);
++  min-height: 72px;
++  padding: 14px 28px;
++}
++html.mira-vi body.mira-editorial .mira-editorial-signature p {
++  color: var(--m-fg-primary);
++  font-family: var(--m-font-display);
++  font-weight: 700;
++  letter-spacing: 0.06em;
++}
++html.mira-vi body.mira-editorial .mira-editorial-signature .workspace-section-name {
++  border-left: 1px solid var(--m-border);
++  color: var(--m-fg-muted);
++}
++html.mira-vi body.mira-editorial .production-tasks-shortcut {
++  color: var(--m-role-amber-fg);
++  font-weight: 600;
++}
++
++html.mira-vi body.mira-editorial #outfit-composer,
++html.mira-vi body.mira-editorial .asset-grid > .asset-entry,
++html.mira-vi body.mira-editorial .creation-workspace .optional-reference-group > .reference-module,
++html.mira-vi body.mira-editorial :is(.compact-prompt, .scene-settings, .accessory-panel, .generation-dock, .generation-action) {
++  background: var(--m-glass-strong);
++  backdrop-filter: var(--m-glass-blur);
++  -webkit-backdrop-filter: var(--m-glass-blur);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-lg);
++  box-shadow: var(--m-glass-shadow);
++  color: var(--m-fg-primary);
++}
++html.mira-vi body.mira-editorial .asset-grid > .asset-entry {
++  padding: 18px 20px;
++}
++html.mira-vi body.mira-editorial .generation-action {
++  padding: 18px 22px;
++  margin-top: 16px;
++}
++
++html.mira-vi body.mira-editorial #outfit-composer .outfit-tile,
++html.mira-vi body.mira-editorial :is(#video-picker, #clothing-picker, #face-picker, .asset-picker):not(.has-media),
++html.mira-vi body.mira-editorial .video-link-card {
++  background: var(--m-bg-elevated);
++  border: 1px dashed var(--m-border-strong);
++  border-radius: var(--m-r-md);
++  color: var(--m-fg-primary);
++}
++html.mira-vi body.mira-editorial #outfit-composer .outfit-tile:is(:hover, :focus-visible),
++html.mira-vi body.mira-editorial #outfit-composer .outfit-tile.has-material,
++html.mira-vi body.mira-editorial .asset-picker:not(.has-media):hover {
++  background: var(--m-bg-selected);
++  border-color: var(--m-focus-ring);
++}
++html.mira-vi body.mira-editorial :is(select, input:not([type="range"]):not([type="checkbox"]), textarea) {
++  background: var(--m-bg-input);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-sm);
++  color: var(--m-fg-primary);
++}
++html.mira-vi body.mira-editorial .production-main button.secondary,
++html.mira-vi body.mira-editorial .accessory-buttons button {
++  background: var(--m-btn-secondary-bg);
++  border: 1px solid var(--m-border);
++  color: var(--m-btn-secondary-fg);
++  border-radius: var(--m-r-sm);
++}
++html.mira-vi body.mira-editorial .production-main button.secondary:hover,
++html.mira-vi body.mira-editorial .accessory-buttons button:hover {
++  background: var(--m-bg-elevated);
++  border-color: var(--m-border-strong);
++}
++
++/* Primary Sunset Gradient Orange CTA on Production Studio */
++html.mira-vi body.mira-editorial .outfit-submit-slot,
++html.mira-vi body.mira-editorial #studio-generate-submit:not(:disabled),
++html.mira-vi body.mira-editorial .mira-action:not(:disabled),
++html.mira-vi body.mira-editorial #confirm-video-url:not(:disabled) {
++  background: var(--m-cta-orange-bg);
++  color: var(--m-cta-orange-fg);
++  border: 1px solid transparent;
++  box-shadow: var(--m-cta-orange-shadow);
++  font-weight: 700;
++}
++html.mira-vi body.mira-editorial .outfit-submit-slot:has(:disabled),
++html.mira-vi body.mira-editorial #studio-generate-submit:disabled,
++html.mira-vi body.mira-editorial #confirm-video-url:disabled {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-muted);
++  border: 1px solid var(--m-border);
++  box-shadow: none;
++}
++
++/* 3. Viral Library (/viral-library -> viral_library.html) */
++html.mira-vi body.viral-page .viral-tabs {
++  border-bottom: 1px solid var(--m-border);
++  color: var(--m-role-amber-fg);
++}
++html.mira-vi body.viral-page .viral-tabs span {
++  border-bottom: 2px solid var(--m-orange-core);
++  font-weight: 700;
++}
++html.mira-vi body.viral-page .viral-card {
++  padding: 14px;
++  border-radius: var(--m-r-lg);
++  background: var(--m-glass-strong);
++  backdrop-filter: var(--m-glass-blur);
++  -webkit-backdrop-filter: var(--m-glass-blur);
++  border: 1px solid var(--m-border);
++  box-shadow: var(--m-glass-shadow);
++  transition: transform var(--m-dur-base) var(--m-ease-fluid), border-color var(--m-dur-fast) ease;
++}
++html.mira-vi body.viral-page .viral-card:hover {
++  transform: translateY(-3px);
++  border-color: var(--m-border-strong);
++}
++html.mira-vi body.viral-page .viral-cover {
++  background: var(--m-bg-elevated);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-md);
++}
++html.mira-vi body.viral-page .viral-cover video {
++  background: var(--m-bg-panel);
++}
++html.mira-vi body.viral-page .viral-cover > span {
++  background: var(--m-glass-strong);
++  color: var(--m-fg-primary);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-pill);
++  font-weight: 700;
++}
++html.mira-vi body.viral-page .viral-card-actions > * {
++  background: var(--m-btn-secondary-bg);
++  color: var(--m-btn-secondary-fg);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-pill);
++  font-weight: 600;
++}
++html.mira-vi body.viral-page .viral-card-actions > .viral-primary,
++html.mira-vi body.viral-page .viral-primary:not(:disabled) {
++  background: var(--m-cta-orange-bg);
++  color: var(--m-cta-orange-fg);
++  border-color: transparent;
++  box-shadow: var(--m-cta-orange-shadow);
++  font-weight: 700;
++}
++html.mira-vi body.viral-page .viral-dialog,
++html.mira-vi body.viral-page .viral-create-dialog,
++html.mira-vi body.viral-page .viral-people-dialog,
++html.mira-vi body.viral-page .portrait-conflict-dialog,
++html.mira-vi body.mira-editorial :is(dialog, .person-menu, .config-panel, .run-menu-items) {
++  background: var(--m-bg-panel);
++  color: var(--m-fg-primary);
++  border: 1px solid var(--m-border-strong);
++  border-radius: var(--m-r-xl);
++  box-shadow: var(--m-glass-shadow);
++}
++html.mira-vi body.viral-page .viral-upload,
++html.mira-vi body.viral-page .viral-upload-card.has-selection,
++html.mira-vi body.viral-page .viral-textarea textarea,
++html.mira-vi body.viral-page .viral-generation-controls select,
++html.mira-vi body.viral-page .viral-duration-field output {
++  background: var(--m-bg-input);
++  border-color: var(--m-border);
++  color: var(--m-fg-primary);
++}
++html.mira-vi body.viral-page .viral-person-tabs {
++  background: var(--m-bg-elevated);
++}
++html.mira-vi body.viral-page .viral-person-tabs [aria-selected="true"] {
++  background: var(--m-cta-bg);
++  color: var(--m-cta-fg);
++}
++
++/* 4. Asset Center (/assets -> asset_library.html) */
++html.mira-vi .asset-center {
++  color: var(--m-fg-primary);
++}
++html.mira-vi .asset-center-rail {
++  border-left: 1px solid var(--m-border);
++}
++html.mira-vi .asset-center-rail a {
++  color: var(--m-fg-secondary);
++  border-radius: var(--m-r-sm);
++}
++html.mira-vi .asset-center-rail a:hover {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-primary);
++}
++html.mira-vi .asset-center-rail a[aria-current="page"] {
++  background: var(--m-cta-orange-bg);
++  color: var(--m-cta-orange-fg);
++  box-shadow: var(--m-cta-orange-shadow);
++}
++html.mira-vi .ac-file-actions .al-actions,
++html.mira-vi .ac-create-menu,
++html.mira-vi .ac-context-menu,
++html.mira-vi .ac-personal select {
++  background: var(--m-bg-panel);
++  color: var(--m-fg-primary);
++  border-color: var(--m-border);
++}
++html.mira-vi .ac-context-menu button {
++  color: var(--m-fg-primary);
++}
++html.mira-vi .ac-context-menu button:hover {
++  background: var(--m-bg-elevated);
++}
++
++/* 5. Announcements, Community & Help (/announcements, /help) */
++html.mira-vi .announcement-list-panel,
++html.mira-vi .support-inbox,
++html.mira-vi .support-card {
++  background: var(--m-glass-strong);
++  backdrop-filter: var(--m-glass-blur);
++  -webkit-backdrop-filter: var(--m-glass-blur);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-lg);
++  box-shadow: var(--m-glass-shadow);
++  color: var(--m-fg-primary);
++}
++html.mira-vi .support-card {
++  padding: 20px 24px;
++}
++html.mira-vi .community-tabs {
++  border-bottom: 1px solid var(--m-border);
++}
++html.mira-vi .community-tabs a[aria-current="page"] {
++  color: var(--m-role-amber-fg);
++  border-bottom-color: var(--m-orange-core);
++}
++html.mira-vi :is(.announcement-page, .support-page) .support-primary {
++  background: var(--m-cta-orange-bg);
++  color: var(--m-cta-orange-fg);
++  border-color: transparent;
++  box-shadow: var(--m-cta-orange-shadow);
++  border-radius: var(--m-r-pill);
++  font-weight: 700;
++}
++html.mira-vi :is(.announcement-page, .support-page) .support-button:not(.support-primary) {
++  background: var(--m-btn-secondary-bg);
++  color: var(--m-btn-secondary-fg);
++  border-color: var(--m-border);
++  border-radius: var(--m-r-pill);
++}
++html.mira-vi .support-message {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-primary);
++}
++
++/* 6. Usage, Credits, Billing, Account & Admin Settings */
++html.mira-vi .usage-card,
++html.mira-vi .usage-panel,
++html.mira-vi .usage-dialog {
++  background: var(--m-glass-strong);
++  backdrop-filter: var(--m-glass-blur);
++  -webkit-backdrop-filter: var(--m-glass-blur);
++  border: 1px solid var(--m-border);
++  border-radius: var(--m-r-lg);
++  color: var(--m-fg-primary);
++}
++html.mira-vi .usage-page th,
++html.mira-vi .usage-dialog th {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-muted);
++  border-bottom: 1px solid var(--m-border);
++}
++html.mira-vi .usage-page :is(th, td),
++html.mira-vi .usage-dialog :is(th, td) {
++  border-bottom-color: var(--m-border);
++  color: var(--m-fg-secondary);
++}
++html.mira-vi .usage-page input,
++html.mira-vi .usage-page select,
++html.mira-vi .usage-page button:not(.usage-primary) {
++  background: var(--m-bg-input);
++  border-color: var(--m-border);
++  color: var(--m-fg-primary);
++}
++html.mira-vi .usage-page .usage-primary,
++html.mira-vi .usage-dialog .usage-primary {
++  background: var(--m-cta-orange-bg);
++  color: var(--m-cta-orange-fg);
++  border-color: transparent;
++  border-radius: var(--m-r-pill);
++  font-weight: 700;
++}
++
++/* Auto-injected Universal Header Tools (Theme Toggle & Home Pill on any workspace header) */
++.cos-auto-header-tools {
++  display: inline-flex;
++  align-items: center;
++  gap: 8px;
++  margin-left: auto;
++  flex-shrink: 0;
++}
++html.mira-vi body.workspace-studio-page > .workspace-studio-header:has(.cos-auto-header-tools) .workspace-header-actions,
++html.mira-vi body.mira-editorial > .production-header:has(.cos-auto-header-tools) .workspace-header-actions {
++  margin-left: 0;
++}
+
 --- a/app/static/miraduo/v2/site.css
 +++ b/app/static/miraduo/v2/site.css
-@@ -1,294 +1,479 @@
+@@ -1,294 +1,480 @@
 -@import url("./palette.css?v=20261128-vi21c");
 -@import url("./miraduo-vi.css?v=20261128-vi21c");
 -
@@ -2210,9 +2538,10 @@
 -  --mira-font:var(--md-font); --serif:var(--md-font);
 -}
 +/* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-+@import url("./palette.css?v=20261217-vo8");
-+@import url("./miraduo-vi.css?v=20261217-vo8");
-+@import url("./design-system.css?v=20261217-vo8");
++@import url("./palette.css?v=20261217-vo10");
++@import url("./miraduo-vi.css?v=20261217-vo10");
++@import url("./design-system.css?v=20261217-vo10");
++@import url("./workspace-coloros17-all.css?v=20261217-vo10");
 +
 +html.mira-vi,
 +html.mira-vi body {
@@ -5697,7 +6026,7 @@
 
 --- /dev/null
 +++ b/app/static/miraduo/v2/pika-coloros17.js
-@@ -0,0 +1,884 @@
+@@ -0,0 +1,920 @@
 +/* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=8 DENSITY=5 */
 +/* ==========================================================================
 +   miraduo v2.4 · 4 Official Business Modules × Pika Art × ColorOS 17 Motion
@@ -5876,8 +6205,8 @@
 +        ['14 类目组图 + 12 类海报', '覆盖详情页主图、氛围组图与促销海报'],
 +        ['男女装全品类批量并发', '单次上传批量生成可直接上架的高清商拍图'],
 +      ],
-+      video: '/static/viral-library/floating-outfit-showcase-20261106.mp4',
-+      poster: '/static/viral-library/floating-outfit-showcase-20261106-poster.jpg',
++      video: '/static/mira/cover/film-03-original.mp4',
++      poster: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
 +      label: 'AI 电商视觉样片 · 成衣批量商拍与上身拟合',
 +      ctaHref: '/free-creation?module=ecommerce-vision',
 +      ctaLabel: '进入 AI 电商视觉 →',
@@ -6504,6 +6833,42 @@
 +      }
 +    }
 +
++    if (document.body.classList.contains('mira-workspace') && !document.querySelector('.cos-ambient-field')) {
++      const field = document.createElement('div');
++      field.className = 'cos-ambient-field';
++      field.setAttribute('aria-hidden', 'true');
++      field.innerHTML = '<span class="cos-orb cos-orb-violet"></span><span class="cos-orb cos-orb-orange"></span><span class="cos-orb cos-orb-fusion"></span>';
++      document.body.prepend(field);
++    }
++
++    const wsHeader = document.querySelector('body > .production-header, body > .workspace-studio-header, .announcement-page-header');
++    if (wsHeader && !wsHeader.querySelector('[data-miraduo-theme-toggle]')) {
++      const tools = document.createElement('div');
++      tools.className = 'cos-auto-header-tools';
++      const isDark = document.documentElement.dataset.appearance === 'dark' || document.documentElement.dataset.appearance === 'media';
++      tools.innerHTML = `
++        <a class="cos-glass-pill cos-surface-pill" href="/login">← 官网</a>
++        <button type="button" class="cos-glass-pill cos-surface-pill cos-ripple-host" data-miraduo-theme-toggle="1">
++          <span class="cos-theme-dot" aria-hidden="true"></span>
++          <span data-theme-label>${isDark ? '凝光紫橙' : '夜墨紫橙'}</span>
++        </button>
++      `;
++      const actions = wsHeader.querySelector('.workspace-header-actions');
++      if (actions) wsHeader.insertBefore(tools, actions);
++      else wsHeader.appendChild(tools);
++      document.querySelectorAll('#workspace-sidebar .workspace-footer [data-miraduo-theme-toggle]').forEach((dup) => dup.remove());
++      if (typeof window.miraBindThemeButtons === 'function') window.miraBindThemeButtons();
++    }
++
++    if (document.getElementById('workspace-sidebar') && !subtabsBox) {
++      const routeToMod = { '/': 'shortvideo-hub', '/studio': 'shortvideo-hub', '/v1': 'shortvideo-hub', '/production': 'shortvideo-hub', '/talking-workflow': 'shortvideo-hub', '/viral-library': 'shortvideo-hub' };
++      const mapped = routeToMod[location.pathname];
++      if (mapped) {
++        document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => a.removeAttribute('aria-current'));
++        document.querySelector(`#workspace-sidebar [data-module-link="${mapped}"]`)?.setAttribute('aria-current', 'page');
++      }
++    }
++
 +    if (subtabsBox) {
 +      const urlMod = new URLSearchParams(location.search).get('module');
 +      const initMod = STUDIO_MODULES[urlMod] ? urlMod : 'ecommerce-vision';
@@ -6988,14 +7353,14 @@
  <link rel="apple-touch-icon" href="/static/miraduo/v2/app-icon.png">
 -<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261128-vi21c">
 -<link rel="stylesheet" href="/static/mira-dialog.css?v=20261128-vi21c">
-+<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261217-vo8">
-+<link rel="stylesheet" href="/static/miraduo/v2/pika-coloros17.css?v=20261217-vo8">
-+<link rel="stylesheet" href="/static/mira-dialog.css?v=20261217-vo8">
++<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261217-vo10">
++<link rel="stylesheet" href="/static/miraduo/v2/pika-coloros17.css?v=20261217-vo10">
++<link rel="stylesheet" href="/static/mira-dialog.css?v=20261217-vo10">
  <link rel="stylesheet" href="/static/miraduo/v2/hover-tooltip.css?v=20261125-lilac-ink">
  <script src="/static/miraduo/v2/hover-tooltip.js?v=20261125-folder-name" defer></script>
 -<script src="/static/miraduo/v2/appearance.js?v=20261128-vi21c"></script>
-+<script src="/static/miraduo/v2/appearance.js?v=20261217-vo8"></script>
-+<script src="/static/miraduo/v2/pika-coloros17.js?v=20261217-vo8" defer></script>
++<script src="/static/miraduo/v2/appearance.js?v=20261217-vo10"></script>
++<script src="/static/miraduo/v2/pika-coloros17.js?v=20261217-vo10" defer></script>
 
 --- a/app/templates/login.html
 +++ b/app/templates/login.html
@@ -7231,7 +7596,7 @@
 +        </div>
 +      </a>
 +      <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:70ms" href="/free-creation?module=ecommerce-vision">
-+        <div class="cos-news-thumb"><img src="/static/lipstick-scenes/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div>
++        <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div>
 +        <div class="cos-news-body">
 +          <h3>14类组图 &amp; 12类海报 <span class="cos-badge is-teal">Skills</span></h3>
 +          <p>省掉外拍基地、模特与摄影棚，详情页商拍组图与商业海报一键直出。</p>
@@ -7273,11 +7638,11 @@
 +    </div>
 +    <div class="cos-apps-grid">
 +      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:0ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="Seedream 5.5 锁人脸出图" loading="lazy"></div><h3>Seedream 5.5 锁人脸 <span class="cos-badge is-amber">01</span></h3><p>锁定品牌专属模特面容，跨上百款成衣连续批量出图，质感高度稳定。</p></a>
-+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:60ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/viral-library/floating-outfit-showcase-20261106-poster.jpg" alt="平铺与人台批量上身" loading="lazy"></div><h3>平铺 / 人台批量拟合 <span class="cos-badge is-amber">01</span></h3><p>服装档口直接上传平铺或人台图，覆盖女装与男装全系自动上身出片。</p></a>
-+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:120ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/lipstick-scenes/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div><h3>14 类组图 / 12 类海报 <span class="cos-badge is-teal">Skills</span></h3><p>内置电商全类目商拍组图与商业海报模板，省去外拍基地与摄影棚费用。</p></a>
++      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:60ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺与人台批量上身" loading="lazy"></div><h3>平铺 / 人台批量拟合 <span class="cos-badge is-amber">01</span></h3><p>服装档口直接上传平铺或人台图，覆盖女装与男装全系自动上身出片。</p></a>
++      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:120ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div><h3>14 类组图 / 12 类海报 <span class="cos-badge is-teal">Skills</span></h3><p>内置电商全类目商拍组图与商业海报模板，省去外拍基地与摄影棚费用。</p></a>
 +      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:180ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/mira/cover/still-city-original.png" alt="穿搭换衣工作室" loading="lazy"></div><h3>① 穿搭换衣工作室 <span class="cos-badge is-amber">02</span></h3><p>制片中心子 Tab ①，保留成衣面料垂坠肌理与真实肤色，直出 9:16 穿搭视频。</p></a>
 +      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:40ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="爆款复刻 57 套动作" loading="lazy"></div><h3>② 爆款复刻（57套动作） <span class="cos-badge is-teal">57套</span></h3><p>制片中心子 Tab ②，一键复用 57 套高转化商业动作与爆款运镜，替换自家商品。</p></a>
-+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:100ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/viral-library/lipstick-reference-poster.jpg" alt="智能口播与美妆信息流" loading="lazy"></div><h3>③ 智能口播 &amp; 美妆信息流 <span class="cos-badge is-amber">02</span></h3><p>制片中心子 Tab ③，融合口播工作流、信息流带货与美妆口红微距特写直出。</p></a>
++      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:100ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="智能口播与美妆信息流" loading="lazy"></div><h3>③ 智能口播 &amp; 美妆信息流 <span class="cos-badge is-amber">02</span></h3><p>制片中心子 Tab ③，融合口播工作流、信息流带货与美妆口红微距特写直出。</p></a>
 +      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:160ms" href="/free-creation?module=beauty-agent"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="惊艳 Agent 一键九宫格" loading="lazy"></div><h3>一键九宫格 &amp; 颜值转场 <span class="cos-badge is-amber">03</span></h3><p>惊艳 Agent 独立颜值板块，零门槛一键生成九宫格美学大片与爆款氛围转场。</p></a>
 +      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:220ms" href="/free-creation?module=drama-studio"><div class="cos-app-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="微短剧工坊 Beta 展厅" loading="lazy"></div><h3>微短剧工坊 · 标杆展厅 <span class="cos-badge is-teal">Beta</span></h3><p>用街拍成本制作影视级 AI 定制短剧与品牌软植，展示品牌定制大片天花板。</p></a>
 +    </div>
@@ -7358,7 +7723,7 @@
 +          <span class="cos-badge is-amber">LIVE ORIGINAL</span>
 +        </div>
 +        <div class="cos-biz-video-wrap">
-+          <video id="pm-biz-video" src="/static/viral-library/floating-outfit-showcase-20261106.mp4" poster="/static/viral-library/floating-outfit-showcase-20261106-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
++          <video id="pm-biz-video" src="/static/mira/cover/film-03-original.mp4" poster="/static/miraduo/v2/media/floating-outfit-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
 +        </div>
 +      </div>
 +    </div>
@@ -7476,13 +7841,13 @@
 +
 +    <div class="cos-gallery-grid">
 +      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="高定成衣锁脸商拍" loading="lazy"><figcaption class="cos-gal-cap">成衣锁脸批量商拍<span>AI 电商视觉</span></figcaption></figure>
-+      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/lipstick-scenes/pale-stone-v3.png" alt="14类目商业组图直出" loading="lazy"><figcaption class="cos-gal-cap">14 类目商拍组图直出<span>AI 电商视觉</span></figcaption></figure>
++      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目商业组图直出" loading="lazy"><figcaption class="cos-gal-cap">14 类目商拍组图直出<span>AI 电商视觉</span></figcaption></figure>
 +      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/mira/cover/still-city-original.png" alt="都市街头高定穿搭换衣" loading="lazy"><figcaption class="cos-gal-cap">都市街头穿搭换衣<span>AI 短视频带货</span></figcaption></figure>
 +      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="57套爆款动作复刻" loading="lazy"><figcaption class="cos-gal-cap">57 套爆款动作复刻<span>AI 短视频带货</span></figcaption></figure>
 +      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="惊艳 Agent 氛围感转场" loading="lazy"><figcaption class="cos-gal-cap">惊艳 Agent 氛围转场<span>AI 颜值变现</span></figcaption></figure>
-+      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/viral-library/lipstick-reference-poster.jpg" alt="一键九宫格美学大片" loading="lazy"><figcaption class="cos-gal-cap">一键九宫格精修大片<span>AI 颜值变现</span></figcaption></figure>
++      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="一键九宫格美学大片" loading="lazy"><figcaption class="cos-gal-cap">一键九宫格精修大片<span>AI 颜值变现</span></figcaption></figure>
 +      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/mira/cover/still-dusk-original.png" alt="暮色定制微短剧" loading="lazy"><figcaption class="cos-gal-cap">暮色品牌定制微短剧<span>AI 短剧带货</span></figcaption></figure>
-+      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/viral-library/floating-outfit-showcase-20261106-poster.jpg" alt="平铺上身与剧情软植" loading="lazy"><figcaption class="cos-gal-cap">服装上身与剧情软植<span>AI 短剧带货</span></figcaption></figure>
++      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺上身与剧情软植" loading="lazy"><figcaption class="cos-gal-cap">服装上身与剧情软植<span>AI 短剧带货</span></figcaption></figure>
 +    </div>
 +  </div>
 +</section>
@@ -7870,7 +8235,7 @@
 +          <span class="cos-studio-tile-cap">穿搭与 57 套复刻<em>02 短视频带货</em></span>
 +        </button>
 +        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="beauty-agent" data-studio-title="AI 颜值变现 · 惊艳 Agent" data-studio-preset="【AI 颜值变现 · 惊艳 Agent】上传一张本人自拍，极简一键生成 9 张统一杂志光影的九宫格美学大片与爆款氛围感颜值转场视频。">
-+          <img src="/static/viral-library/lipstick-reference-poster.jpg" alt="AI 颜值变现样片">
++          <img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="AI 颜值变现样片">
 +          <span class="cos-studio-tile-cap">九宫格与转场<em>03 颜值变现</em></span>
 +        </button>
 +        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="drama-studio" data-studio-title="AI 短剧带货 · Beta 展厅" data-studio-preset="【AI 短剧带货 · 微短剧工坊 Beta】用街拍成本制作影视级 AI 定制微短剧：暮色天际线双人对手戏，锁定角色面容并自然软植品牌核心单品。">

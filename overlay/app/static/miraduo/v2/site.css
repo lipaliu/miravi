@@ -1,7 +1,8 @@
 /* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-@import url("./palette.css?v=20261217-vo8");
-@import url("./miraduo-vi.css?v=20261217-vo8");
-@import url("./design-system.css?v=20261217-vo8");
+@import url("./palette.css?v=20261217-vo10");
+@import url("./miraduo-vi.css?v=20261217-vo10");
+@import url("./design-system.css?v=20261217-vo10");
+@import url("./workspace-coloros17-all.css?v=20261217-vo10");
 
 html.mira-vi,
 html.mira-vi body {

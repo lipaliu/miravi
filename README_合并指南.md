@@ -1,8 +1,8 @@
 # Miraduo 第二套 VI（ColorOS 17 紫橙凝光 × Pika Art × 四大正式板块）研发直合交付包
 
 > **目标仓库**：`ark-workflow-agent`
-> **版本**：`v2.4-coloros17-violet-orange`
-> **核心保证**：**零后端业务代码侵入**（不改接口、不改鉴权、不改计费、不改数据库），原站所有实拍视频、封面、通知铃铛、后台用户/公告/反馈管理入口 100% 保留。
+> **版本**：`v2.5-coloros17-universal-parity`
+> **核心保证**：**全站 34 个模板 100% 统一 ColorOS 17 紫橙凝光双模式**（彻底覆盖旧版 `production.html`、`viral_library.html`、`asset_library.html`、`announcements.html`、`usage.html` 等硬编码白底），未登录首页零鉴权拦截 404，原站通知铃铛与后台用户/公告/反馈入口 100% 保留。
 
 ---
 
@@ -28,12 +28,13 @@ miraduo-v2-coloros17-vi-kit/
         │       ├── miraduo-vi.css             # 基础语义组件样式
         │       ├── design-system.css          # 9 级网页字体/行高/字间距/62ch行宽/全套 .m-* 组件
         │       ├── design-system-portal.css   # 在线 VI 规范站样式
+        │       ├── workspace-coloros17-all.css # 全站 34 页统一 ColorOS 17 紫橙毛玻璃覆盖层（接管 /、/viral-library、/assets、/announcements 等）
         │       ├── site.css                   # 工作台外壳 + 左侧栏多色分级微图标 + 唯一橙色激活胶囊
         │       ├── pika-coloros17.css         # 官网 10 Part × ColorOS 17 流体云与 6 大动效
-        │       ├── pika-coloros17.js          # 四大正式板块交互、流体云卡片、工作台子 Tab 联动
+        │       ├── pika-coloros17.js          # 四大正式板块交互、流体云卡片、全站自动流光底景与主题按钮注入
         │       ├── appearance.js              # 浅/深双模式持久化切换器 + 流体云轻提示
         │       ├── tokens.json                # 全量设计 Token（含 9 级字阶与 22 组对比度审计）
-        │       └── media/                     # 自包含商业样片（100% 走原站 /static 挂载，零 404）
+        │       └── media/                     # 6 张自包含商业样片（100% 公开 /static 路径，零鉴权拦截 404）
         └── templates/
             ├── miraduo_brand_head.html        # 全站统一 VI 资源头引用
             ├── login.html                     # 官网首页（严格锁定四大正式对外板块）
@@ -58,7 +59,7 @@ chmod +x ./install_to_repo.sh
 脚本会自动完成：
 1. 校验目标目录确实是 `ark-workflow-agent`（检测 `app/main.py` 与 `app/templates/`）；
 2. 将被覆盖的 10 个原文件完整备份到 `<目标仓库>/.vi-backup-<时间戳>/`，随时可无损回滚；
-3. 将 `overlay/` 下全部 23 个文件按相对路径原样合入目标仓库；
+3. 将 `overlay/` 下全部 27 个真实文件按相对路径原样合入目标仓库，并自动幂等挂载 `/design-system` 路由与公开访问白名单；
 4. 自动执行 `node scripts/check_miraduo_vi.mjs` 与 `python3 scripts/check_v2_audit.py` 输出验收结果。
 
 ### 方式 B：手动复制覆盖（零脚本依赖）

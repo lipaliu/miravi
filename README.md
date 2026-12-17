@@ -1,4 +1,4 @@
-# miravi · Miraduo Web VI & Design System (v2.4 · ColorOS 17 紫橙凝光)
+# miravi · Miraduo Web VI & Design System (v2.5 · ColorOS 17 紫橙凝光全站一致版)
 
 **Miraduo 第二套正式网页 VI 标准与研发直合交付包**——融合 **原版紫晶 × 落日渐变橙补色**、**ColorOS 17 流体云与凝光毛玻璃**、**Pika Art 10 Part 首页架构**、**四大正式对外业务板块** 以及 **工程师/AI 通用网页端 VI 硬标准与自动质检门禁**。
 
@@ -33,7 +33,7 @@ cd miravi
 
 脚本会自动：
 1. 将目标仓库中被覆盖的原有文件备份至 `.vi-backup-<时间戳>/`（随时无损回滚）；
-2. 将 `overlay/` 下 23 个真实文件按 1:1 路径合入目标仓库（**零后端 Python 业务代码侵入**，原站通知铃铛与用户/公告/反馈后台入口 100% 保留）；
+2. 将 `overlay/` 下 27 个真实文件按 1:1 路径合入目标仓库（全站 34 个模板统一接管，彻底覆盖旧版 `production.html`、`/viral-library`、`/assets`、`/announcements` 等硬编码白底；自动挂载 `/design-system` 公开路由；原站通知铃铛与用户/公告/反馈后台入口 100% 保留）；
 3. 自动运行 `check_miraduo_vi.mjs` 与 `check_v2_audit.py` 输出验收报告。
 
 详细合并步骤与可选 `/design-system` FastAPI 4 行路由见 [README_合并指南.md](./README_合并指南.md)；逐行改动审阅见 [miraduo-v2-coloros17-vi.patch](./miraduo-v2-coloros17-vi.patch)。
@@ -50,7 +50,7 @@ miravi/
 ├── design-model.yaml                 # 机器可读网页 VI 设计系统锁文件
 ├── install_to_repo.sh                # 一键备份 + 安全合入 + 门禁校验脚本
 ├── miraduo-v2-coloros17-vi.patch     # 与原版仓库的统一 Diff 补丁
-└── overlay/                          # 与 ark-workflow-agent 1:1 对应的 23 个标准文件
+└── overlay/                          # 与 ark-workflow-agent 1:1 对应的 27 个标准文件
     ├── MIRADUO_UI_RULES.md
     ├── design-model.yaml
     ├── scripts/
@@ -65,12 +65,13 @@ miravi/
         │       ├── miraduo-vi.css
         │       ├── design-system.css
         │       ├── design-system-portal.css
+        │       ├── workspace-coloros17-all.css
         │       ├── site.css
         │       ├── pika-coloros17.css
         │       ├── pika-coloros17.js
         │       ├── appearance.js
         │       ├── tokens.json
-        │       └── media/            # 自包含商业样片（纯 /static/ 路径，零 404）
+        │       └── media/            # 6 张公开商业样片（纯 /static/ 路径，零鉴权拦截 404）
         └── templates/
             ├── miraduo_brand_head.html
             ├── login.html
