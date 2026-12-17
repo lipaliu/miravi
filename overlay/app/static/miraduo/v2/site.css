@@ -1,8 +1,8 @@
 /* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-@import url("./palette.css?v=20261218-vo21");
-@import url("./miraduo-vi.css?v=20261218-vo21");
-@import url("./design-system.css?v=20261218-vo21");
-@import url("./workspace-coloros17-all.css?v=20261218-vo21");
+@import url("./palette.css?v=20261218-vo22");
+@import url("./miraduo-vi.css?v=20261218-vo22");
+@import url("./design-system.css?v=20261218-vo22");
+@import url("./workspace-coloros17-all.css?v=20261218-vo22");
 
 html.mira-vi,
 html.mira-vi body {
@@ -315,6 +315,23 @@ html.mira-vi body:not(.mira-cover-page) {
 }
 .mira-vi #workspace-sidebar .studio-recents-all {
   font: 500 12px/1.4 var(--m-font-sans);
+  color: var(--m-fg-muted);
+}
+.mira-vi #workspace-sidebar .studio-recent {
+  color: var(--m-fg-secondary);
+  border-radius: 12px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.mira-vi #workspace-sidebar .studio-recent:hover {
+  background: var(--m-bg-elevated);
+  color: var(--m-fg-primary);
+}
+.mira-vi #workspace-sidebar .studio-recent[aria-current] {
+  background: var(--m-role-amber-bg);
+  color: var(--m-role-amber-fg);
+}
+.mira-vi #workspace-sidebar .studio-thumb {
+  background: var(--m-bg-elevated);
   color: var(--m-fg-muted);
 }
 .mira-vi #workspace-sidebar [data-admin-only] {

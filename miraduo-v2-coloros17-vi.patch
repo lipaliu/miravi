@@ -2019,7 +2019,7 @@
 
 --- a/app/static/miraduo/v2/pika-coloros17.css
 +++ b/app/static/miraduo/v2/pika-coloros17.css
-@@ -0,0 +1,2972 @@
+@@ -0,0 +1,2977 @@
 +/* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=6 DENSITY=5 */
 +/* ==========================================================================
 +   miraduo v2.3 · Pika Art × ColorOS 17 Fluid Cloud × Purple + Gradient Orange
@@ -4677,6 +4677,11 @@
 +  html.has-brand-cursor select {
 +    cursor: text !important;
 +  }
++  html.has-brand-cursor canvas,
++  html.has-brand-cursor #free-creation-canvas,
++  html.has-brand-cursor #free-creation-canvas * {
++    cursor: auto !important;
++  }
 +}
 +
 +.cos-cursor-aura {
@@ -4995,7 +5000,7 @@
 
 --- a/app/static/miraduo/v2/pika-coloros17.js
 +++ b/app/static/miraduo/v2/pika-coloros17.js
-@@ -0,0 +1,1237 @@
+@@ -0,0 +1,1266 @@
 +/* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=8 DENSITY=5 */
 +/* ==========================================================================
 +   miraduo v2.6 · 4 Official Business Modules × 2×2 Independent Workflows × Kinetic Cursor
@@ -5555,6 +5560,13 @@
 +      activeBuf.addEventListener('canplay', () => ensurePlay(activeBuf), { once: true });
 +      prewarmStandby(1);
 +
++      /* Prevent legacy hidden #film (if touched by mira-cover.js) from double-decoding GPU frames */
++      const legacyFilm = document.getElementById('film');
++      if (legacyFilm) {
++        legacyFilm.pause();
++        legacyFilm.addEventListener('play', () => legacyFilm.pause());
++      }
++
 +      const switchCoverFilm = (delta) => {
 +        if (switching) return;
 +        switching = true;
@@ -5914,10 +5926,10 @@
 +          }
 +          const cardHit = e.target?.closest?.('.cos-subtab-card, .cos-quick-card, .cos-news-card, .cos-app-card, .cos-pb-card, .cos-gal-item, .cos-wf-slot');
 +          const btnHit = e.target?.closest?.('a, button, [role="button"], select, summary');
-+          const textHit = e.target?.closest?.('input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea');
-+          aura.classList.toggle('is-card', Boolean(cardHit));
-+          aura.classList.toggle('is-link', Boolean(!cardHit && btnHit));
-+          aura.classList.toggle('is-text', Boolean(textHit));
++          const nativeCursorHit = e.target?.closest?.('input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea, canvas, #free-creation-canvas');
++          aura.classList.toggle('is-card', Boolean(!nativeCursorHit && cardHit));
++          aura.classList.toggle('is-link', Boolean(!nativeCursorHit && !cardHit && btnHit));
++          aura.classList.toggle('is-text', Boolean(nativeCursorHit));
 +        }, { passive: true });
 +
 +        document.addEventListener('pointerdown', () => aura.classList.add('is-down'), { passive: true });
@@ -6145,7 +6157,14 @@
 +          </button>
 +        `).join('');
 +        subtabsList.querySelectorAll('.cos-subtab-card').forEach((btn) => {
-+          btn.addEventListener('click', () => openWorkflow(modKey, btn.dataset.wfId));
++          btn.addEventListener('click', () => {
++            const wf = cfg.subtabs.find((item) => item.id === btn.dataset.wfId);
++            if (wf && wf.directNavigate && wf.nativeHref) {
++              window.location.assign(wf.nativeHref);
++              return;
++            }
++            openWorkflow(modKey, btn.dataset.wfId);
++          });
 +        });
 +      }
 +      if (openWfId) {
@@ -6196,8 +6215,14 @@
 +      const urlMod = params.get('module');
 +      const urlWf = params.get('workflow') || '';
 +      const qPrompt = params.get('prompt') || '';
++      const isNativeDeepLink = Boolean(
++        params.get('conversation')
++        || params.get('draft')
++        || params.get('remix')
++        || params.get('view') === 'canvas'
++        || document.querySelector('.creation-content[data-detail-view], .creation-content[hidden]')
++      );
 +      const initMod = STUDIO_MODULES[urlMod] ? urlMod : 'ecommerce-vision';
-+      activateStudioModule(initMod, qPrompt && !urlWf ? STUDIO_MODULES[initMod].subtabs[0].id : urlWf);
 +
 +      function syncSidebarActive(mk) {
 +        document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => {
@@ -6206,10 +6231,19 @@
 +        const hit = document.querySelector(`#workspace-sidebar [data-module-link="${mk}"]`);
 +        if (hit) hit.setAttribute('aria-current', 'page');
 +      }
-+      syncSidebarActive(initMod);
++
++      if (isNativeDeepLink) {
++        /* Preserve native conversation / draft / remix / canvas / asset_detail views 100% untouched */
++        subtabsBox.hidden = true;
++        if (wfStage) wfStage.hidden = true;
++      } else {
++        activateStudioModule(initMod, qPrompt && !urlWf ? STUDIO_MODULES[initMod].subtabs[0].id : urlWf);
++        syncSidebarActive(initMod);
++      }
 +
 +      document.querySelectorAll('#workspace-sidebar [data-module-link]').forEach((link) => {
 +        link.addEventListener('click', (e) => {
++          if (isNativeDeepLink) return;
 +          e.preventDefault();
 +          const mk = link.dataset.moduleLink;
 +          activateStudioModule(mk, '');
@@ -6236,14 +6270,14 @@
 
 --- a/app/static/miraduo/v2/site.css
 +++ b/app/static/miraduo/v2/site.css
-@@ -1,294 +1,500 @@
+@@ -1,294 +1,517 @@
 -@import url("./palette.css?v=20261128-vi21c");
 -@import url("./miraduo-vi.css?v=20261128-vi21c");
 +/* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-+@import url("./palette.css?v=20261218-vo21");
-+@import url("./miraduo-vi.css?v=20261218-vo21");
-+@import url("./design-system.css?v=20261218-vo21");
-+@import url("./workspace-coloros17-all.css?v=20261218-vo21");
++@import url("./palette.css?v=20261218-vo22");
++@import url("./miraduo-vi.css?v=20261218-vo22");
++@import url("./design-system.css?v=20261218-vo22");
++@import url("./workspace-coloros17-all.css?v=20261218-vo22");
  
 -html.mira-vi,html.mira-vi body {
 -  --ink:var(--md-chocolate); --muted:var(--md-muted); --hair:var(--md-border);
@@ -6626,6 +6660,13 @@
 -.mira-vi .workspace-sidebar svg.vi-nav-icon, .mira-vi [data-center-link] svg.vi-nav-icon {flex:0 0 20px;vertical-align:middle}
 -html.mira-vi #person-video-upload .asset-empty>b svg {visibility:visible}
 -html.mira-vi .cover .topbar .login {background:var(--duo-glass);color:var(--duo-on-media)}
+-
+-html.mira-vi #login-dialog :is(#auth-phone-form,#login-form) .mira-action {background:var(--m-cta-bg);color:var(--m-cta-fg);border:0;border-radius:var(--m-radius-pill);box-shadow:var(--m-cta-shadow);font-weight:600}
+-html.mira-vi #login-dialog .auth-tabs button[aria-pressed=true] {background:var(--m-role-amethyst-bg);color:var(--m-role-amethyst-fg);border-color:var(--m-role-amethyst-bd)}
+-html.mira-vi .clean-video-player {background-color:var(--duo-media)}
+-html.mira-vi .clean-video-player .clean-video-controls {background:var(--duo-media);color:var(--duo-on-media);border-color:var(--duo-glass)}
+-html.mira-vi .clean-video-controls :is(button,select) {background:var(--duo-glass);color:var(--duo-on-media);border-color:#776f80}
+-html.mira-vi .clean-video-controls .clean-video-volume {accent-color:var(--duo-amethyst)}
 +.mira-vi .workspace-sidebar [data-workspace-page="ecommerce-vision"] .vi-nav-icon,
 +.mira-vi .workspace-sidebar [data-workspace-page="create"] .vi-nav-icon {
 +  background: var(--m-role-amethyst-bg);
@@ -6670,19 +6711,6 @@
 +  border-color: var(--m-role-gold-bd);
 +}
  
--html.mira-vi #login-dialog :is(#auth-phone-form,#login-form) .mira-action {background:var(--m-cta-bg);color:var(--m-cta-fg);border:0;border-radius:var(--m-radius-pill);box-shadow:var(--m-cta-shadow);font-weight:600}
--html.mira-vi #login-dialog .auth-tabs button[aria-pressed=true] {background:var(--m-role-amethyst-bg);color:var(--m-role-amethyst-fg);border-color:var(--m-role-amethyst-bd)}
--html.mira-vi .clean-video-player {background-color:var(--duo-media)}
--html.mira-vi .clean-video-player .clean-video-controls {background:var(--duo-media);color:var(--duo-on-media);border-color:var(--duo-glass)}
--html.mira-vi .clean-video-controls :is(button,select) {background:var(--duo-glass);color:var(--duo-on-media);border-color:#776f80}
--html.mira-vi .clean-video-controls .clean-video-volume {accent-color:var(--duo-amethyst)}
-+/* When a top-level item is active on the Sunset Orange Pill, give its icon a crisp translucent badge */
-+.mira-vi .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) .vi-nav-icon {
-+  background: rgba(36, 14, 4, 0.14);
-+  color: var(--m-cta-orange-fg);
-+  border-color: rgba(36, 14, 4, 0.18);
-+}
- 
 -/* Text and control surfaces shared by the studio, asset center and account pages. */
 -html.mira-vi .workspace-studio-header h1,
 -html.mira-vi .production-intro h2,
@@ -6708,6 +6736,22 @@
 -html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .workspace-header-actions .workspace-header-bell {color:var(--duo-sub)}
 -html.mira-vi:is([data-appearance=dark],[data-appearance=media]) body :is(.compact-prompt,.auth-panel,.account-context-note,.settings-panel,.profile-card,.checkout-dialog,.ah-dialog,.ah-result-info,.usage-toolbar,.usage-card,.commerce-card,.billing-card,.pd-panel,.template-editor,.sidebar,.summary-card,.card,.al-dialog,.viral-create-dialog,.viral-people-dialog,.portrait-conflict-dialog) {
 -  color:var(--m-fg-primary);background:var(--m-bg-smoked);border-color:var(--m-border);box-shadow:var(--m-glass-shadow)
++/* When a top-level item is active on the Sunset Orange Pill, give its icon a crisp translucent badge */
++.mira-vi .workspace-sidebar .workspace-nav > a:is(.active, .is-active, [aria-current="page"]) .vi-nav-icon {
++  background: rgba(36, 14, 4, 0.14);
++  color: var(--m-cta-orange-fg);
++  border-color: rgba(36, 14, 4, 0.18);
+ }
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .mira-workspace :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),textarea) {background-color:var(--duo-inset);color:var(--duo-text);border-color:var(--duo-line)}
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .creation-tools > button, html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .creation-view .creation-tools button {color:var(--duo-sub)}
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) :is(.ah-tabs,.ah-filters) button:not(.workspace-select-toggle):not(.active):not([aria-pressed=true]):not([aria-selected=true]) {color:var(--duo-sub);background:transparent}
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .ah-result-stage {background:var(--duo-media)}
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) :is(.al-empty,.drive-empty,.usage-summary,.asset-history,.auth-panel,.settings-panel,.creation-composer,.production-main,.viral-main) :is(h2,h3,legend) {color:var(--duo-text)}
+-html.mira-vi:is([data-appearance=dark],[data-appearance=media]) #mira-talking-root :is(.mira-asset-browser,.picker-heading,.script-card,.composer-card,textarea) {background:var(--duo-raised);color:var(--duo-text);border-color:var(--duo-line)}
+ 
+-html.mira-vi .commerce-page {
+-  --commerce-paper:var(--duo-raised);--commerce-ink:var(--duo-text);
+-  --commerce-line:var(--duo-line);--commerce-rose:var(--duo-accent)
 +/* Section Labels with Color Indicators (Workspace vs Admin Separation) */
 +.mira-vi .workspace-sidebar .workspace-label {
 +  display: flex;
@@ -6719,12 +6763,9 @@
 +  color: var(--m-fg-muted);
 +  margin: 14px 4px 8px;
  }
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .mira-workspace :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),textarea) {background-color:var(--duo-inset);color:var(--duo-text);border-color:var(--duo-line)}
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .creation-tools > button, html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .creation-view .creation-tools button {color:var(--duo-sub)}
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) :is(.ah-tabs,.ah-filters) button:not(.workspace-select-toggle):not(.active):not([aria-pressed=true]):not([aria-selected=true]) {color:var(--duo-sub);background:transparent}
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .ah-result-stage {background:var(--duo-media)}
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) :is(.al-empty,.drive-empty,.usage-summary,.asset-history,.auth-panel,.settings-panel,.creation-composer,.production-main,.viral-main) :is(h2,h3,legend) {color:var(--duo-text)}
--html.mira-vi:is([data-appearance=dark],[data-appearance=media]) #mira-talking-root :is(.mira-asset-browser,.picker-heading,.script-card,.composer-card,textarea) {background:var(--duo-raised);color:var(--duo-text);border-color:var(--duo-line)}
+-html.mira-vi body {
+-  --bill-accent:var(--duo-accent);--bill-card:var(--duo-raised);--bill-ink:var(--duo-text);
+-  --bill-line:var(--duo-line);--bill-muted:var(--duo-sub);--bill-paper:var(--duo-canvas);--bill-soft:var(--duo-quiet)
 +.mira-vi .workspace-sidebar .workspace-label::before {
 +  content: "";
 +  width: 6px;
@@ -6732,28 +6773,6 @@
 +  border-radius: 999px;
 +  background: var(--m-orange-grad);
 +  flex-shrink: 0;
-+}
-+.mira-vi .workspace-sidebar [data-admin-only] .workspace-label::before {
-+  background: var(--m-role-slate-fg);
-+}
- 
--html.mira-vi .commerce-page {
--  --commerce-paper:var(--duo-raised);--commerce-ink:var(--duo-text);
--  --commerce-line:var(--duo-line);--commerce-rose:var(--duo-accent)
-+/* Clean Compact Hairline Recents & Admin (Zero Hollow Box; inherits locked VI fonts) */
-+.mira-vi #workspace-sidebar .studio-recents {
-+  margin: 12px 2px 0;
-+  padding: 10px 4px 4px;
-+  border: 0;
-+  border-top: 1px solid var(--m-border);
-+  border-radius: 0;
-+  background: transparent;
- }
--html.mira-vi body {
--  --bill-accent:var(--duo-accent);--bill-card:var(--duo-raised);--bill-ink:var(--duo-text);
--  --bill-line:var(--duo-line);--bill-muted:var(--duo-sub);--bill-paper:var(--duo-canvas);--bill-soft:var(--duo-quiet)
-+.mira-vi #workspace-sidebar .studio-recents section + section {
-+  margin-top: 6px;
  }
 -html.mira-vi .billing-hub-nav {background:var(--duo-quiet);border-color:var(--duo-line)}
 -html.mira-vi .billing-hub-nav a {color:var(--duo-sub)}
@@ -6772,10 +6791,44 @@
 -html.mira-vi:is([data-appearance=dark],[data-appearance=media]) .commerce-page .package-card :is(h2,h3,strong,li) {color:var(--duo-text)}
 -html.mira-vi .creation-tools :is(#creation-mode-toggle,#creation-settings-toggle,#creation-audio-field,#creation-quote) {background:var(--duo-quiet);color:var(--duo-sub);border-color:var(--duo-line)}
 -html.mira-vi .creation-tools #creation-mode-toggle {background:var(--duo-selected);color:var(--duo-selected-text)}
++.mira-vi .workspace-sidebar [data-admin-only] .workspace-label::before {
++  background: var(--m-role-slate-fg);
++}
+ 
+-/* Studio writing surfaces and result viewers share the VI reading palette.
+-   The work and the controls over it use the media palette in both themes. */
+-html.mira-vi #variation-editor,
+-html.mira-vi #flow-stage-generation .template-editor {
+-  background:var(--duo-canvas); border-color:var(--duo-line); color:var(--duo-text)
++/* Clean Compact Hairline Recents & Admin (Zero Hollow Box; inherits locked VI fonts) */
++.mira-vi #workspace-sidebar .studio-recents {
++  margin: 12px 2px 0;
++  padding: 10px 4px 4px;
++  border: 0;
++  border-top: 1px solid var(--m-border);
++  border-radius: 0;
++  background: transparent;
+ }
+-html.mira-vi :is(#variation-editor,#flow-stage-generation) :is(textarea,input[type=text],#prompt-template-name) {
+-  background:var(--duo-raised); border-color:var(--duo-line); color:var(--duo-text)
++.mira-vi #workspace-sidebar .studio-recents section + section {
++  margin-top: 6px;
+ }
+-html.mira-vi :is(#variation-editor,#flow-stage-generation) :is(.field-hint,#prompt-reference-status) {color:var(--duo-sub)}
+-html.mira-vi #variation-editor .variation-actions button.secondary {color:var(--duo-accent); background:transparent}
+-html.mira-vi #variation-editor .variation-actions button.secondary:is(:hover,:focus-visible):not(:disabled),
+-html.mira-vi #flow-stage-generation .prompt-templates button:hover {background:var(--duo-selected); color:var(--duo-selected-text)}
+-html.mira-vi #flow-stage-generation .prompt-templates button {background:var(--duo-quiet); border-color:var(--duo-line); color:var(--duo-text)}
+-html.mira-vi .creation-view .fa-audio-viewer {background:var(--duo-canvas); color:var(--duo-text)}
+-html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-viewer-header,.fa-audio-detail-header) {
+-  background:var(--duo-raised); box-shadow:inset 0 0 0 1px var(--duo-line); border-radius:12px; padding-right:12px; color:var(--duo-text)
 +.mira-vi #workspace-sidebar .studio-recents-heading {
 +  margin: 0 2px 2px;
 +  min-height: 30px;
-+}
+ }
+-html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-close,.fa-audio-detail-back) {background:transparent; color:var(--duo-accent)}
+-html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-close,.fa-audio-detail-back):hover {background:var(--duo-selected); color:var(--duo-selected-text)}
+-html.mira-vi #creation-result-viewer .creation-result-retry {background:var(--duo-quiet); border-color:var(--duo-line); color:var(--duo-accent)}
 +.mira-vi #workspace-sidebar .studio-recents h2 {
 +  font: 600 12.5px/1.4 var(--m-font-sans);
 +  color: var(--m-fg-secondary);
@@ -6793,6 +6846,23 @@
 +  font: 500 12px/1.4 var(--m-font-sans);
 +  color: var(--m-fg-muted);
 +}
++.mira-vi #workspace-sidebar .studio-recent {
++  color: var(--m-fg-secondary);
++  border-radius: 12px;
++  transition: background-color 0.18s ease, color 0.18s ease;
++}
++.mira-vi #workspace-sidebar .studio-recent:hover {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-primary);
++}
++.mira-vi #workspace-sidebar .studio-recent[aria-current] {
++  background: var(--m-role-amber-bg);
++  color: var(--m-role-amber-fg);
++}
++.mira-vi #workspace-sidebar .studio-thumb {
++  background: var(--m-bg-elevated);
++  color: var(--m-fg-muted);
++}
 +.mira-vi #workspace-sidebar [data-admin-only] {
 +  margin: 10px 2px 0;
 +  padding: 8px 0 4px;
@@ -6801,12 +6871,7 @@
 +  border-radius: 0;
 +  background: transparent;
 +}
- 
--/* Studio writing surfaces and result viewers share the VI reading palette.
--   The work and the controls over it use the media palette in both themes. */
--html.mira-vi #variation-editor,
--html.mira-vi #flow-stage-generation .template-editor {
--  background:var(--duo-canvas); border-color:var(--duo-line); color:var(--duo-text)
++
 +/* Distinct Glass Action Buttons (+) for 对话 / 画布 — never look like active purple pills! */
 +.mira-vi .workspace-sidebar .studio-recents-tool {
 +  border-radius: 8px;
@@ -6814,28 +6879,15 @@
 +  background: transparent;
 +  color: var(--m-fg-muted);
 +  transition: transform 0.24s var(--m-ease-fluid), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
- }
--html.mira-vi :is(#variation-editor,#flow-stage-generation) :is(textarea,input[type=text],#prompt-template-name) {
--  background:var(--duo-raised); border-color:var(--duo-line); color:var(--duo-text)
++}
 +.mira-vi .workspace-sidebar .studio-recents-tool:hover {
 +  background: var(--m-role-amber-bg);
 +  color: var(--m-role-amber-fg);
 +  border-color: var(--m-role-amber-bd);
- }
--html.mira-vi :is(#variation-editor,#flow-stage-generation) :is(.field-hint,#prompt-reference-status) {color:var(--duo-sub)}
--html.mira-vi #variation-editor .variation-actions button.secondary {color:var(--duo-accent); background:transparent}
--html.mira-vi #variation-editor .variation-actions button.secondary:is(:hover,:focus-visible):not(:disabled),
--html.mira-vi #flow-stage-generation .prompt-templates button:hover {background:var(--duo-selected); color:var(--duo-selected-text)}
--html.mira-vi #flow-stage-generation .prompt-templates button {background:var(--duo-quiet); border-color:var(--duo-line); color:var(--duo-text)}
--html.mira-vi .creation-view .fa-audio-viewer {background:var(--duo-canvas); color:var(--duo-text)}
--html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-viewer-header,.fa-audio-detail-header) {
--  background:var(--duo-raised); box-shadow:inset 0 0 0 1px var(--duo-line); border-radius:12px; padding-right:12px; color:var(--duo-text)
++}
 +.mira-vi .workspace-sidebar .studio-recents-tool:hover svg {
 +  transform: rotate(90deg);
- }
--html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-close,.fa-audio-detail-back) {background:transparent; color:var(--duo-accent)}
--html.mira-vi :is(#creation-result-viewer,.fa-audio-viewer) :is(.creation-result-close,.fa-audio-detail-back):hover {background:var(--duo-selected); color:var(--duo-selected-text)}
--html.mira-vi #creation-result-viewer .creation-result-retry {background:var(--duo-quiet); border-color:var(--duo-line); color:var(--duo-accent)}
++}
 +.mira-vi .workspace-sidebar .studio-recents-tool svg {
 +  transition: transform 0.26s var(--m-ease-fluid);
 +}
@@ -8437,7 +8489,7 @@
 
 --- a/app/templates/login.html
 +++ b/app/templates/login.html
-@@ -1,109 +1,603 @@
+@@ -1,109 +1,604 @@
  <!doctype html>
  <html class="mira-vi" lang="zh-CN">
  <head>
@@ -8597,6 +8649,7 @@
 +    </div>
 +  </div>
 +  <p class="sr-only" role="status" id="announcement"></p>
++  <span id="mira-cursor" hidden aria-hidden="true"></span>
  </main>
 -<div class="mira-cursor" id="mira-cursor" aria-hidden="true"><span class="mira-cursor-mark"></span></div>
 -<dialog id="login-dialog" aria-labelledby="login-title" aria-describedby="login-description">
@@ -9128,16 +9181,16 @@
 -<link rel="apple-touch-icon" href="/static/miraduo/v2/app-icon.png">
 -<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261128-vi21c">
 -<link rel="stylesheet" href="/static/mira-dialog.css?v=20261128-vi21c">
-+<link rel="icon" type="image/svg+xml" href="/static/miraduo/v2/favicon.svg?v=20261218-vo21">
-+<link rel="apple-touch-icon" href="/static/miraduo/v2/app-icon.png?v=20261218-vo21">
-+<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261218-vo21">
-+<link rel="stylesheet" href="/static/miraduo/v2/pika-coloros17.css?v=20261218-vo21">
-+<link rel="stylesheet" href="/static/mira-dialog.css?v=20261218-vo21">
++<link rel="icon" type="image/svg+xml" href="/static/miraduo/v2/favicon.svg?v=20261218-vo22">
++<link rel="apple-touch-icon" href="/static/miraduo/v2/app-icon.png?v=20261218-vo22">
++<link rel="stylesheet" href="/static/miraduo/v2/site.css?v=20261218-vo22">
++<link rel="stylesheet" href="/static/miraduo/v2/pika-coloros17.css?v=20261218-vo22">
++<link rel="stylesheet" href="/static/mira-dialog.css?v=20261218-vo22">
  <link rel="stylesheet" href="/static/miraduo/v2/hover-tooltip.css?v=20261125-lilac-ink">
  <script src="/static/miraduo/v2/hover-tooltip.js?v=20261125-folder-name" defer></script>
 -<script src="/static/miraduo/v2/appearance.js?v=20261128-vi21c"></script>
-+<script src="/static/miraduo/v2/appearance.js?v=20261218-vo21"></script>
-+<script src="/static/miraduo/v2/pika-coloros17.js?v=20261218-vo21" defer></script>
++<script src="/static/miraduo/v2/appearance.js?v=20261218-vo22"></script>
++<script src="/static/miraduo/v2/pika-coloros17.js?v=20261218-vo22" defer></script>
 
 --- a/app/templates/workspace_sidebar.html
 +++ b/app/templates/workspace_sidebar.html

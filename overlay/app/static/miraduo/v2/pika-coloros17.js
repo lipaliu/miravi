@@ -557,6 +557,13 @@
       activeBuf.addEventListener('canplay', () => ensurePlay(activeBuf), { once: true });
       prewarmStandby(1);
 
+      /* Prevent legacy hidden #film (if touched by mira-cover.js) from double-decoding GPU frames */
+      const legacyFilm = document.getElementById('film');
+      if (legacyFilm) {
+        legacyFilm.pause();
+        legacyFilm.addEventListener('play', () => legacyFilm.pause());
+      }
+
       const switchCoverFilm = (delta) => {
         if (switching) return;
         switching = true;
@@ -916,10 +923,10 @@
           }
           const cardHit = e.target?.closest?.('.cos-subtab-card, .cos-quick-card, .cos-news-card, .cos-app-card, .cos-pb-card, .cos-gal-item, .cos-wf-slot');
           const btnHit = e.target?.closest?.('a, button, [role="button"], select, summary');
-          const textHit = e.target?.closest?.('input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea');
-          aura.classList.toggle('is-card', Boolean(cardHit));
-          aura.classList.toggle('is-link', Boolean(!cardHit && btnHit));
-          aura.classList.toggle('is-text', Boolean(textHit));
+          const nativeCursorHit = e.target?.closest?.('input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea, canvas, #free-creation-canvas');
+          aura.classList.toggle('is-card', Boolean(!nativeCursorHit && cardHit));
+          aura.classList.toggle('is-link', Boolean(!nativeCursorHit && !cardHit && btnHit));
+          aura.classList.toggle('is-text', Boolean(nativeCursorHit));
         }, { passive: true });
 
         document.addEventListener('pointerdown', () => aura.classList.add('is-down'), { passive: true });
@@ -1147,7 +1154,14 @@
           </button>
         `).join('');
         subtabsList.querySelectorAll('.cos-subtab-card').forEach((btn) => {
-          btn.addEventListener('click', () => openWorkflow(modKey, btn.dataset.wfId));
+          btn.addEventListener('click', () => {
+            const wf = cfg.subtabs.find((item) => item.id === btn.dataset.wfId);
+            if (wf && wf.directNavigate && wf.nativeHref) {
+              window.location.assign(wf.nativeHref);
+              return;
+            }
+            openWorkflow(modKey, btn.dataset.wfId);
+          });
         });
       }
       if (openWfId) {
@@ -1198,8 +1212,14 @@
       const urlMod = params.get('module');
       const urlWf = params.get('workflow') || '';
       const qPrompt = params.get('prompt') || '';
+      const isNativeDeepLink = Boolean(
+        params.get('conversation')
+        || params.get('draft')
+        || params.get('remix')
+        || params.get('view') === 'canvas'
+        || document.querySelector('.creation-content[data-detail-view], .creation-content[hidden]')
+      );
       const initMod = STUDIO_MODULES[urlMod] ? urlMod : 'ecommerce-vision';
-      activateStudioModule(initMod, qPrompt && !urlWf ? STUDIO_MODULES[initMod].subtabs[0].id : urlWf);
 
       function syncSidebarActive(mk) {
         document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => {
@@ -1208,10 +1228,19 @@
         const hit = document.querySelector(`#workspace-sidebar [data-module-link="${mk}"]`);
         if (hit) hit.setAttribute('aria-current', 'page');
       }
-      syncSidebarActive(initMod);
+
+      if (isNativeDeepLink) {
+        /* Preserve native conversation / draft / remix / canvas / asset_detail views 100% untouched */
+        subtabsBox.hidden = true;
+        if (wfStage) wfStage.hidden = true;
+      } else {
+        activateStudioModule(initMod, qPrompt && !urlWf ? STUDIO_MODULES[initMod].subtabs[0].id : urlWf);
+        syncSidebarActive(initMod);
+      }
 
       document.querySelectorAll('#workspace-sidebar [data-module-link]').forEach((link) => {
         link.addEventListener('click', (e) => {
+          if (isNativeDeepLink) return;
           e.preventDefault();
           const mk = link.dataset.moduleLink;
           activateStudioModule(mk, '');

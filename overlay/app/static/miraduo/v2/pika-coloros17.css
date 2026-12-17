@@ -2655,6 +2655,11 @@ html.mira-vi body.creation-view button.cos-wf-slot:hover {
   html.has-brand-cursor select {
     cursor: text !important;
   }
+  html.has-brand-cursor canvas,
+  html.has-brand-cursor #free-creation-canvas,
+  html.has-brand-cursor #free-creation-canvas * {
+    cursor: auto !important;
+  }
 }
 
 .cos-cursor-aura {
