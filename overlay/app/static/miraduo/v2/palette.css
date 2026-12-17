@@ -7,16 +7,7 @@
    WCAG 2.2 AA+ audited across Light (凝光紫橙) & Dark (夜墨紫橙) modes.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Saira:wght@500;600;700;800&display=swap');
-
-@font-face {
-  font-family: 'Alimama ShuHeiTi';
-  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2'),
-       url('https://unpkg.com/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2');
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&display=swap');
 
 :root,
 :root[data-appearance="light"],
@@ -24,10 +15,10 @@
 :root.mira-vi-canvas.light {
   color-scheme: light;
 
-  /* 1. Typography */
-  --mira-font-en: "Archivo", "Saira", "Avenir Next", -apple-system, sans-serif;
-  --mira-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
-  --m-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  /* 1. Unified Typography (Latin: Archivo / UI & CJK: PingFang SC) */
+  --mira-font-en: "Archivo", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mira-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --m-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 2. Complementary Swatches: Amethyst Violet + Sunset Gradient Orange */
@@ -84,8 +75,8 @@
 
   /* Ink Hierarchy (WCAG AA+ >= 4.5:1) */
   --m-fg-primary: #1F192B;
-  --m-fg-secondary: #4D455E;
-  --m-fg-muted: #665D78;
+  --m-fg-secondary: #433B54;
+  --m-fg-muted: #534A66;
   --m-fg-on-media: #FAF8FF;
   --m-fg-on-media-sub: #E8E0F5;
 
@@ -200,8 +191,8 @@
     inset 0 -1px 0 var(--m-rim-bottom);
 
   --m-fg-primary: #FAF8FF;
-  --m-fg-secondary: #E2DAF0;
-  --m-fg-muted: #A99DBF;
+  --m-fg-secondary: #E6DFF4;
+  --m-fg-muted: #C4B8D8;
 
   --m-cta-bg: linear-gradient(135deg, #DEC9FF 0%, #D1B6FF 55%, #FFC480 100%);
   --m-cta-orange-bg: linear-gradient(135deg, #FF7426 0%, #FF9640 54%, #FFC56E 100%);

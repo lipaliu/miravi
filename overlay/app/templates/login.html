@@ -7,7 +7,7 @@
 <script src="{{ public_static_url('account.js') }}"></script>
 <link rel="stylesheet" href="/static/support.css?v=20261124-feedback-privacy">
 <script src="{{ public_static_url('support-ui.js') }}"></script>
-<title>miraduo · AI 电商视觉 · AI 短视频带货 · AI 颜值变现 · AI 短剧带货</title>
+<title>miraduo · AI电商图片 · AI短视频带货 · AI颜值变现 · AI微短剧带货</title>
 <link rel="stylesheet" href="/static/mira/mira-cover.css?v=20261005-production-1">
 <link rel="stylesheet" href="/static/mira/mira-system.css?v=20261005-production-1">
 <link rel="stylesheet" href="/static/mira/mira-cover-shell.css?v=20261022-hover-1">
@@ -25,64 +25,18 @@
   <span class="cos-orb cos-orb-fusion"></span>
 </div>
 
-<!-- PART 1: ColorOS 17 Adaptive Frosted Header + Live Fluid Cloud Island + 4 Official Modules Mega-Menu -->
+<!-- PART 1: Minimal Brand Header (Pure Logo + Theme/Auth Actions) -->
 <header class="cos-header" id="cos-header" aria-label="miraduo 顶部主导航">
   <div class="cos-header-left">
     <a class="cos-brand cos-pressable" href="/" aria-label="miraduo">
       <img src="/static/miraduo/v2/wordmark.png" alt="miraduo">
     </a>
-
-    <div class="cos-cloud-anchor">
-      <button type="button" class="cos-cloud-pill is-muted" id="cos-cloud-trigger" aria-expanded="false" aria-controls="cos-cloud-card">
-        <span class="cos-cloud-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="cos-cloud-label">流体云</span>
-      </button>
-
-      <div class="cos-cloud-card" id="cos-cloud-card" role="dialog" aria-label="ColorOS 17 流体云实时活动卡片">
-        <div class="cos-cloud-card-head">
-          <span class="cos-cloud-badge">FLUID CLOUD · 正在播放</span>
-          <button type="button" class="cos-cloud-close" id="cos-cloud-close" aria-label="收起流体云">×</button>
-        </div>
-        <div class="cos-cloud-now">
-          <span class="cos-cloud-thumb">
-            <img id="cos-cloud-thumb" src="/static/mira/cover/still-city-original.png" alt="当前样片封面">
-          </span>
-          <div>
-            <h4 id="cos-cloud-title">都市街头高定商拍</h4>
-            <p id="cos-cloud-sub">AI 电商视觉 · 锁脸批量出图与跟拍</p>
-          </div>
-        </div>
-        <div class="cos-cloud-meter" aria-hidden="true"><i></i></div>
-        <div class="cos-cloud-tracks" role="group" aria-label="切换背景成片">
-          <button type="button" class="cos-cloud-track is-active" data-cos-film="city">电商视觉</button>
-          <button type="button" class="cos-cloud-track" data-cos-film="dusk">微短剧</button>
-          <button type="button" class="cos-cloud-track" data-cos-film="runway">颜值大片</button>
-        </div>
-        <div class="cos-cloud-actions">
-          <button type="button" class="cos-glass-pill" id="cos-cloud-sound">开启背景原声</button>
-          <a class="cos-cta-pill" href="/free-creation?module=ecommerce-vision">送入工作台 →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cos-nav-wrap" id="cos-nav-wrap">
-    <nav class="cos-nav-pill" aria-label="四大正式业务导航">
-      <button type="button" class="cos-nav-item" data-pm-mega="ecommerce">AI 电商视觉 <span class="cos-caret">▾</span></button>
-      <button type="button" class="cos-nav-item" data-pm-mega="shortvideo">AI 短视频带货 <span class="cos-caret">▾</span></button>
-      <button type="button" class="cos-nav-item" data-pm-mega="beauty">AI 颜值变现 <span class="cos-caret">▾</span></button>
-      <button type="button" class="cos-nav-item" data-pm-mega="drama">AI 短剧带货 <span class="cos-caret">▾</span></button>
-      <a class="cos-nav-item" href="#pm-models">模型能力</a>
-      <a class="cos-nav-item" href="#pm-gallery">真实作品</a>
-      <a class="cos-nav-item" href="/free-creation">工作台 ↗</a>
-    </nav>
-    <div class="cos-mega" id="cos-mega" role="region" aria-label="模块详情导航"></div>
   </div>
 
   <div class="cos-header-right">
     <button type="button" class="cos-glass-pill cos-ripple-host" data-miraduo-theme-toggle="1">
       <span class="cos-theme-dot" aria-hidden="true"></span>
-      <span data-theme-label>夜墨紫橙</span>
+      <span data-theme-label>深色模式</span>
     </button>
     <button type="button" class="cos-glass-pill cos-ripple-host" data-pm-open-login>登录</button>
     <a class="cos-cta-pill cos-ripple-host" href="/free-creation?module=ecommerce-vision">免费体验</a>
@@ -109,24 +63,25 @@
   <div class="bottom"><div class="caption" hidden><p id="kind">miraduo / FASHION FILM</p><p id="title">街头，自有态度。</p></div><div class="controls"><div class="play-controls"><button id="play" hidden>播放</button><button id="sound" hidden>开启声音</button><button id="fullscreen" type="button" data-i18n-label="fullscreen" hidden><span class="fullscreen-label" data-i18n="fullscreen">全屏</span></button></div><span class="preview-note" id="preview-note"></span></div></div>
   <footer class="cover-footer"><nav class="footer-links"></nav></footer>
 
-  <!-- Pika Top-Right ColorOS 17 Frosted Fluid Promo Card -->
-  <aside class="cos-promo-card" id="pm-promo-card" aria-label="最新核心引擎公告">
-    <div class="cos-promo-body">
-      <span class="cos-promo-tag">New</span>
-      <h3>SEEDREAM 5.5 ×<br>批量商拍出图</h3>
-      <p>传平铺或人台图直出男女装商拍大片，内置 14 类目组图与 12 类商业海报。</p>
-      <a class="cos-promo-btn" href="/free-creation?module=ecommerce-vision">立即体验</a>
-    </div>
-    <div class="cos-promo-media">
-      <img src="/static/miraduo/v2/media/creative-cover.jpg" alt="Seedream 5.5 批量商拍大片">
-      <button type="button" class="cos-promo-close" id="pm-promo-close" aria-label="关闭通知">×</button>
-    </div>
-  </aside>
-
-  <!-- Center Wide-Extended Headline + Self-Drawing Violet->Orange Caustic Arc + Composer -->
+  <!-- Center Rolling Headline + Self-Drawing Violet->Orange Caustic Arc + Composer -->
   <div class="cos-hero-center">
     <div class="cos-hero-h1-wrap">
-      <h1 class="cos-hero-h1">AI CREATIVE TOOLS<br><em>做可以变现的内容</em></h1>
+      <h1 class="cos-hero-h1" aria-label="你还在为视觉内容焦虑吗？来 Miraduo">
+        <span class="cos-hero-rotator" aria-live="off">
+          <span class="cos-hero-rotator-track" id="cos-hero-rotator-track">
+            <span class="cos-hero-rotator-item">你还在为视觉内容焦虑吗？</span>
+            <span class="cos-hero-rotator-item">做AI短视频带货</span>
+            <span class="cos-hero-rotator-item">做颜值视频变现</span>
+            <span class="cos-hero-rotator-item">AI电商出图</span>
+            <span class="cos-hero-rotator-item">用AI赚钱变现</span>
+            <span class="cos-hero-rotator-item" aria-hidden="true">你还在为视觉内容焦虑吗？</span>
+          </span>
+        </span>
+        <em class="cos-hero-payoff">
+          <span class="cos-hero-verb" aria-hidden="true"><span class="cos-hero-verb-track" id="cos-hero-verb-track"><span>来</span><span>用</span></span></span>
+          <span>Miraduo</span>
+        </em>
+      </h1>
       <svg class="cos-hero-arc" viewBox="0 0 360 14" aria-hidden="true">
         <defs>
           <linearGradient id="cos-vo-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -138,48 +93,33 @@
         <path d="M6 10 Q 180 1 354 10" stroke="url(#cos-vo-stroke)"/>
       </svg>
     </div>
-    <p class="cos-hero-sub">AI 电商视觉、AI 短视频带货、AI 颜值变现与 AI 短剧带货，专为电商与内容变现打造的一站式 AI 制片平台。</p>
+    <p class="cos-hero-sub">以变现为目标的AI内容智能体</p>
 
     <form class="cos-hero-prompt" id="pm-hero-form">
       <a class="cos-prompt-plus" href="/free-creation?module=ecommerce-vision" title="上传平铺服装、模特人像或爆款参考视频" aria-label="添加参考素材">+</a>
       <label class="sr-only" for="pm-hero-input">输入你的创作想法</label>
-      <input id="pm-hero-input" class="cos-prompt-input" type="text" placeholder="输入服装卖点、爆款复刻需求、九宫格风格或短剧设定，即刻开始创作…">
+      <input id="pm-hero-input" class="cos-prompt-input" type="text" placeholder="输入服装卖点、带货脚本、九宫格风格或短剧设定，即刻开始创作…">
       <button class="cos-prompt-go" type="submit" aria-label="立即开始创作">→</button>
     </form>
 
     <div class="cos-quick-cards">
-      <button type="button" class="cos-quick-card" data-jump-biz="ecommerce">
-        <span class="cos-quick-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI 电商视觉"></span>
-        <span class="cos-quick-text">
-          <strong>AI 电商视觉 <span class="cos-badge is-amber">主推</span></strong>
-          <small>平铺人台批量出商拍大片</small>
-        </span>
-      </button>
-      <button type="button" class="cos-quick-card" data-jump-biz="shortvideo">
-        <span class="cos-quick-thumb"><img src="/static/mira/cover/still-city-original.png" alt="AI 短视频带货"></span>
-        <span class="cos-quick-text">
-          <strong>AI 短视频带货 <span class="cos-badge is-teal">三合一</span></strong>
-          <small>穿搭换衣 · 57套复刻 · 智能口播</small>
-        </span>
-      </button>
-      <button type="button" class="cos-quick-card" data-jump-biz="beauty">
-        <span class="cos-quick-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI 颜值变现"></span>
-        <span class="cos-quick-text">
-          <strong>AI 颜值变现 <span class="cos-badge is-amber">上新</span></strong>
-          <small>惊艳 Agent · 一键九宫格大片</small>
-        </span>
-      </button>
+      <a class="cos-quick-card cos-ripple-host" href="/free-creation?module=ecommerce-vision">
+        <span class="cos-quick-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI电商图片"></span>
+        <span class="cos-quick-text"><strong>AI电商图片</strong></span>
+      </a>
+      <a class="cos-quick-card cos-ripple-host" href="/free-creation?module=shortvideo-hub">
+        <span class="cos-quick-thumb"><img src="/static/mira/cover/still-city-original.png" alt="AI短视频带货"></span>
+        <span class="cos-quick-text"><strong>AI短视频带货</strong></span>
+      </a>
+      <a class="cos-quick-card cos-ripple-host" href="/free-creation?module=beauty-agent">
+        <span class="cos-quick-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI颜值变现"></span>
+        <span class="cos-quick-text"><strong>AI颜值变现</strong></span>
+      </a>
+      <a class="cos-quick-card cos-ripple-host" href="/free-creation?module=drama-studio">
+        <span class="cos-quick-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="AI微短剧带货"></span>
+        <span class="cos-quick-text"><strong>AI微短剧带货</strong></span>
+      </a>
     </div>
-  </div>
-
-  <!-- Bottom ColorOS 17 Frosted Model Dock -->
-  <div class="cos-model-strip" aria-label="平台集成核心引擎">
-    <span class="cos-model-chip is-amber"><i></i>Seedream 5.5 锁人脸</span>
-    <span class="cos-model-chip"><i></i>14类目组图 / 12类海报</span>
-    <span class="cos-model-chip is-amber"><i></i>Seedance 2.5 4K</span>
-    <span class="cos-model-chip"><i></i>57套爆款动作库</span>
-    <span class="cos-model-chip is-amber"><i></i>惊艳 Agent</span>
-    <span class="cos-model-chip"><i></i>SkyReels 微短剧 Beta</span>
   </div>
   <p class="sr-only" role="status" id="announcement"></p>
 </main>
@@ -196,38 +136,38 @@
     </div>
     <div class="cos-news-grid">
       <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:0ms" href="/free-creation?module=ecommerce-vision">
-        <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI 电商视觉批量出图" loading="lazy"></div>
+        <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI电商图片批量出图" loading="lazy"></div>
         <div class="cos-news-body">
-          <h3>AI 电商视觉 <span class="cos-badge is-amber">批量出图</span></h3>
+          <h3>AI电商图片</h3>
           <p>Seedream 5.5 锁人脸出图，传平铺或人台图批量直出男女装商拍大片。</p>
         </div>
       </a>
       <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:70ms" href="/free-creation?module=ecommerce-vision">
         <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div>
         <div class="cos-news-body">
-          <h3>14类组图 &amp; 12类海报 <span class="cos-badge is-teal">Skills</span></h3>
+          <h3>14类组图与12类海报</h3>
           <p>省掉外拍基地、模特与摄影棚，详情页商拍组图与商业海报一键直出。</p>
         </div>
       </a>
       <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:140ms" href="/free-creation?module=shortvideo-hub">
-        <div class="cos-news-thumb"><img src="/static/mira/cover/still-city-original.png" alt="AI 短视频带货制片中心" loading="lazy"></div>
+        <div class="cos-news-thumb"><img src="/static/mira/cover/still-city-original.png" alt="AI短视频带货" loading="lazy"></div>
         <div class="cos-news-body">
-          <h3>AI 短视频带货 <span class="cos-badge is-amber">制片中心</span></h3>
-          <p>穿搭换衣、57 套爆款复刻与智能口播三合一，直出能挂车投流的带货视频。</p>
+          <h3>AI短视频带货</h3>
+          <p>覆盖服装大片、口播视频、57 套爆款复刻与直播间，直出能挂车投流的带货视频。</p>
         </div>
       </a>
       <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:210ms" href="/free-creation?module=beauty-agent">
-        <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI 颜值变现惊艳 Agent" loading="lazy"></div>
+        <div class="cos-news-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI颜值变现" loading="lazy"></div>
         <div class="cos-news-body">
-          <h3>AI 颜值变现 <span class="cos-badge is-amber">惊艳 Agent</span></h3>
+          <h3>AI颜值变现</h3>
           <p>面向高颜值博主与素人起号，极简一键出九宫格大片与颜值转场吸睛视频。</p>
         </div>
       </a>
       <a class="cos-news-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:280ms" href="/free-creation?module=drama-studio">
-        <div class="cos-news-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="AI 短剧带货微短剧工坊" loading="lazy"></div>
+        <div class="cos-news-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="AI微短剧带货" loading="lazy"></div>
         <div class="cos-news-body">
-          <h3>AI 短剧带货 <span class="cos-badge is-teal">Beta</span></h3>
-          <p>街拍成本拍影视级 AI 定制短剧与品牌软植，Beta 标杆展厅现已开放预览。</p>
+          <h3>AI微短剧带货</h3>
+          <p>街拍成本拍影视级 AI 定制短剧与品牌软植，多集角色稳定锁脸。</p>
         </div>
       </a>
     </div>
@@ -244,14 +184,14 @@
       </div>
     </div>
     <div class="cos-apps-grid">
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:0ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="Seedream 5.5 锁人脸出图" loading="lazy"></div><h3>Seedream 5.5 锁人脸 <span class="cos-badge is-amber">01</span></h3><p>锁定品牌专属模特面容，跨上百款成衣连续批量出图，质感高度稳定。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:60ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺与人台批量上身" loading="lazy"></div><h3>平铺 / 人台批量拟合 <span class="cos-badge is-amber">01</span></h3><p>服装档口直接上传平铺或人台图，覆盖女装与男装全系自动上身出片。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:120ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目组图与12类海报" loading="lazy"></div><h3>14 类组图 / 12 类海报 <span class="cos-badge is-teal">Skills</span></h3><p>内置电商全类目商拍组图与商业海报模板，省去外拍基地与摄影棚费用。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:180ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/mira/cover/still-city-original.png" alt="穿搭换衣工作室" loading="lazy"></div><h3>① 穿搭换衣工作室 <span class="cos-badge is-amber">02</span></h3><p>制片中心子 Tab ①，保留成衣面料垂坠肌理与真实肤色，直出 9:16 穿搭视频。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:40ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="爆款复刻 57 套动作" loading="lazy"></div><h3>② 爆款复刻（57套动作） <span class="cos-badge is-teal">57套</span></h3><p>制片中心子 Tab ②，一键复用 57 套高转化商业动作与爆款运镜，替换自家商品。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:100ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="智能口播与美妆信息流" loading="lazy"></div><h3>③ 智能口播 &amp; 美妆信息流 <span class="cos-badge is-amber">02</span></h3><p>制片中心子 Tab ③，融合口播工作流、信息流带货与美妆口红微距特写直出。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:160ms" href="/free-creation?module=beauty-agent"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="惊艳 Agent 一键九宫格" loading="lazy"></div><h3>一键九宫格 &amp; 颜值转场 <span class="cos-badge is-amber">03</span></h3><p>惊艳 Agent 独立颜值板块，零门槛一键生成九宫格美学大片与爆款氛围转场。</p></a>
-      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:220ms" href="/free-creation?module=drama-studio"><div class="cos-app-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="微短剧工坊 Beta 展厅" loading="lazy"></div><h3>微短剧工坊 · 标杆展厅 <span class="cos-badge is-teal">Beta</span></h3><p>用街拍成本制作影视级 AI 定制短剧与品牌软植，展示品牌定制大片天花板。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:0ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="锁脸商拍" loading="lazy"></div><h3>锁脸商拍</h3><p>锁定品牌专属模特面容，跨上百款成衣连续批量出图，质感高度稳定。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:60ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺上身" loading="lazy"></div><h3>平铺上身</h3><p>服装档口直接上传平铺或人台图，覆盖女装与男装全系自动上身出片。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:120ms" href="/free-creation?module=ecommerce-vision"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="类目组图与海报" loading="lazy"></div><h3>类目组图与海报</h3><p>内置 14 类目商拍组图与 12 类商业海报，省去外拍基地与摄影棚费用。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:180ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/mira/cover/still-city-original.png" alt="服装大片" loading="lazy"></div><h3>服装大片</h3><p>传成衣平铺或上身图，保留面料垂坠肌理与真实肤色，直出 9:16 服装动态带货视频。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:40ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="爆款复刻" loading="lazy"></div><h3>爆款复刻</h3><p>一键复用 57 套高转化商业动作与爆款运镜模板，快速替换自家商品出片。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:100ms" href="/free-creation?module=shortvideo-hub"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="口播视频与直播间" loading="lazy"></div><h3>口播视频与直播间</h3><p>融合真人信息流口播、美妆微距特写及 24H 虚拟人挂车直播间素材一键生成。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:160ms" href="/free-creation?module=beauty-agent"><div class="cos-app-thumb"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="一键九宫格与颜值转场" loading="lazy"></div><h3>一键九宫格与转场</h3><p>面向高颜值博主与素人起号，零门槛一键生成九宫格美学大片与爆款氛围转场。</p></a>
+      <a class="cos-app-card cos-glass cos-tilt cos-ripple-host cos-reveal" style="--stagger:220ms" href="/free-creation?module=drama-studio"><div class="cos-app-thumb"><img src="/static/mira/cover/still-dusk-original.png" alt="微短剧工坊" loading="lazy"></div><h3>微短剧工坊</h3><p>用街拍成本制作影视级 AI 定制短剧与品牌软植，展示品牌定制大片天花板。</p></a>
     </div>
   </div>
 </section>
@@ -265,51 +205,51 @@
         <h2 class="cos-h2">四大正式业务板块 · <em>全链路商业变现</em></h2>
       </div>
       <div class="cos-biz-tabs" role="tablist" aria-label="业务板块切换">
-        <button type="button" class="cos-biz-tab is-active" data-pm-biz="ecommerce">AI 电商视觉</button>
-        <button type="button" class="cos-biz-tab" data-pm-biz="shortvideo">AI 短视频带货</button>
-        <button type="button" class="cos-biz-tab" data-pm-biz="beauty">AI 颜值变现</button>
-        <button type="button" class="cos-biz-tab" data-pm-biz="drama">AI 短剧带货 Beta</button>
+        <button type="button" class="cos-biz-tab is-active" data-pm-biz="ecommerce">AI电商图片</button>
+        <button type="button" class="cos-biz-tab" data-pm-biz="shortvideo">AI短视频带货</button>
+        <button type="button" class="cos-biz-tab" data-pm-biz="beauty">AI颜值变现</button>
+        <button type="button" class="cos-biz-tab" data-pm-biz="drama">AI微短剧带货</button>
       </div>
     </div>
 
     <div class="cos-pika-bento">
       <a class="cos-pb-card cos-pb-wide" href="/free-creation?module=ecommerce-vision">
-        <img class="cos-pb-media" src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI 电商视觉（批量出图）" loading="lazy">
+        <img class="cos-pb-media" src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI电商图片" loading="lazy">
         <div class="cos-pb-scrim"></div>
         <div class="cos-pb-content">
-          <h3>01 · AI 电商视觉（批量出图）· 传平铺/人台图批量出商拍大片</h3>
-          <span class="cos-pb-pill">TRY AI 电商视觉 →</span>
+          <h3>AI电商图片 · 传平铺或人台图批量出商拍大片</h3>
+          <span class="cos-pb-pill">进入 AI电商图片 →</span>
         </div>
       </a>
       <a class="cos-pb-card cos-pb-narrow" href="/free-creation?module=shortvideo-hub">
-        <img class="cos-pb-media" src="/static/mira/cover/still-city-original.png" alt="AI 短视频带货（制片中心）" loading="lazy">
+        <img class="cos-pb-media" src="/static/mira/cover/still-city-original.png" alt="AI短视频带货" loading="lazy">
         <div class="cos-pb-scrim"></div>
         <div class="cos-pb-content">
-          <h3>02 · AI 短视频带货（制片中心）· 穿搭 / 57套复刻 / 智能口播</h3>
-          <span class="cos-pb-pill">TRY 制片中心 →</span>
+          <h3>AI短视频带货 · 服装大片 / 口播 / 复刻 / 直播间</h3>
+          <span class="cos-pb-pill">进入 AI短视频带货 →</span>
         </div>
       </a>
       <a class="cos-pb-card cos-pb-narrow" href="/free-creation?module=beauty-agent">
-        <img class="cos-pb-media" src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI 颜值变现（惊艳 Agent）" loading="lazy">
+        <img class="cos-pb-media" src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="AI颜值变现" loading="lazy">
         <div class="cos-pb-scrim"></div>
         <div class="cos-pb-content">
-          <h3>03 · AI 颜值变现（惊艳 Agent）· 一键九宫格与氛围转场</h3>
-          <span class="cos-pb-pill">TRY 惊艳 AGENT →</span>
+          <h3>AI颜值变现 · 一键九宫格与氛围转场</h3>
+          <span class="cos-pb-pill">进入 AI颜值变现 →</span>
         </div>
       </a>
       <a class="cos-pb-card cos-pb-wide" href="/free-creation?module=drama-studio">
-        <img class="cos-pb-media" src="/static/mira/cover/still-dusk-original.png" alt="AI 短剧带货（微短剧工坊 Beta）" loading="lazy">
+        <img class="cos-pb-media" src="/static/mira/cover/still-dusk-original.png" alt="AI微短剧带货" loading="lazy">
         <div class="cos-pb-scrim"></div>
         <div class="cos-pb-content">
-          <h3>04 · AI 短剧带货（微短剧工坊 Beta）· 街拍成本做影视级定制短剧与软植</h3>
-          <span class="cos-pb-pill">参观 BETA 标杆展厅 →</span>
+          <h3>AI微短剧带货 · 街拍成本做影视级定制短剧与软植</h3>
+          <span class="cos-pb-pill">进入 AI微短剧带货 →</span>
         </div>
       </a>
     </div>
 
     <div class="cos-biz-stage cos-glass">
       <div class="cos-biz-info">
-        <span class="cos-biz-tag" id="pm-biz-tag">01 · AI 电商视觉（批量出图）</span>
+        <span class="cos-biz-tag" id="pm-biz-tag">01 · AI电商图片（批量出图）</span>
         <h3 id="pm-biz-title">传平铺或人台图，直接批量出商拍大片与海报</h3>
         <p id="pm-biz-desc">替服装档口与电商团队省掉外拍基地、模特与摄影棚。整合 Seedream 5.5 锁人脸出图、服装拟合上身、14 类目组图与 12 类商业海报 Skills，覆盖女装与男装全品类高效批量交付。</p>
         <ul class="cos-biz-bullets" id="pm-biz-bullets">
@@ -319,14 +259,14 @@
           <li>男女装全品类批量并发<span>单次上传批量生成可直接上架的高清商拍图</span></li>
         </ul>
         <div class="cos-biz-actions">
-          <a class="cos-cta-pill" id="pm-biz-cta" href="/free-creation?module=ecommerce-vision">进入 AI 电商视觉 →</a>
-          <a class="cos-glass-pill cos-surface-pill" href="/free-creation">打开自由创作台 ↗</a>
+          <a class="cos-cta-pill" id="pm-biz-cta" href="/free-creation?module=ecommerce-vision">进入 AI电商图片 →</a>
+          <a class="cos-glass-pill cos-surface-pill" href="/free-creation?module=ecommerce-vision">进入工作台 ↗</a>
         </div>
       </div>
 
       <div class="cos-biz-visual">
         <div class="cos-biz-visual-head">
-          <span id="pm-biz-vlabel">AI 电商视觉样片 · 成衣批量商拍与上身拟合</span>
+          <span id="pm-biz-vlabel">AI电商图片样片 · 成衣批量商拍与上身拟合</span>
           <span class="cos-badge is-amber">LIVE ORIGINAL</span>
         </div>
         <div class="cos-biz-video-wrap">
@@ -352,55 +292,49 @@
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:0ms">
         <div class="cos-model-top">
           <h3>Seedream 5.5 锁人脸</h3>
-          <span class="cos-badge is-amber">01 电商视觉</span>
         </div>
         <p>高定商拍级锁人脸生图模型，精准还原服装剪裁与面料纹理，传平铺或人台图即可批量生成女装与男装大片。</p>
-        <div class="cos-model-specs"><span>2K/4K · 跨款锁脸</span><span>适配：批量出图 / 拟合上身</span></div>
+        <div class="cos-model-specs"><span>2K/4K · 跨款锁脸</span><span>适配：AI电商图片</span></div>
       </article>
 
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:70ms">
         <div class="cos-model-top">
-          <h3>14类目组图 &amp; 12类海报 Skills</h3>
-          <span class="cos-badge is-teal">电商技能包</span>
+          <h3>14类目组图与12类海报</h3>
         </div>
-        <p>面向服装与电商类目沉淀的专业视觉技能库，一键成套交付主图、多角度细节组图与高转化商业活动海报。</p>
-        <div class="cos-model-specs"><span>14 类目 · 12 类海报</span><span>适配：AI 电商视觉</span></div>
+        <p>面向服装与电商类目沉淀的专业视觉模板库，一键成套交付主图、多角度细节组图与高转化商业活动海报。</p>
+        <div class="cos-model-specs"><span>14 类目 · 12 类海报</span><span>适配：AI电商图片</span></div>
       </article>
 
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:140ms">
         <div class="cos-model-top">
           <h3>Seedance 2.5 4K 视频引擎</h3>
-          <span class="cos-badge is-amber">02 短视频带货</span>
         </div>
-        <p>面向挂车与投流场景的商业视频旗舰模型，擅长成衣垂坠摆动、真实人物步态与 35mm 街拍跟拍运镜。</p>
-        <div class="cos-model-specs"><span>4K · 9:16 投流直出</span><span>适配：穿搭换衣工作室</span></div>
+        <p>面向挂车与投流场景的商业视频模型，擅长成衣垂坠摆动、真实人物步态与 35mm 街拍跟拍运镜。</p>
+        <div class="cos-model-specs"><span>4K · 9:16 投流直出</span><span>适配：服装大片 / 直播间</span></div>
       </article>
 
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:40ms">
         <div class="cos-model-top">
-          <h3>57套爆款动作 &amp; 智能口播</h3>
-          <span class="cos-badge">制片中心三合一</span>
+          <h3>57套爆款动作与口播直播</h3>
         </div>
-        <p>整合 57 套高转化爆款复刻动作库与智能口播工作流，兼顾服装动态展示、信息流带货与美妆口红微距特写。</p>
-        <div class="cos-model-specs"><span>57 套动作 · 唇形同步</span><span>适配：AI 短视频带货</span></div>
+        <p>整合 57 套高转化爆款复刻动作库、真人带货口播视频与 24H 直播间素材生成，兼顾服装动态与美妆特写。</p>
+        <div class="cos-model-specs"><span>57 套动作 · 唇形同步</span><span>适配：AI短视频带货</span></div>
       </article>
 
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:110ms">
         <div class="cos-model-top">
-          <h3>惊艳 Agent 美学引擎</h3>
-          <span class="cos-badge is-amber">03 颜值变现</span>
+          <h3>一键九宫格与颜值转场</h3>
         </div>
-        <p>极简零门槛的颜值创作智能体，上传一张自拍即可自动完成光影构图编排，一键直出九宫格大片与氛围转场。</p>
-        <div class="cos-model-specs"><span>一键九宫格 · 转场复刻</span><span>适配：博主 / 素人起号</span></div>
+        <p>零门槛高颜值视觉创作管线，上传一张自拍即可自动完成光影构图编排，一键直出九宫格大片与氛围转场。</p>
+        <div class="cos-model-specs"><span>一键九宫格 · 转场复刻</span><span>适配：AI颜值变现</span></div>
       </article>
 
       <article class="cos-model-card cos-glass cos-tilt cos-reveal" style="--stagger:180ms">
         <div class="cos-model-top">
           <h3>SkyReels 微短剧引擎</h3>
-          <span class="cos-badge is-teal">04 Beta 展厅</span>
         </div>
         <p>专为品牌定制短剧与多集连载打造的表演与锁脸管线，支持微表情对手戏与商品自然入戏，呈现影视级上限。</p>
-        <div class="cos-model-specs"><span>多集锁脸 · 品牌软植</span><span>适配：微短剧工坊 Beta</span></div>
+        <div class="cos-model-specs"><span>多集锁脸 · 品牌软植</span><span>适配：AI微短剧带货</span></div>
       </article>
     </div>
   </div>
@@ -439,22 +373,22 @@
       </div>
       <div class="cos-biz-tabs" role="tablist" aria-label="作品分类筛选">
         <button type="button" class="cos-biz-tab is-active" data-pm-gal-filter="all">全部</button>
-        <button type="button" class="cos-biz-tab" data-pm-gal-filter="ecommerce">AI 电商视觉</button>
-        <button type="button" class="cos-biz-tab" data-pm-gal-filter="shortvideo">AI 短视频带货</button>
-        <button type="button" class="cos-biz-tab" data-pm-gal-filter="beauty">AI 颜值变现</button>
-        <button type="button" class="cos-biz-tab" data-pm-gal-filter="drama">AI 短剧带货</button>
+        <button type="button" class="cos-biz-tab" data-pm-gal-filter="ecommerce">AI电商图片</button>
+        <button type="button" class="cos-biz-tab" data-pm-gal-filter="shortvideo">AI短视频带货</button>
+        <button type="button" class="cos-biz-tab" data-pm-gal-filter="beauty">AI颜值变现</button>
+        <button type="button" class="cos-biz-tab" data-pm-gal-filter="drama">AI微短剧带货</button>
       </div>
     </div>
 
     <div class="cos-gallery-grid">
-      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="高定成衣锁脸商拍" loading="lazy"><figcaption class="cos-gal-cap">成衣锁脸批量商拍<span>AI 电商视觉</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目商业组图直出" loading="lazy"><figcaption class="cos-gal-cap">14 类目商拍组图直出<span>AI 电商视觉</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/mira/cover/still-city-original.png" alt="都市街头高定穿搭换衣" loading="lazy"><figcaption class="cos-gal-cap">都市街头穿搭换衣<span>AI 短视频带货</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="57套爆款动作复刻" loading="lazy"><figcaption class="cos-gal-cap">57 套爆款动作复刻<span>AI 短视频带货</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="惊艳 Agent 氛围感转场" loading="lazy"><figcaption class="cos-gal-cap">惊艳 Agent 氛围转场<span>AI 颜值变现</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="一键九宫格美学大片" loading="lazy"><figcaption class="cos-gal-cap">一键九宫格精修大片<span>AI 颜值变现</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/mira/cover/still-dusk-original.png" alt="暮色定制微短剧" loading="lazy"><figcaption class="cos-gal-cap">暮色品牌定制微短剧<span>AI 短剧带货</span></figcaption></figure>
-      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺上身与剧情软植" loading="lazy"><figcaption class="cos-gal-cap">服装上身与剧情软植<span>AI 短剧带货</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/creative-cover.jpg" alt="高定成衣锁脸商拍" loading="lazy"><figcaption class="cos-gal-cap">成衣锁脸批量商拍<span>AI电商图片</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="ecommerce"><img src="/static/miraduo/v2/media/pale-stone-v3.png" alt="14类目商业组图直出" loading="lazy"><figcaption class="cos-gal-cap">14 类目商拍组图直出<span>AI电商图片</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/mira/cover/still-city-original.png" alt="都市街头服装大片" loading="lazy"><figcaption class="cos-gal-cap">都市街头服装大片<span>AI短视频带货</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="shortvideo"><img src="/static/miraduo/v2/media/camera-first.jpg" alt="57套爆款动作复刻" loading="lazy"><figcaption class="cos-gal-cap">57 套爆款动作复刻<span>AI短视频带货</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/mira-fashion-city-v1.png" alt="颜值氛围转场" loading="lazy"><figcaption class="cos-gal-cap">氛围感颜值转场<span>AI颜值变现</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="beauty"><img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="一键九宫格美学大片" loading="lazy"><figcaption class="cos-gal-cap">一键九宫格精修大片<span>AI颜值变现</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/mira/cover/still-dusk-original.png" alt="暮色定制微短剧" loading="lazy"><figcaption class="cos-gal-cap">暮色品牌定制微短剧<span>AI微短剧带货</span></figcaption></figure>
+      <figure class="cos-gal-item" data-pm-gal-cat="drama"><img src="/static/miraduo/v2/media/floating-outfit-poster.jpg" alt="平铺上身与剧情软植" loading="lazy"><figcaption class="cos-gal-cap">服装上身与剧情软植<span>AI微短剧带货</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -470,19 +404,19 @@
     <div class="cos-faq-list">
       <details class="cos-faq-item cos-glass" open>
         <summary>miraduo 正式对外包含哪四大核心板块？</summary>
-        <p>全面聚焦四大清晰变现板块：① AI 电商视觉（批量出图）、② AI 短视频带货（制片中心）、③ AI 颜值变现（惊艳 Agent）与 ④ AI 短剧带货（微短剧工坊 · Beta 标杆展厅），分别服务服装电商、投流带货、博主起号与品牌定制短剧。</p>
+        <p>全面聚焦四大清晰变现板块：AI电商图片、AI短视频带货、AI颜值变现与 AI微短剧带货，分别服务服装电商、投流带货、博主起号与品牌定制短剧。</p>
       </details>
       <details class="cos-faq-item cos-glass">
-        <summary>AI 电商视觉如何帮服装档口与品牌省掉外拍和棚拍成本？</summary>
+        <summary>AI电商图片如何帮服装档口与品牌省掉外拍和棚拍成本？</summary>
         <p>只需上传成衣平铺图或人台图，即可通过 Seedream 5.5 锁人脸出图与商品智能拟合，一键批量生成男女装商拍大片、14 类目详情组图与 12 类商业海报，省去外拍基地、模特档期与摄影棚开销。</p>
       </details>
       <details class="cos-faq-item cos-glass">
-        <summary>AI 短视频带货（制片中心）整合了哪些能力？</summary>
-        <p>将三大高频视频变现入口收编为一：子 Tab ① 穿搭换衣（原换衣工作室）、子 Tab ② 爆款复刻（内置 57 套高转化商业动作库）与子 Tab ③ 智能口播（涵盖信息流口播与美妆口红微距特写），一键直出可挂车投流视频。</p>
+        <summary>AI短视频带货（制片中心）整合了哪些能力？</summary>
+        <p>将四大高频短视频变现模块独立成卡呈现：服装大片（成衣动态展示与跟拍）、口播视频（信息流口播与美妆特写）、爆款复刻（57 套高转化商业动作库）与直播间（AI 虚拟人及实景挂车直播切片），一键直出可挂车投流内容。</p>
       </details>
       <details class="cos-faq-item cos-glass">
-        <summary>AI 颜值变现（惊艳 Agent）和 AI 短剧带货（Beta）分别适合哪些场景？</summary>
-        <p>AI 颜值变现独立成块，面向高颜值博主与素人快速起号，极简一键出九宫格大片与颜值转场视频；AI 短剧带货以 Beta 标杆展厅呈现影视级 AI 定制短剧与品牌软植，用拍街拍的成本打造品牌高势能内容。</p>
+        <summary>AI颜值变现和 AI微短剧带货分别适合哪些场景？</summary>
+        <p>AI颜值变现面向高颜值博主与素人快速起号，极简一键出九宫格大片与颜值转场视频；AI微短剧带货聚焦影视级 AI 定制短剧与品牌软植，用拍街拍的成本打造品牌高势能内容。</p>
       </details>
     </div>
   </div>
@@ -508,9 +442,9 @@
         <p>将爆款镜头节奏、服装垂坠动态与智能口播合而为一，大幅提升短视频前 3 秒停留与挂车转化。</p>
       </article>
       <article class="cos-res-card cos-glass cos-tilt cos-reveal" style="--stagger:140ms">
-        <span class="cos-res-tag">03 · 惊艳 Agent</span>
+        <span class="cos-res-tag">03 · 颜值变现管线</span>
         <h3>极简一键九宫格美学编排</h3>
-        <p>把复杂摄影布光与多角度构图封装为傻瓜式一键动作，让博主与素人低成本稳定产出高赞视觉大片。</p>
+        <p>把复杂摄影布光与多角度构图封装为极简一键动作，让博主与素人低成本稳定产出高赞视觉大片。</p>
       </article>
       <article class="cos-res-card cos-glass cos-tilt cos-reveal" style="--stagger:210ms">
         <span class="cos-res-tag">04 · 微短剧工坊 Beta</span>
@@ -521,7 +455,7 @@
 
     <div class="cos-final-cta cos-glass cos-reveal">
       <h2>用 miraduo，做出真正能变现的内容。</h2>
-      <p>AI 电商视觉、AI 短视频带货、AI 颜值变现与 AI 短剧带货，立即进入工作台体验全链路商业创作。</p>
+      <p>AI电商图片、AI短视频带货、AI颜值变现与 AI微短剧带货，立即进入工作台体验全链路商业创作。</p>
       <div class="cos-final-actions">
         <a class="cos-cta-pill cos-ripple-host" href="/free-creation?module=ecommerce-vision">免费开始创作 →</a>
         <button type="button" class="cos-violet-pill cos-ripple-host" data-pm-open-login>账号登录</button>
@@ -534,32 +468,32 @@
   <div class="cos-footer-cols">
     <div>
       <img class="cos-footer-brand" src="/static/miraduo/v2/wordmark.png" alt="miraduo">
-      <p class="cos-footer-desc">以变现为核心的商业 AI 制片平台。全面聚焦 AI 电商视觉、AI 短视频带货、AI 颜值变现与 AI 短剧带货。</p>
+      <p class="cos-footer-desc">以变现为核心的商业 AI 制片平台。全面聚焦 AI电商图片、AI短视频带货、AI颜值变现与 AI微短剧带货。</p>
     </div>
     <div class="cos-footer-col">
-      <h4>四大正式板块</h4>
+      <h4>四大核心板块</h4>
       <ul>
-        <li><a href="/free-creation?module=ecommerce-vision">AI 电商视觉（批量出图）</a></li>
-        <li><a href="/free-creation?module=shortvideo-hub">AI 短视频带货（制片中心）</a></li>
-        <li><a href="/free-creation?module=beauty-agent">AI 颜值变现（惊艳 Agent）</a></li>
-        <li><a href="/free-creation?module=drama-studio">AI 短剧带货（Beta 展厅）</a></li>
+        <li><a href="/free-creation?module=ecommerce-vision">AI电商图片</a></li>
+        <li><a href="/free-creation?module=shortvideo-hub">AI短视频带货</a></li>
+        <li><a href="/free-creation?module=beauty-agent">AI颜值变现</a></li>
+        <li><a href="/free-creation?module=drama-studio">AI微短剧带货</a></li>
       </ul>
     </div>
     <div class="cos-footer-col">
       <h4>核心引擎底座</h4>
       <ul>
         <li><a href="#pm-models">Seedream 5.5 锁人脸</a></li>
-        <li><a href="#pm-models">14类目组图 &amp; 12类海报</a></li>
-        <li><a href="#pm-models">Seedance 2.5 &amp; 57套复刻</a></li>
-        <li><a href="#pm-models">惊艳 Agent &amp; SkyReels</a></li>
+        <li><a href="#pm-models">14类目组图与12类海报</a></li>
+        <li><a href="#pm-models">Seedance 2.5 与 57套复刻</a></li>
+        <li><a href="#pm-models">九宫格美学与 SkyReels</a></li>
       </ul>
     </div>
     <div class="cos-footer-col">
       <h4>工作台入口</h4>
       <ul>
-        <li><a href="/free-creation">自由创作台</a></li>
-        <li><a href="/free-creation?module=ecommerce-vision">批量出图工坊</a></li>
-        <li><a href="/free-creation?module=shortvideo-hub">短视频制片中心</a></li>
+        <li><a href="/free-creation?module=ecommerce-vision">AI电商图片工作台</a></li>
+        <li><a href="/free-creation?module=shortvideo-hub">AI短视频带货中心</a></li>
+        <li><a href="/free-creation?module=beauty-agent">AI颜值变现工坊</a></li>
         <li><a href="/assets">资产与主体库</a></li>
       </ul>
     </div>
@@ -626,7 +560,7 @@
   </header>
   <div class="menu-body">
     <div class="menu-columns">
-      <section class="menu-group"><h3>四大正式板块</h3><a href="/free-creation?module=ecommerce-vision">AI 电商视觉（批量出图）</a><a href="/free-creation?module=shortvideo-hub">AI 短视频带货（制片中心）</a><a href="/free-creation?module=beauty-agent">AI 颜值变现（惊艳 Agent）</a><a href="/free-creation?module=drama-studio">AI 短剧带货（Beta）</a></section>
+      <section class="menu-group"><h3>四大核心板块</h3><a href="/free-creation?module=ecommerce-vision">AI电商图片</a><a href="/free-creation?module=shortvideo-hub">AI短视频带货</a><a href="/free-creation?module=beauty-agent">AI颜值变现</a><a href="/free-creation?module=drama-studio">AI微短剧带货</a></section>
       <section class="menu-group"><h3 data-i18n="menuStudio">创作</h3><button data-action="login" data-i18n="create"></button><button data-action="info:guide" data-i18n="guide"></button><button data-action="info:models" data-i18n="models"></button></section>
       <section class="menu-group"><h3 data-i18n="menuCases">案例</h3><button data-case="yoyo">Yoyo</button><button data-case="zheng-yunshu">郑允书</button><button data-case="yu-jia">俞佳</button><button data-case="shi-yun">时允</button><button data-case="pei-zhiyou">裴智幼</button></section>
       <section class="menu-group"><h3 data-i18n="menuSupport">支持</h3><button data-action="info:privacy" data-i18n="privacy"></button><button data-action="info:credits" data-i18n="credits"></button><a href="/help#feedback" data-i18n="contact"></a></section>

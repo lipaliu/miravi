@@ -15,10 +15,10 @@
   /* --------------------------------------------------------------------------
      1. WEB TYPOGRAPHY TOKENS (中英文混排全量标准)
      -------------------------------------------------------------------------- */
-  --m-font-display-en: "Archivo", "Saira", "Avenir Next", -apple-system, sans-serif;
-  --m-font-display-cn: "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
-  --m-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
-  --m-font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-display-en: "Archivo", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --m-font-display-cn: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-body: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --m-font-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 9-Level Type Scale: Size / Line-Height / Letter-Spacing / Weight */

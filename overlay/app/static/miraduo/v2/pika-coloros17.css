@@ -14,16 +14,16 @@
    ========================================================================== */
 
 :root {
-  --cos-font-display: "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Noto Sans SC", sans-serif;
-  --cos-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --cos-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --cos-font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --cos-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Light Mode (Default): ColorOS 17 凝光紫 × 渐变橙毛玻璃 */
+  /* Light Mode (Default) */
   --cos-page-bg: #F5F0FA;
   --cos-section-alt: rgba(238, 229, 252, 0.42);
   --cos-ink: #1F192B;
-  --cos-ink-sub: #4D455E;
-  --cos-ink-muted: #665D78;
+  --cos-ink-sub: #433B54;
+  --cos-ink-muted: #534A66;
   --cos-ink-hero: #FAF8FF;
   --cos-ink-hero-sub: #EAE2F6;
 
@@ -98,8 +98,8 @@
   --cos-page-bg: #0D0B14;
   --cos-section-alt: rgba(30, 22, 46, 0.50);
   --cos-ink: #FAF8FF;
-  --cos-ink-sub: #E1D9EF;
-  --cos-ink-muted: #A99DBF;
+  --cos-ink-sub: #E6DFF4;
+  --cos-ink-muted: #C4B8D8;
 
   --cos-accent: #DEC9FF;
   --cos-accent-hi: #ECE0FF;
@@ -349,17 +349,20 @@ html.mira-vi body.mira-pika-page > main.cover > .cover-footer {
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
-  padding: 6px 12px;
-  border-radius: var(--cos-r-pill);
-  background: var(--cos-glass-hero);
-  backdrop-filter: var(--cos-glass-blur);
-  -webkit-backdrop-filter: var(--cos-glass-blur);
-  border: 1px solid var(--cos-glass-border-hero);
-  box-shadow: var(--cos-glass-shadow-hero);
-  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.22s var(--cos-ease-spring);
+  padding: 4px 2px;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  transition: opacity 0.2s ease, transform 0.22s var(--cos-ease-spring);
+}
+.cos-brand:hover {
+  opacity: 0.86;
 }
 .cos-brand img {
-  height: 22px;
+  height: 26px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -367,15 +370,15 @@ html.mira-vi body.mira-pika-page > main.cover > .cover-footer {
   transition: filter 0.22s ease;
 }
 .cos-header.is-scrolled .cos-brand {
-  background: var(--cos-glass-bg);
-  border-color: var(--cos-glass-border);
-  box-shadow: var(--cos-glass-shadow);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 :root[data-appearance="light"] .cos-header.is-scrolled .cos-brand img {
   filter: none;
 }
 
-/* ColorOS 17 Live Fluid Cloud Capsule -> Spring Expanded Card */
+/* Subtle Low-Key Sample Switcher Trigger beside pure Brand Logo */
 .cos-cloud-anchor {
   position: relative;
   display: inline-flex;
@@ -383,64 +386,74 @@ html.mira-vi body.mira-pika-page > main.cover > .cover-footer {
 }
 
 .cos-cloud-pill {
-  height: 40px;
-  padding: 0 13px 0 10px;
+  height: 30px;
+  padding: 0 10px 0 8px;
   border-radius: var(--cos-r-pill);
-  border: 1px solid var(--cos-glass-border-hero);
-  background: var(--cos-glass-hero);
-  backdrop-filter: var(--cos-glass-blur-heavy);
-  -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
-  box-shadow: var(--cos-glass-shadow-hero);
-  color: var(--cos-ink-hero);
+  border: 1px solid rgba(250, 248, 255, 0.14);
+  background: rgba(18, 13, 30, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: none;
+  color: rgba(250, 248, 255, 0.72);
+  opacity: 0.62;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
   white-space: nowrap;
-  transition: transform 0.26s var(--cos-ease-spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: opacity 0.22s ease, transform 0.24s var(--cos-ease-spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
-.cos-cloud-pill:hover {
-  transform: translateY(-1.5px) scale(1.02);
-  border-color: var(--cos-amber-glow);
+.cos-cloud-pill:hover,
+.cos-cloud-pill[aria-expanded="true"] {
+  opacity: 0.96;
+  background: rgba(24, 18, 40, 0.48);
+  border-color: rgba(250, 248, 255, 0.26);
+  color: var(--cos-ink-hero);
 }
 .cos-cloud-pill:active {
   transform: scale(0.96);
 }
 .cos-header.is-scrolled .cos-cloud-pill {
-  background: var(--cos-glass-bg);
+  background: rgba(84, 54, 142, 0.06);
   border-color: var(--cos-glass-border);
-  box-shadow: var(--cos-glass-shadow);
+  box-shadow: none;
+  color: var(--cos-ink-muted);
+  opacity: 0.70;
+}
+.cos-header.is-scrolled .cos-cloud-pill:hover,
+.cos-header.is-scrolled .cos-cloud-pill[aria-expanded="true"] {
+  opacity: 1;
+  background: var(--cos-glass-bg);
   color: var(--cos-ink);
 }
 
-/* Complementary Violet -> Sunset Orange Live Audio Wave Bars */
+/* Understated Mini Wave Indicator */
 .cos-cloud-wave {
   display: inline-flex;
   align-items: flex-end;
-  gap: 2.5px;
-  height: 14px;
-  width: 16px;
+  gap: 2px;
+  height: 11px;
+  width: 12px;
   justify-content: center;
 }
 .cos-cloud-wave i {
   display: block;
-  width: 3px;
-  height: 6px;
+  width: 2px;
+  height: 5px;
   border-radius: var(--cos-r-pill);
-  background: var(--cos-accent-hero);
-  animation: cosWave 1.15s ease-in-out infinite;
+  background: currentColor;
+  opacity: 0.78;
+  animation: cosWave 1.35s ease-in-out infinite;
 }
 .cos-cloud-wave i:nth-child(2) {
-  animation-delay: 0.18s;
-  height: 12px;
-  background: var(--cos-orange-grad);
+  animation-delay: 0.2s;
+  height: 9px;
 }
 .cos-cloud-wave i:nth-child(3) {
-  animation-delay: 0.36s;
-  height: 8px;
-  background: var(--cos-amber-glow);
+  animation-delay: 0.4s;
+  height: 6px;
 }
 .cos-cloud-pill.is-muted .cos-cloud-wave i {
   animation: cosWaveIdle 2.2s ease-in-out infinite;
@@ -778,6 +791,10 @@ html.mira-vi body.mira-pika-page > main.cover > .cover-footer {
   background: var(--cos-orange-grad);
   color: var(--cos-orange-ink);
 }
+.cos-badge.is-violet {
+  background: var(--cos-accent-soft);
+  color: var(--cos-accent);
+}
 .cos-badge.is-teal {
   background: var(--cos-teal-bg);
   color: var(--cos-teal-fg);
@@ -1077,18 +1094,74 @@ html.mira-vi body.mira-pika-page main.cover h1.cos-hero-h1,
 .cos-hero-h1 {
   margin: 0;
   font-family: var(--cos-font-display);
-  font-size: clamp(36px, 5.6vw, 70px);
+  font-size: clamp(28px, 4.3vw, 60px);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--cos-ink-hero);
   text-shadow: 0 12px 36px rgba(10, 6, 22, 0.58);
-  overflow-wrap: anywhere;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
 }
-.cos-hero-h1 em {
+.cos-hero-rotator {
+  --rot-h: 1.24em;
+  display: block;
+  height: var(--rot-h);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(15, 11, 25, 1) 14%, rgba(15, 11, 25, 1) 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(15, 11, 25, 1) 14%, rgba(15, 11, 25, 1) 86%, transparent 100%);
+}
+.cos-hero-rotator-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.68s var(--cos-ease-spring);
+  will-change: transform;
+}
+.cos-hero-rotator-track.is-instant {
+  transition: none;
+}
+.cos-hero-rotator-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--rot-h);
+  line-height: var(--rot-h);
+  white-space: nowrap;
+}
+.cos-hero-payoff {
   font-style: normal;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.14em;
+  font-size: 1.06em;
   color: var(--cos-orange-hero);
   text-shadow: 0 10px 34px rgba(255, 114, 46, 0.36);
+}
+.cos-hero-verb {
+  --verb-h: 1.22em;
+  display: inline-block;
+  height: var(--verb-h);
+  overflow: hidden;
+  vertical-align: -0.18em;
+}
+.cos-hero-verb-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.56s var(--cos-ease-spring);
+  will-change: transform;
+}
+.cos-hero-verb-track span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--verb-h);
+  line-height: var(--verb-h);
 }
 
 /* Self-drawing Complementary Violet -> Gradient Orange SVG Caustic Arc */
@@ -1215,43 +1288,45 @@ html.mira-vi body.mira-pika-page main.cover h1.cos-hero-h1,
   transform: scale(0.94);
 }
 
-/* 3 ColorOS 17 Frosted Quick-Launch Capsules */
+/* 4 Minimal Hero Module Entry Capsules (No promotional badges) */
 .cos-quick-cards {
-  width: min(766px, 100%);
+  width: min(820px, 100%);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   animation: cosFloatEnter 0.92s var(--cos-ease-spring) 0.26s both;
 }
 .cos-quick-card {
-  padding: 10px 12px;
-  border-radius: 20px;
+  padding: 9px 12px;
+  border-radius: 16px;
   border: 1px solid var(--cos-glass-border-hero);
   background: var(--cos-glass-hero);
   backdrop-filter: var(--cos-glass-blur-heavy);
   -webkit-backdrop-filter: var(--cos-glass-blur-heavy);
   box-shadow: var(--cos-glass-shadow-hero);
   color: var(--cos-ink-hero);
+  text-decoration: none;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
 }
 .cos-quick-card:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-4px) scale(1.02);
   border-color: var(--cos-amber-glow);
   background: var(--cos-glass-hero-hover);
+  box-shadow: 0 18px 36px -16px rgba(255, 118, 46, 0.36);
 }
 .cos-quick-card:active {
   transform: scale(0.968);
 }
 .cos-quick-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--cos-glass-border-hero);
 }
@@ -1260,6 +1335,11 @@ html.mira-vi body.mira-pika-page main.cover h1.cos-hero-h1,
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s var(--cos-ease-out);
+}
+.cos-quick-card:hover .cos-quick-thumb img {
+  transform: scale(1.1);
+}
 }
 .cos-quick-text {
   min-width: 0;
@@ -2229,265 +2309,311 @@ body.creation-view .workspace-studio-header {
   box-shadow: var(--cos-orange-shadow);
 }
 
-/* Module Sub-Tabs Bar inside /free-creation (e.g. 穿搭换衣 / 爆款复刻57套 / 智能口播) */
+/* Clean 2×2 Independent Workflow Hub + Dedicated Per-Workflow Screen inside /free-creation */
 .cos-module-subtabs {
-  width: min(980px, 100%);
-  margin: 0 auto 16px;
-  padding: 12px 18px;
-  border-radius: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.cos-subtab-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.cos-subtab-pill {
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--cos-r-pill);
-  border: 1px solid var(--cos-glass-border);
-  background: var(--m-bg-elevated);
-  color: var(--cos-ink-sub);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.2s var(--cos-ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.cos-subtab-pill:hover {
-  color: var(--cos-ink);
-  border-color: var(--cos-glass-border-hi);
-  transform: translateY(-1px);
-}
-.cos-subtab-pill.is-active {
-  background: var(--m-cta-bg);
-  color: var(--m-cta-fg);
-  border-color: transparent;
-  box-shadow: var(--m-cta-shadow);
-}
-
-.cos-studio-feed {
-  width: min(980px, 100%);
-  margin: 0 auto 24px;
-  padding: 18px 20px;
-  border-radius: var(--cos-r-cloud);
-}
-.cos-studio-feed-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.cos-studio-feed-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--cos-ink);
-}
-.cos-studio-feed-meta {
-  font-size: 12px;
-  color: var(--cos-ink-muted);
-}
-
-.cos-studio-feed-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.cos-studio-tile {
   position: relative;
-  border: 1px solid var(--cos-glass-border);
-  border-radius: 18px;
-  overflow: hidden;
+  width: min(1040px, 100%);
+  margin: 18px auto 0;
   padding: 0;
-  aspect-ratio: 16 / 10;
-  cursor: pointer;
-  background-color: var(--m-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.cos-subtab-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+html.mira-vi body.creation-view button.cos-subtab-card {
+  appearance: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  height: 232px;
+  padding: 0;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--cos-glass-border);
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  color: var(--cos-ink);
   text-align: left;
-  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
+  cursor: pointer;
+  box-shadow: var(--cos-glass-shadow);
+  transition:
+    transform 0.28s var(--cos-ease-spring),
+    border-color 0.22s ease,
+    box-shadow 0.26s var(--cos-ease-out);
 }
-.cos-studio-tile:hover {
-  --ty: -4px;
+html.mira-vi body.creation-view button.cos-subtab-card:hover {
+  --ty: -5px;
   border-color: var(--cos-glass-border-hi);
-  box-shadow: 0 14px 32px -14px rgba(255, 118, 46, 0.36);
+  box-shadow:
+    0 26px 48px -22px rgba(255, 118, 46, 0.36),
+    0 10px 26px -14px rgba(84, 54, 142, 0.24),
+    inset 0 1px 0 var(--cos-glass-rim-top);
 }
-.cos-studio-tile img {
+html.mira-vi body.creation-view button.cos-subtab-card:active {
+  transform: scale(0.985);
+}
+.cos-subtab-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--cos-accent-soft);
+}
+.cos-subtab-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s var(--cos-ease-out);
+  transition: transform 0.55s var(--cos-ease-out);
 }
-.cos-studio-tile:hover img {
-  transform: scale(1.06);
+.cos-subtab-card:hover .cos-subtab-thumb img {
+  transform: scale(1.07);
 }
-.cos-studio-tile-cap {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  padding: 7px 10px;
-  border-radius: 12px;
-  background: var(--cos-glass-hero);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  color: var(--cos-ink-hero);
-  font-size: 12px;
-  font-weight: 700;
+.cos-subtab-body {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-}
-.cos-studio-tile-cap em {
-  font-style: normal;
-  font-size: 10.5px;
-  color: var(--cos-amber-glow);
-  white-space: nowrap;
-}
-
-/* ColorOS 17 Fluid Cloud Run-Stream Panel (with Violet->Orange Fluid Progress Beam) */
-.cos-run-cloud {
-  position: relative;
-  width: min(980px, 100%);
-  margin: 0 auto 20px;
-  padding: 18px 20px 16px;
-  border-radius: var(--cos-r-cloud);
-  display: grid;
-  gap: 14px;
-}
-.cos-run-beam {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3.5px;
-  background: var(--cos-vo-grad);
-  transform-origin: left center;
-  transform: scaleX(0.18);
-  transition: transform 0.55s var(--cos-ease-spring);
-}
-.cos-run-cloud.is-running .cos-run-beam {
-  animation: cosRunShimmer 1.8s ease-in-out infinite;
-}
-@keyframes cosRunShimmer {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.25); }
-}
-
-.cos-run-cloud-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.cos-run-tenses {
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-  font-weight: 600;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.cos-subtab-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cos-subtab-name {
+  font-family: var(--cos-font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--cos-ink);
 }
-.cos-run-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: var(--cos-r-pill);
-  background: var(--cos-orange-grad);
-  display: inline-block;
-  margin-right: 6px;
+.cos-subtab-enter {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cos-orange-em);
+  white-space: nowrap;
+  transition: transform 0.24s var(--cos-ease-spring);
 }
-.cos-run-cloud.is-running .cos-run-dot {
-  animation: cosPulse 1.4s ease-in-out infinite;
+.cos-subtab-card:hover .cos-subtab-enter {
+  transform: translateX(4px);
 }
-@keyframes cosPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.28); }
+.cos-subtab-desc {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--cos-ink-sub);
+  text-wrap: pretty;
+}
+.cos-subtab-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cos-glass-border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cos-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cos-subtab-steps i {
+  font-style: normal;
+  color: var(--cos-orange-em);
+  opacity: 0.85;
 }
 
-.cos-run-controls {
-  display: inline-flex;
+/* Dedicated Single-Workflow Screen (Entered after clicking any 2×2 card) */
+.cos-workflow-stage {
+  width: min(1040px, 100%);
+  margin: 4px auto 22px;
+  display: grid;
+  gap: 18px;
+  animation: cosFloatEnter 0.42s var(--cos-ease-spring) both;
+}
+.cos-workflow-bar {
+  display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
+  flex-wrap: wrap;
 }
-.cos-run-receipt {
-  font-family: var(--cos-font-mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--cos-ink-muted);
-}
-.cos-stop-btn {
-  min-height: 36px;
-  padding: 0 14px;
+.cos-wf-back {
+  height: 38px;
+  padding: 0 15px;
   border-radius: var(--cos-r-pill);
-  border: 1px solid var(--cos-glass-border-hi);
-  background: var(--cos-berry-bg);
-  color: var(--cos-berry-fg);
-  font-size: 12.5px;
+  border: 1px solid var(--cos-glass-border);
+  background: var(--cos-glass-bg);
+  backdrop-filter: var(--cos-glass-blur);
+  -webkit-backdrop-filter: var(--cos-glass-blur);
+  color: var(--cos-ink);
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.18s ease, transform 0.2s var(--cos-ease-spring);
+  transition: transform 0.22s var(--cos-ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
-.cos-stop-btn:disabled {
-  opacity: 0.48;
-  cursor: default;
+.cos-wf-back:hover {
+  transform: translateX(-3px);
+  border-color: var(--cos-glass-border-hi);
 }
-
-.cos-run-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+.cos-wf-heading {
+  min-width: 0;
+  flex: 1;
 }
-.cos-run-step {
-  padding: 11px 14px;
-  border-radius: 16px;
-  background: var(--m-bg-elevated);
-  border: 1px solid var(--cos-glass-border);
-  display: grid;
-  gap: 4px;
-  transition: transform 0.28s var(--cos-ease-spring), border-color 0.24s ease, background-color 0.24s ease;
-}
-.cos-run-step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--cos-ink);
-}
-.cos-run-step-top time {
-  font-family: var(--cos-font-mono);
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--cos-ink-muted);
-}
-.cos-run-step p {
+.cos-wf-heading h2 {
   margin: 0;
-  font-size: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cos-ink);
+  line-height: 1.3;
+}
+.cos-wf-heading p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--cos-ink-sub);
 }
-.cos-run-step[data-state="active"] {
-  border-color: var(--cos-glass-border-hi);
-  background: var(--cos-amber-bg);
-  transform: translateY(-2px);
+.cos-wf-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
-.cos-run-step[data-state="active"] .cos-run-step-top,
-.cos-run-step[data-state="active"] .cos-run-step-top time {
-  color: var(--cos-amber-fg);
+html.mira-vi body.creation-view button.cos-wf-slot {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px dashed var(--cos-glass-border-hi);
+  background: var(--cos-glass-bg);
+  color: var(--cos-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.26s var(--cos-ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
 }
-.cos-run-step[data-state="stopped"] {
-  opacity: 0.72;
+html.mira-vi body.creation-view button.cos-wf-slot:hover {
+  --ty: -4px;
+  border-style: solid;
+  border-color: var(--cos-amber-glow);
+  box-shadow: 0 20px 38px -20px rgba(255, 118, 46, 0.34);
+}
+.cos-wf-step {
+  font-family: var(--cos-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cos-orange-em);
+}
+.cos-wf-slot-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--cos-ink);
+}
+.cos-wf-slot-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cos-ink-sub);
+}
+
+/* Luminous Brand Cursor Follower (Desktop pointer:fine only, non-blocking) */
+.cos-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 134, 51, 0.56);
+  background: radial-gradient(circle, rgba(138, 90, 240, 0.16) 0%, rgba(255, 134, 51, 0.08) 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform, width, height, opacity;
+  transition:
+    width 0.24s var(--cos-ease-spring),
+    height 0.24s var(--cos-ease-spring),
+    margin 0.24s var(--cos-ease-spring),
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.cos-cursor-aura.is-visible {
+  opacity: 0.92;
+}
+.cos-cursor-aura.is-link {
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-color: rgba(255, 148, 72, 0.84);
+  background: rgba(255, 134, 51, 0.12);
+}
+.cos-cursor-aura.is-card {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-color: rgba(255, 168, 76, 0.92);
+  background: radial-gradient(circle, rgba(138, 90, 240, 0.26) 0%, rgba(255, 122, 46, 0.20) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.cos-cursor-aura.is-down {
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+}
+.cos-cursor-aura.is-text {
+  opacity: 0;
+}
+.cos-cursor-m {
+  width: 18px;
+  height: 11px;
+  fill: var(--cos-ink-hero);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.24s var(--cos-ease-spring);
+}
+.cos-cursor-aura.is-card .cos-cursor-m {
+  opacity: 0.92;
+  transform: scale(1);
+}
+:root[data-appearance="light"] .cos-cursor-m {
+  fill: var(--cos-accent);
+}
+
+/* Composer & Hero Input Luminous Focus Glow */
+.cos-hero-prompt:focus-within,
+body.creation-view .creation-composer:focus-within {
+  border-color: var(--cos-amber-glow);
+  box-shadow:
+    0 0 0 2px rgba(255, 134, 51, 0.24),
+    var(--cos-glass-shadow);
+}
+.cos-glass-pill {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+}
+.cos-prompt-go,
+body.creation-view #creation-send:not(:disabled) {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
 }
 
 /* Workspace Studio Header Single-Row Layout + Dark/Light Native Usage Pill */
@@ -2615,6 +2741,12 @@ body.creation-view #creation-send:not(:disabled) {
 }
 
 @media (max-width: 1140px) {
+  .cos-subtab-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cos-quick-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .cos-nav-wrap {
     display: none;
   }
@@ -2638,9 +2770,17 @@ body.creation-view #creation-send:not(:disabled) {
   .cos-quick-cards,
   .cos-biz-stage,
   .cos-models-grid,
-  .cos-studio-feed-grid,
-  .cos-run-steps {
+  .cos-subtab-list,
+  .cos-wf-slots {
     grid-template-columns: minmax(0, 1fr);
+  }
+  html.mira-vi body.creation-view button.cos-subtab-card {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .cos-subtab-thumb {
+    min-height: 160px;
+    aspect-ratio: 16 / 9;
   }
   .cos-pb-wide,
   .cos-pb-narrow {
@@ -2707,9 +2847,11 @@ body.creation-view #creation-send:not(:disabled) {
   .cos-hero-sub,
   .cos-hero-prompt,
   .cos-quick-cards,
-  .cos-run-cloud.is-running .cos-run-dot,
-  .cos-run-cloud.is-running .cos-run-beam {
+  .cos-module-status.is-running .cos-run-dot {
     animation: none;
+  }
+  .cos-cursor-aura {
+    display: none;
   }
   .js-motion .cos-reveal {
     opacity: 1;

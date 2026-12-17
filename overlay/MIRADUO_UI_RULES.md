@@ -65,7 +65,7 @@
   - 边框：`var(--m-border)`（常态细线）/ `var(--m-border-strong)`（悬浮暖橙高光线）
   - 行动主色：单屏**唯一**主按钮使用落日渐变橙 `var(--m-cta-orange-bg)` + 深咖字 `var(--m-cta-orange-fg)`；次主按钮使用紫晶 `var(--m-cta-bg)`。
 - **六色语义角色（杜绝一色到底）**：
-  - `is-violet`（01 AI 电商视觉） / `is-orange`（02 AI 短视频带货） / `is-berry`（03 AI 颜值变现 / 警示） / `is-gold`（04 AI 短剧带货 Beta / 计费） / `is-teal`（资产 / 成功态） / `is-slate`（系统后台 / 中性配置）。
+  - `is-violet`（01 AI电商图片） / `is-orange`（02 AI短视频带货） / `is-berry`（03 AI颜值变现 / 警示） / `is-gold`（04 AI微短剧带货 Beta / 计费） / `is-teal`（资产 / 成功态） / `is-slate`（系统后台 / 中性配置）。
 
 ---
 
@@ -114,7 +114,7 @@
     <tbody>
       <tr>
         <td><strong>#MD-01</strong></td>
-        <td>AI 电商视觉（批量出图）</td>
+        <td>AI电商图片（批量出图）</td>
         <td><span class="m-pill is-teal">已完成</span></td>
         <td class="m-tnum"><strong>24</strong> 积分</td>
       </tr>

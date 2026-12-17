@@ -1,8 +1,8 @@
 /* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-@import url("./palette.css?v=20261217-vo10");
-@import url("./miraduo-vi.css?v=20261217-vo10");
-@import url("./design-system.css?v=20261217-vo10");
-@import url("./workspace-coloros17-all.css?v=20261217-vo10");
+@import url("./palette.css?v=20261218-vo17");
+@import url("./miraduo-vi.css?v=20261218-vo17");
+@import url("./design-system.css?v=20261218-vo17");
+@import url("./workspace-coloros17-all.css?v=20261218-vo17");
 
 html.mira-vi,
 html.mira-vi body {
@@ -160,10 +160,10 @@ html.mira-vi body:not(.mira-cover-page) {
 }
 
 /* Distinct functional color coding across the 4 official modules + workspace tools:
-   01) AI 电商视觉 (批量出图) -> Amethyst Violet
-   02) AI 短视频带货 (制片中心) -> Sunset Orange
-   03) AI 颜值变现 (惊艳 Agent) -> Coral Berry
-   04) AI 短剧带货 (微短剧工坊 Beta) -> Warm Amber Gold
+   01) AI电商图片 (批量出图) -> Amethyst Violet
+   02) AI短视频带货 (制片中心) -> Sunset Orange
+   03) AI颜值变现 (惊艳 Agent) -> Coral Berry
+   04) AI微短剧带货 (微短剧工坊 Beta) -> Warm Amber Gold
    05) 自由创作 -> Luminous Violet
    06) 资产与主体 -> Teal Mint
    07) 后台配置 -> Cool Silver-Slate (Admin)
@@ -284,34 +284,58 @@ html.mira-vi body:not(.mira-cover-page) {
   background: var(--m-role-slate-fg);
 }
 
-/* Frosted Group Container for Studio Recents (对话 / 画布) & Admin Section */
-.mira-vi .workspace-sidebar .studio-recents {
-  margin-top: 12px;
-  padding: 10px 10px 8px;
-  border-radius: 18px;
-  background: rgba(138, 90, 240, 0.05);
-  border: 1px solid var(--m-border);
+/* Clean Unified Typography + Compact Hairline Recents & Admin (Zero Hollow Box) */
+.mira-vi .workspace-sidebar,
+.mira-vi .workspace-sidebar * {
+  font-family: var(--m-font-sans);
 }
-.mira-vi .workspace-sidebar [data-admin-only] {
-  margin-top: 14px;
-  padding: 6px 8px 10px;
-  border-radius: 18px;
-  background: rgba(59, 73, 102, 0.06);
-  border: 1px solid var(--m-border);
+.mira-vi #workspace-sidebar .studio-recents {
+  margin: 12px 2px 0;
+  padding: 10px 4px 4px;
+  border: 0;
+  border-top: 1px solid var(--m-border);
+  border-radius: 0;
+  background: transparent;
 }
-:root:is([data-appearance="dark"], [data-appearance="media"]) .mira-vi .workspace-sidebar .studio-recents {
-  background: rgba(255, 255, 255, 0.03);
+.mira-vi #workspace-sidebar .studio-recents section + section {
+  margin-top: 6px;
 }
-:root:is([data-appearance="dark"], [data-appearance="media"]) .mira-vi .workspace-sidebar [data-admin-only] {
-  background: rgba(197, 212, 245, 0.035);
+.mira-vi #workspace-sidebar .studio-recents-heading {
+  margin: 0 2px 2px;
+  min-height: 30px;
+}
+.mira-vi #workspace-sidebar .studio-recents h2 {
+  font: 600 12.5px/1.4 var(--m-font-sans);
+  color: var(--m-fg-secondary);
+}
+.mira-vi #workspace-sidebar .studio-recents-status {
+  margin: 0;
+  padding: 0 4px;
+  font: 400 12px/1.5 var(--m-font-sans);
+  color: var(--m-fg-muted);
+}
+.mira-vi #workspace-sidebar .studio-recents-status:not(:empty) {
+  padding: 2px 4px 6px;
+}
+.mira-vi #workspace-sidebar .studio-recents-all {
+  font: 500 12px/1.4 var(--m-font-sans);
+  color: var(--m-fg-muted);
+}
+.mira-vi #workspace-sidebar [data-admin-only] {
+  margin: 10px 2px 0;
+  padding: 8px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--m-border);
+  border-radius: 0;
+  background: transparent;
 }
 
 /* Distinct Glass Action Buttons (+) for 对话 / 画布 — never look like active purple pills! */
 .mira-vi .workspace-sidebar .studio-recents-tool {
-  border-radius: 10px;
-  border: 1px solid var(--m-border);
-  background: var(--m-btn-secondary-bg);
-  color: var(--m-fg-secondary);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--m-fg-muted);
   transition: transform 0.24s var(--m-ease-fluid), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .mira-vi .workspace-sidebar .studio-recents-tool:hover {

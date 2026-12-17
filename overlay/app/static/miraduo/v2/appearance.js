@@ -4,8 +4,8 @@
   const system = matchMedia('(prefers-color-scheme: dark)');
   const aliases = { read: 'light', media: 'dark', bright: 'light' };
 
-  // Default to ColorOS 17 Luminous Amethyst Frost ("light"), 1-click switch to Night-Ink Smoked Glass ("dark").
-  let preference = 'light';
+  // Default to system color scheme ("system"), 1-click toggle between Light ("浅色模式") and Dark ("深色模式").
+  let preference = 'system';
   try {
     const saved = localStorage.getItem(key);
     if (saved) preference = saved;
@@ -13,7 +13,7 @@
 
   function normalize(value) {
     const mapped = aliases[value] || value;
-    return ['light', 'dark', 'system'].includes(mapped) ? mapped : 'light';
+    return ['light', 'dark', 'system'].includes(mapped) ? mapped : 'system';
   }
 
   function resolvedMode(pref) {
@@ -26,11 +26,9 @@
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       const label = btn.querySelector('[data-theme-label]');
       if (label) {
-        label.textContent = isDark ? '凝光紫橙' : '夜墨紫橙';
+        label.textContent = isDark ? '浅色模式' : '深色模式';
       }
-      btn.title = isDark
-        ? '当前：夜墨紫×渐变橙毛玻璃 · 点击切回凝光浅紫橙毛玻璃'
-        : '当前：凝光浅紫×渐变橙毛玻璃 · 点击切换夜墨紫橙毛玻璃';
+      btn.title = isDark ? '切换为浅色模式' : '切换为深色模式';
     });
   }
 
@@ -53,8 +51,8 @@
       } catch {}
       if (window.cosFluidToast) {
         window.cosFluidToast(
-          active === 'dark' ? '已切换至「夜墨紫 × 渐变橙 · 烟色凝光毛玻璃」' : '已切换至「凝光紫 × 渐变橙 · ColorOS 17 流体毛玻璃」',
-          active === 'dark' ? 'NIGHT VIOLET × ORANGE' : 'FLUID VIOLET × ORANGE'
+          active === 'dark' ? '已切换至深色模式' : '已切换至浅色模式',
+          active === 'dark' ? '深色模式' : '浅色模式'
         );
       }
     }
@@ -92,7 +90,7 @@
     btn.type = 'button';
     btn.className = 'cos-glass-pill';
     btn.setAttribute('data-miraduo-theme-toggle', '1');
-    btn.innerHTML = '<span class="cos-theme-dot" aria-hidden="true"></span><span data-theme-label>夜墨紫橙</span>';
+    btn.innerHTML = '<span class="cos-theme-dot" aria-hidden="true"></span><span data-theme-label>深色模式</span>';
     bindToggleButton(btn);
     host.prepend(btn);
     syncToggleButtons(document.documentElement.dataset.appearance || 'light');

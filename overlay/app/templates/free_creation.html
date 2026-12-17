@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{{ '作品详情 · 资产与主体' if asset_detail else '自由创作' }} · miraduo</title>
+<title>{{ '作品详情 · 资产与主体' if asset_detail else 'AI短视频带货' }} · miraduo</title>
 <link rel="stylesheet" href="{{ public_static_url('account.css') }}">
 <script src="{{ public_static_url('account.js') }}"></script>
 {% include "workspace_head.html" %}
@@ -37,20 +37,14 @@
 
   <header class="creation-header workspace-studio-header">
     <div class="conversation-heading">
-      <h1 class="workspace-studio-title">{{ '资产与主体' if asset_detail else '自由创作' }}</h1>
+      <h1 class="workspace-studio-title" id="cos-page-title">{{ '资产与主体' if asset_detail else 'AI电商图片' }}</h1>
       <span id="creation-title" hidden></span>
-      <nav class="cos-studio-topbar" aria-label="四大正式业务切换">
-        <a class="is-active" href="/free-creation?module=ecommerce-vision" data-studio-mod="ecommerce-vision">AI 电商视觉</a>
-        <a href="/free-creation?module=shortvideo-hub" data-studio-mod="shortvideo-hub">AI 短视频带货</a>
-        <a href="/free-creation?module=beauty-agent" data-studio-mod="beauty-agent">AI 颜值变现</a>
-        <a href="/free-creation?module=drama-studio" data-studio-mod="drama-studio">AI 短剧带货 Beta</a>
-      </nav>
     </div>
     <div class="cos-studio-header-tools">
       <a class="cos-glass-pill cos-surface-pill" href="/">← 官网</a>
       <button type="button" class="cos-glass-pill cos-surface-pill cos-ripple-host" data-miraduo-theme-toggle="1">
         <span class="cos-theme-dot" aria-hidden="true"></span>
-        <span data-theme-label>夜墨紫橙</span>
+        <span data-theme-label>深色模式</span>
       </button>
       <a class="workspace-studio-records" href="/assets?view=history&amp;source={{ 'canvas' if canvas_available and request.query_params.get('view') == 'canvas' else 'free' }}">创作记录</a>
     </div>
@@ -70,68 +64,25 @@
   <div class="creation-content"{% if asset_detail %} hidden{% endif %}{% if request.query_params.get('conversation') or request.query_params.get('draft') or request.query_params.get('remix') %} data-detail-view{% endif %}>
     <div id="creation-empty" class="creation-welcome">
       <img src="/static/miraduo/v2/wordmark.png" alt="miraduo" width="164" height="52" draggable="false">
-      <h2 class="creation-greeting">输入一句商业创意，由流体云全程透明交付</h2>
+      <h2 class="creation-greeting">输入一句商业创意，即刻生成高转化内容</h2>
     </div>
 
-    <!-- 4 Official Modules Interactive Sub-Tabs Bar (e.g. 穿搭换衣 / 爆款复刻57套 / 智能口播) -->
-    <section class="cos-module-subtabs cos-glass" id="cos-module-subtabs" aria-label="当前业务板块子功能">
-      <span class="cos-badge is-orange" id="cos-module-badge">01 · AI 电商视觉（批量出图）</span>
-      <div class="cos-subtab-list" id="cos-subtab-list" role="tablist" aria-label="模块子能力切换"></div>
+    <!-- Clean 2×2 Workflow Hub OR Dedicated Per-Workflow Screen -->
+    <section class="cos-module-subtabs" id="cos-module-subtabs" aria-label="当前业务工作流矩阵">
+      <div class="cos-subtab-list" id="cos-subtab-list" role="list" aria-label="选择独立工作流"></div>
     </section>
 
-    <!-- ColorOS 17 Fluid Cloud 3-Tense Run Stream (Violet->Orange Fluid Energy Beam + Resident Stop) -->
-    <section class="cos-run-cloud cos-glass" id="cos-run-cloud" aria-label="流体云任务运行状态">
-      <div class="cos-run-beam" id="cos-run-beam" aria-hidden="true"></div>
-      <div class="cos-run-cloud-head">
-        <div class="cos-run-tenses">
-          <span class="cos-badge is-orange">流体云运行态</span>
-          <span><i class="cos-run-dot" aria-hidden="true"></i><span id="cos-run-state-text">已就绪 · 切换上方业务子 Tab 或点击下方样片即刻预检</span></span>
+    <!-- Dedicated Single-Workflow View (Shown when entering any card's workflow) -->
+    <section class="cos-workflow-stage" id="cos-workflow-stage" aria-label="当前专属工作流" hidden>
+      <div class="cos-workflow-bar">
+        <button type="button" class="cos-wf-back cos-ripple-host" id="cos-wf-back">← 返回全部工作流</button>
+        <div class="cos-wf-heading">
+          <h2 id="cos-wf-title">服装换衣爆款</h2>
+          <p id="cos-wf-desc">上传成衣平铺/实拍图，选定模特与动作参考，一键换衣生成高转化短视频</p>
         </div>
-        <div class="cos-run-controls">
-          <span class="cos-run-receipt" id="cos-run-receipt">0 排队 · 本月余量 12,800 积分</span>
-          <button type="button" class="cos-stop-btn" id="cos-run-stop" disabled>停止任务</button>
-        </div>
+        <a class="cos-glass-pill cos-surface-pill cos-wf-native" id="cos-wf-native" href="/production" hidden>进入专业表单 ↗</a>
       </div>
-      <div class="cos-run-steps">
-        <div class="cos-run-step" data-cos-step="1" data-state="done">
-          <div class="cos-run-step-top"><span>读取平铺商品与锁脸资产</span><time>就绪</time></div>
-          <p>自动匹配品牌模特 ID、服装版型或自拍人像特征</p>
-        </div>
-        <div class="cos-run-step" data-cos-step="2" data-state="queued">
-          <div class="cos-run-step-top"><span>调度 Seedream 5.5 / Seedance 2.5</span><time>待命</time></div>
-          <p>按批量商拍、57 套爆款动作或九宫格模板执行渲染</p>
-        </div>
-        <div class="cos-run-step" data-cos-step="3" data-state="queued">
-          <div class="cos-run-step-top"><span>交付原色高清图或挂车成片</span><time>待命</time></div>
-          <p>支持批量打包下载、送入画布精修与投流直出</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pika Studio Inspiration Feed (Strictly mapped 1-to-1 to the 4 Official Modules) -->
-    <section class="cos-studio-feed cos-glass" aria-label="四大正式板块样片直达">
-      <div class="cos-studio-feed-head">
-        <span class="cos-studio-feed-title">四大板块样片直达 · 点击一键切换模块并填入商业提示词</span>
-        <span class="cos-studio-feed-meta">Seedream 5.5 锁人脸 · 14类组图/12类海报 · 57套爆款动作 · 惊艳 Agent · 微短剧 Beta</span>
-      </div>
-      <div class="cos-studio-feed-grid">
-        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="ecommerce-vision" data-studio-title="AI 电商视觉 · 批量商拍" data-studio-preset="【AI 电商视觉 · Seedream 5.5 锁人脸】上传女装/男装平铺图，锁定品牌固定模特面容，批量输出 14 类目详情组图与高定商拍大片，省去外拍与摄影棚成本。">
-          <img src="/static/miraduo/v2/media/creative-cover.jpg" alt="AI 电商视觉样片">
-          <span class="cos-studio-tile-cap">平铺批量商拍<em>01 电商视觉</em></span>
-        </button>
-        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="shortvideo-hub" data-studio-title="AI 短视频带货 · 制片中心" data-studio-preset="【AI 短视频带货 · 制片中心】调用 57 套爆款复刻运镜与穿搭换衣引擎，保留成衣面料垂坠与真实肤色，衔接智能口播输出 9:16 可挂车投流视频。">
-          <img src="/static/mira/cover/still-city-original.png" alt="AI 短视频带货样片">
-          <span class="cos-studio-tile-cap">穿搭与 57 套复刻<em>02 短视频带货</em></span>
-        </button>
-        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="beauty-agent" data-studio-title="AI 颜值变现 · 惊艳 Agent" data-studio-preset="【AI 颜值变现 · 惊艳 Agent】上传一张本人自拍，极简一键生成 9 张统一杂志光影的九宫格美学大片与爆款氛围感颜值转场视频。">
-          <img src="/static/miraduo/v2/media/lipstick-poster.jpg" alt="AI 颜值变现样片">
-          <span class="cos-studio-tile-cap">九宫格与转场<em>03 颜值变现</em></span>
-        </button>
-        <button type="button" class="cos-studio-tile cos-tilt cos-ripple-host" data-studio-tile-mod="drama-studio" data-studio-title="AI 短剧带货 · Beta 展厅" data-studio-preset="【AI 短剧带货 · 微短剧工坊 Beta】用街拍成本制作影视级 AI 定制微短剧：暮色天际线双人对手戏，锁定角色面容并自然软植品牌核心单品。">
-          <img src="/static/mira/cover/still-dusk-original.png" alt="AI 短剧带货 Beta 样片">
-          <span class="cos-studio-tile-cap">定制微短剧软植<em>04 微短剧 Beta</em></span>
-        </button>
-      </div>
+      <div class="cos-wf-slots" id="cos-wf-slots"></div>
     </section>
 
     {% if canvas_available and not asset_detail %}

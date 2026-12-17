@@ -1,11 +1,11 @@
 /* finesse · register=brand · A=amethyst-violet+gradient-orange · B=archivo+pingfang · C=pika-editorial-bento · D=coloros17-fluid-cloud-motion · E=luminous-frosted-glass · SOUL=9 SPECTACLE=8 DENSITY=5 */
 /* ==========================================================================
-   miraduo v2.4 · 4 Official Business Modules × Pika Art × ColorOS 17 Motion
+   miraduo v2.6 · 4 Official Business Modules × 2×2 Independent Workflows × Kinetic Cursor
    Official Modules (Locked):
-     01. ecommerce  -> AI 电商视觉（批量出图）
-     02. shortvideo -> AI 短视频带货（制片中心：穿搭换衣 / 爆款复刻57套 / 智能口播）
-     03. beauty     -> AI 颜值变现（惊艳 Agent：一键九宫格大片 / 颜值转场氛围感复刻）
-     04. drama      -> AI 短剧带货（微短剧工坊 · Beta 标杆展厅）
+     01. ecommerce  -> AI电商图片
+     02. shortvideo -> AI短视频带货（服装换衣爆款 / 口播视频 / 爆款复刻 / 直播间）
+     03. beauty     -> AI颜值变现（一键九宫格 / 颜值转场）
+     04. drama      -> AI微短剧带货（微短剧工坊）
    ========================================================================== */
 (() => {
   'use strict';
@@ -17,25 +17,25 @@
   const HERO_FILMS = [
     {
       id: 'city',
-      short: '流体云 · 电商视觉',
+      short: '样片 · 电商图片',
       name: '都市街头高定商拍',
-      sub: 'AI 电商视觉 · 锁脸批量出图与跟拍',
+      sub: 'AI电商图片 · 锁脸批量出图与跟拍',
       video: '/static/mira/cover/film-city-original.mp4',
       poster: '/static/mira/cover/still-city-original.png',
     },
     {
       id: 'dusk',
-      short: '流体云 · 微短剧',
+      short: '样片 · 微短剧',
       name: '暮色氛围定制短剧',
-      sub: 'AI 短剧带货 Beta · 影视级软植展厅',
+      sub: 'AI微短剧带货 Beta · 影视级软植展厅',
       video: '/static/mira/cover/film-dusk-original.mp4',
       poster: '/static/mira/cover/still-dusk-original.png',
     },
     {
       id: 'runway',
-      short: '流体云 · 颜值大片',
+      short: '样片 · 颜值大片',
       name: '未来秀场氛围转场',
-      sub: 'AI 颜值变现 · 惊艳 Agent 氛围感复刻',
+      sub: 'AI颜值变现 · 氛围感转场与九宫格大片',
       video: '/static/mira/cover/film-06-original.mp4',
       poster: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
     },
@@ -47,7 +47,7 @@
         {
           title: '批量出图核心',
           items: [
-            { label: 'Seedream 5.5 锁人脸', href: '/free-creation?module=ecommerce-vision', badge: '主推', tone: 'amber' },
+            { label: 'Seedream 5.5 锁人脸', href: '/free-creation?module=ecommerce-vision' },
             { label: '平铺 / 人台批量商拍', href: '/free-creation?module=ecommerce-vision' },
             { label: '成衣智能上身拟合', href: '/free-creation?module=ecommerce-vision' },
             { label: '女装与男装全系出图', href: '/free-creation?module=ecommerce-vision' },
@@ -71,24 +71,25 @@
         },
       ],
       img: '/static/miraduo/v2/media/creative-cover.jpg',
-      cap: 'AI 电商视觉 · 传平铺或人台图，批量直出商拍大片与海报',
+      cap: 'AI电商图片 · 传平铺或人台图，批量直出商拍大片与海报',
     },
     shortvideo: {
       cols: [
         {
-          title: '三大制片子 Tab',
+          title: '四大带货工作流',
           items: [
-            { label: '① 穿搭换衣（换衣工作室）', href: '/free-creation?module=shortvideo-hub', badge: '主力', tone: 'amber' },
-            { label: '② 爆款复刻（57 套动作）', href: '/free-creation?module=shortvideo-hub', badge: '57套', tone: 'teal' },
-            { label: '③ 智能口播（含美妆信息流）', href: '/free-creation?module=shortvideo-hub' },
+            { label: '服装换衣爆款', href: '/free-creation?module=shortvideo-hub&workflow=apparel-swap' },
+            { label: '口播视频', href: '/free-creation?module=shortvideo-hub&workflow=talking-video' },
+            { label: '爆款复刻（57 套动作）', href: '/free-creation?module=shortvideo-hub&workflow=viral-clone' },
+            { label: '直播间', href: '/free-creation?module=shortvideo-hub&workflow=live-room' },
           ],
         },
         {
           title: '商业带货场景',
           items: [
-            { label: '9:16 挂车投流短视频', href: '/production' },
+            { label: '9:16 挂车投流短视频', href: '/free-creation?module=shortvideo-hub' },
             { label: '美妆口红高反光微距', href: '/free-creation?module=shortvideo-hub' },
-            { label: '服装动态跟拍与走秀', href: '/viral-library' },
+            { label: '直播间虚拟人带货素材', href: '/free-creation?module=shortvideo-hub' },
           ],
         },
         {
@@ -96,20 +97,20 @@
           items: [
             { label: 'Seedance 2.5 4K 视频', href: '#pm-models', badge: '4K', tone: 'amber' },
             { label: '57 套高转化运镜动作库', href: '#pm-apps' },
-            { label: '口播音画同步引擎', href: '#pm-models' },
+            { label: '口播与直播音画同步', href: '#pm-models' },
           ],
         },
       ],
       img: '/static/mira/cover/still-city-original.png',
-      cap: 'AI 短视频带货 · 穿搭换衣、57套爆款复刻、智能口播三合一',
+      cap: 'AI短视频带货 · 服装换衣爆款、口播视频、爆款复刻、直播间',
     },
     beauty: {
       cols: [
         {
-          title: '惊艳 Agent 核心',
+          title: '颜值变现核心',
           items: [
-            { label: '① 一键九宫格大片', href: '/free-creation?module=beauty-agent', badge: '上新', tone: 'amber' },
-            { label: '② 颜值转场 / 氛围感复刻', href: '/free-creation?module=beauty-agent', badge: 'Hot', tone: 'amber' },
+            { label: '一键九宫格大片', href: '/free-creation?module=beauty-agent&workflow=nine-grid' },
+            { label: '颜值转场 / 氛围复刻', href: '/free-creation?module=beauty-agent&workflow=beauty-transition' },
             { label: '极简一键起号工作流', href: '/free-creation?module=beauty-agent' },
           ],
         },
@@ -126,12 +127,12 @@
           items: [
             { label: '自然光影氛围感预设', href: '#pm-mood' },
             { label: '本人高保真锁脸不失真', href: '/assets' },
-            { label: '零门槛傻瓜式出片', href: '/free-creation?module=beauty-agent' },
+            { label: '零门槛出片流程', href: '/free-creation?module=beauty-agent' },
           ],
         },
       ],
       img: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
-      cap: 'AI 颜值变现 · 惊艳 Agent 极简一键出九宫格大片与氛围转场',
+      cap: 'AI颜值变现 · 极简一键出九宫格大片与氛围转场',
     },
     drama: {
       cols: [
@@ -161,13 +162,13 @@
         },
       ],
       img: '/static/mira/cover/still-dusk-original.png',
-      cap: 'AI 短剧带货 Beta · 街拍成本做影视级 AI 定制短剧与品牌软植',
+      cap: 'AI微短剧带货 Beta · 街拍成本做影视级 AI 定制短剧与品牌软植',
     },
   };
 
   const BIZ_DATA = {
     ecommerce: {
-      tag: '01 · AI 电商视觉（批量出图）',
+      tag: '01 · AI电商图片（批量出图）',
       title: '传平铺或人台图，直接批量出商拍大片与海报',
       desc: '替服装档口与电商团队省掉外拍基地、模特与摄影棚。整合 Seedream 5.5 锁人脸出图、服装拟合上身、14 类目组图与 12 类商业海报 Skills，覆盖女装与男装全品类高效批量交付。',
       bullets: [
@@ -178,91 +179,251 @@
       ],
       video: '/static/mira/cover/film-03-original.mp4',
       poster: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
-      label: 'AI 电商视觉样片 · 成衣批量商拍与上身拟合',
+      label: 'AI电商图片样片 · 成衣批量商拍与上身拟合',
       ctaHref: '/free-creation?module=ecommerce-vision',
-      ctaLabel: '进入 AI 电商视觉 →',
+      ctaLabel: '进入 AI电商图片 →',
     },
     shortvideo: {
-      tag: '02 · AI 短视频带货（制片中心）',
-      title: '穿搭换衣、57 套爆款复刻、智能口播三合一',
-      desc: '一键生成能挂车、能投流的商业带货视频，将原本分散的 3 个视频工具收编为统一制片中心。无论服装动态换衣、复刻爆款运镜，还是信息流口播与美妆口红微距，一套流程直接出片。',
+      tag: 'AI短视频带货',
+      title: '服装换衣爆款、口播视频、爆款复刻、直播间独立成流',
+      desc: '四大高频短视频带货工作流各自独立，点击任一入口直接进入专属流程，一键生成能挂车、能投流的商业带货成片。',
       bullets: [
-        ['子 Tab ① 穿搭换衣', '原换衣工作室升级，100% 保留面料肌理与肤色'],
-        ['子 Tab ② 爆款复刻（57套）', '内置 57 套高转化商业动作与爆款镜头节奏'],
-        ['子 Tab ③ 智能口播', '整合口播工作流、信息流带货与美妆口红特写'],
-        ['挂车投流一键直出', '原生适配 9:16 抖音、小红书与视频号投流'],
+        ['服装换衣爆款', '传成衣图 + 选模特动作，100% 还原面料垂坠与肤色'],
+        ['口播视频', '信息流真人讲解与美妆口红高反光微距同步直出'],
+        ['爆款复刻', '内置 57 套高转化商业动作，一键替换自家商品'],
+        ['直播间', 'AI 虚拟人与实景直播间搭建、脚本及高转化切片'],
       ],
       video: '/static/mira/cover/film-city-original.mp4',
       poster: '/static/mira/cover/still-city-original.png',
-      label: 'AI 短视频带货样片 · 制片中心实拍级直出',
+      label: 'AI短视频带货样片 · 服装换衣爆款直出',
       ctaHref: '/free-creation?module=shortvideo-hub',
-      ctaLabel: '进入制片中心 →',
+      ctaLabel: '进入 AI短视频带货 →',
     },
     beauty: {
-      tag: '03 · AI 颜值变现（惊艳 Agent）',
-      title: '极简傻瓜化操作，一键生成九宫格大片与颜值转场',
-      desc: '专为高颜值博主与素人起号打造的独立变现模块。无需复杂提示词与参数调试，上传一张自拍即可通过惊艳 Agent 一键直出高质感九宫格美学大片与爆款氛围感转场视频。',
+      tag: 'AI颜值变现',
+      title: '极简操作，一键生成九宫格大片与颜值转场',
+      desc: '专为高颜值博主与素人起号打造的独立变现模块。无需复杂提示词与参数调试，上传一张自拍即可一键直出高质感九宫格美学大片与爆款氛围感转场视频。',
       bullets: [
         ['一键九宫格大片', '同套光影与风格连出 9 张社媒高赞精修大片'],
-        ['颜值转场 / 氛围感复刻', '一键复刻热门卡点变装与高级氛围运镜'],
-        ['极度傻瓜化零门槛', '选风格、传照片、一键出片，素人也能轻松起号'],
-        ['独立模块不冲淡专业感', '与服装大 B 商拍分区清晰隔离，各美其美'],
+        ['颜值转场 / 氛围复刻', '一键复刻热门卡点变装与高级氛围运镜'],
+        ['零门槛快速上手', '选风格、传照片、一键出片，素人也能轻松起号'],
+        ['独立模块清晰聚焦', '专注个人形象与高转化主页打造'],
       ],
       video: '/static/mira/cover/film-06-original.mp4',
       poster: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
-      label: 'AI 颜值变现样片 · 惊艳 Agent 氛围感转场',
+      label: 'AI颜值变现样片 · 氛围感颜值转场',
       ctaHref: '/free-creation?module=beauty-agent',
-      ctaLabel: '体验惊艳 Agent →',
+      ctaLabel: '进入 AI颜值变现 →',
     },
     drama: {
-      tag: '04 · AI 短剧带货（微短剧工坊 · Beta 标杆展厅）',
+      tag: 'AI微短剧带货',
       title: '用拍街拍的成本，做影视级 AI 定制短剧与品牌软植',
-      desc: '面向品牌方与头部 IP 的旗舰能力标杆展厅。整合多集人物锁脸与影视级表演短剧工作流，让产品在沉浸剧情中自然入戏，实现从定制微短剧曝光到矩阵挂车的商业闭环。',
+      desc: '面向品牌方与头部 IP 的旗舰定制短剧工作流。整合多集人物锁脸与影视级表演管线，让产品在沉浸剧情中自然入戏，实现从定制微短剧曝光到矩阵挂车的商业闭环。',
       bullets: [
         ['街拍成本做影视级短剧', '大幅压缩传统剧组置景、档期与后期周期'],
         ['多集角色锁脸连贯', '跨多集剧情保持艺人或虚拟人 IP 面容稳定'],
         ['品牌定制剧情自然软植', '产品卖点融入高光桥段，种草丝滑不跳戏'],
-        ['Beta 标杆展厅开放预览', '支持品牌定制大片预约与共创样片实景体验'],
+        ['全流程分镜可控', '支持脚本拆解、角色设定与样片即时预览'],
       ],
       video: '/static/mira/cover/film-dusk-original.mp4',
       poster: '/static/mira/cover/still-dusk-original.png',
-      label: 'AI 短剧带货 Beta · 品牌定制影视级微短剧展厅',
+      label: 'AI微短剧带货 · 品牌定制影视级微短剧',
       ctaHref: '/free-creation?module=drama-studio',
-      ctaLabel: '参观 Beta 标杆展厅 →',
+      ctaLabel: '进入 AI微短剧带货 →',
     },
   };
 
-  /* Studio (/free-creation) 4-Module Interactive Sub-Tabs Configuration */
+  /* Studio (/free-creation) 2×2 Independent Workflow Hub + Dedicated Per-Workflow Screens */
   const STUDIO_MODULES = {
     'ecommerce-vision': {
-      badge: '01 · AI 电商视觉（批量出图）',
+      name: 'AI电商图片',
       subtabs: [
-        { label: 'Seedream 5.5 锁人脸出图', prompt: '【AI 电商视觉 · Seedream 5.5 锁人脸】上传女装/男装平铺图，锁定品牌固定模特面容，生成 4 张自然棚拍与街拍商拍大片，100% 保留面料肌理与版型剪裁。' },
-        { label: '14 类目商拍组图', prompt: '【AI 电商视觉 · 14 类目组图】一键输出电商详情页完整组图：正面全身、侧面轮廓、面料微距细节与场景氛围图，统一商业白棚与暖调光影。' },
-        { label: '12 类商业海报', prompt: '【AI 电商视觉 · 12 类海报 Skills】基于服装主图自动生成春季上新电商主视觉海报与大促首图，预留干净排版留白，直出 4K 高清图。' },
-        { label: '平铺 / 人台批量出图', prompt: '【AI 电商视觉 · 批量出图】导入 10 件档口平铺/人台成衣图，自动拟合上身并批量输出男装/女装高转化电商主图，省去外拍基地与模特档期。' },
+        {
+          id: 'lockface-shoot',
+          label: '锁脸商拍',
+          desc: '上传成衣图并锁定品牌专属模特面容，批量生成统一风格的高定男女装商拍大片。',
+          steps: ['上传成衣图', '锁定品牌模特', '批量出商拍大片'],
+          mode: 'image',
+          img: '/static/miraduo/v2/media/creative-cover.jpg',
+          slots: [
+            { step: '01', title: '上传服装图', hint: '支持平铺、挂拍或人台成衣原图', action: 'upload' },
+            { step: '02', title: '选择锁脸模特', hint: '从主体库选择品牌固定人像 ID', action: 'assets' },
+            { step: '03', title: '拍摄棚景与光影', hint: '棚拍白底 / 都市街拍 / 暖调自然光', action: 'prompt' },
+          ],
+          prompt: '【AI电商图片 · 锁脸商拍】上传女装/男装平铺图，锁定品牌固定模特面容，生成 4 张自然棚拍与街拍商拍大片，100% 保留面料肌理与版型剪裁。',
+        },
+        {
+          id: 'flatlay-fit',
+          label: '平铺人台上身',
+          desc: '上传档口平铺或人台实拍图，自动拟合版型上身，彻底省去外拍基地与摄影棚。',
+          steps: ['传平铺/人台图', '智能拟合上身', '导出上架主图'],
+          mode: 'image',
+          img: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
+          slots: [
+            { step: '01', title: '批量导入平铺图', hint: '单次支持多件男装/女装成衣导入', action: 'upload' },
+            { step: '02', title: '设定身材与姿态', hint: '自然站姿、半身展示或正面全身', action: 'assets' },
+            { step: '03', title: '主图比例与分辨率', hint: '3:4 电商主图 · 2K/4K 高清直出', action: 'prompt' },
+          ],
+          prompt: '【AI电商图片 · 平铺人台上身】导入档口平铺或人台成衣图，自动拟合上身并批量输出男装/女装高转化电商主图，省去外拍基地与模特档期。',
+        },
+        {
+          id: 'category-set',
+          label: '14 类目详情组图',
+          desc: '选定商品类目并上传主图，一键生成全身、侧面、面料微距与氛围完整详情页组图。',
+          steps: ['选商品类目', '上传单件主图', '一键出全套组图'],
+          mode: 'image',
+          img: '/static/miraduo/v2/media/pale-stone-v3.png',
+          slots: [
+            { step: '01', title: '上传商品原图', hint: '系统自动识别领口、剪裁与面料纹理', action: 'upload' },
+            { step: '02', title: '选择 14 类目模板', hint: '大衣 / 针织 / 连衣裙 / 男装夹克等', action: 'assets' },
+            { step: '03', title: '勾选输出机位', hint: '正面全身 + 侧面轮廓 + 面料微距特写', action: 'prompt' },
+          ],
+          prompt: '【AI电商图片 · 14 类目详情组图】一键输出电商详情页完整组图：正面全身、侧面轮廓、面料微距细节与场景氛围图，统一商业白棚与暖调光影。',
+        },
+        {
+          id: 'commerce-poster',
+          label: '12 类商业海报',
+          desc: '上传商品主图并输入活动主题，自动生成大促首图与主视觉海报，预留干净排版区。',
+          steps: ['传商品主图', '选海报版式', '直出 4K 主视觉'],
+          mode: 'image',
+          img: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
+          slots: [
+            { step: '01', title: '上传核心单品图', hint: '自动抠图融合光影与空间景深', action: 'upload' },
+            { step: '02', title: '选 12 类海报模板', hint: '季节焕新 / 限时满减 / 旗舰首屏', action: 'assets' },
+            { step: '03', title: '排版留白与文案', hint: '自动预留标题区，避免遮挡主体', action: 'prompt' },
+          ],
+          prompt: '【AI电商图片 · 12 类商业海报】基于服装主图自动生成春季焕新电商主视觉海报与大促首图，预留干净排版留白，直出 4K 高清图。',
+        },
       ],
     },
     'shortvideo-hub': {
-      badge: '02 · AI 短视频带货（制片中心 · 三合一）',
+      name: 'AI短视频带货',
       subtabs: [
-        { label: '① 穿搭换衣', prompt: '【AI 短视频带货 · 穿搭换衣】都市街头自然光，模特身着新款剪裁廓形大衣平滑跟拍，精准还原面料垂坠感与真实肤色，9:16 竖屏挂车投流直出。' },
-        { label: '② 爆款复刻（57套动作）', prompt: '【AI 短视频带货 · 爆款复刻 57 套】调用热门高转化街拍转身与悬浮穿搭运镜模板，替换为自家商品成衣，前 3 秒黄金吸睛直出投流视频。' },
-        { label: '③ 智能口播（含美妆信息流）', prompt: '【AI 短视频带货 · 智能口播】高反光丝绒口红微距特写衔接真人自然口播讲解核心卖点，音画唇形精准同步，直接输出信息流带货成片。' },
+        {
+          id: 'apparel-swap',
+          label: '服装换衣爆款',
+          desc: '上传成衣图与模特参考动作，自动贴合面料版型完成换衣，直出 9:16 挂车带货视频。',
+          steps: ['传成衣图', '选模特动作', '自动换衣出片'],
+          mode: 'video',
+          nativeHref: '/production',
+          img: '/static/mira/cover/still-city-original.png',
+          slots: [
+            { step: '01', title: '上传要换的服装图', hint: '支持平铺、挂拍、人台或实拍成衣，100% 保留纹理', action: 'upload' },
+            { step: '02', title: '选定出镜人物 / 模特', hint: '从资产库选取已授权模特或固定品牌形象', action: 'assets' },
+            { step: '03', title: '选定参考动作视频', hint: '套用街拍走秀、转身展示等动作完成动态换装', action: 'prompt' },
+          ],
+          prompt: '【服装换衣爆款】将上传的新款剪裁成衣精准换装至目标模特，延续参考视频的自然步态与都市街拍运镜，完整保留面料垂坠感与真实肤色，直出 9:16 挂车短视频。',
+        },
+        {
+          id: 'talking-video',
+          label: '口播视频',
+          desc: '输入卖点脚本并选定出镜人与音色，唇形精准同步，支持信息流带货与美妆微距特写。',
+          steps: ['写卖点脚本', '选人像音色', '生成口播成片'],
+          mode: 'video',
+          nativeHref: '/talking-workflow',
+          img: '/static/miraduo/v2/media/lipstick-poster.jpg',
+          slots: [
+            { step: '01', title: '上传产品特写 / 卖点图', hint: '支持美妆口红、护肤品与日用好物素材', action: 'upload' },
+            { step: '02', title: '选定口播人物与音色', hint: '匹配真人自然情绪语调，音画唇形同步', action: 'assets' },
+            { step: '03', title: '口播脚本与节奏', hint: '前 3 秒痛点钩子 + 核心卖点 + 引导下单', action: 'prompt' },
+          ],
+          prompt: '【口播视频】高反光丝绒口红微距特写衔接真人自然口播讲解核心卖点，音画唇形精准同步，直接输出信息流挂车带货成片。',
+        },
+        {
+          id: 'viral-clone',
+          label: '爆款复刻',
+          desc: '选用 57 套高转化商业动作与运镜模板，一键替换为自家商品与模特，快速复刻爆量视频。',
+          steps: ['选 57 套动作', '换自家商品', '1:1 复刻出片'],
+          mode: 'video',
+          nativeHref: '/viral-library',
+          img: '/static/miraduo/v2/media/camera-first.jpg',
+          slots: [
+            { step: '01', title: '上传自家商品素材', hint: '服装、包袋、美妆或配饰均可一键替换', action: 'upload' },
+            { step: '02', title: '锁定 57 套动作模板', hint: '按品类筛选高完播率爆款镜头与运镜节奏', action: 'assets' },
+            { step: '03', title: '风格微调与投流比例', hint: '9:16 竖屏高清，适配抖音/小红书/视频号', action: 'prompt' },
+          ],
+          prompt: '【爆款复刻】调用 57 套高转化爆款动作库中的热门转身与悬浮展示运镜模板，1:1 替换为自家商品成衣，前 3 秒强吸睛直出投流视频。',
+        },
+        {
+          id: 'live-room',
+          label: '直播间',
+          desc: '选定实景或虚拟带货直播间，配置挂车商品与循环话术，一键输出 24H 高清直播切片。',
+          steps: ['选直播布景', '配商品主播', '生成直播切片'],
+          mode: 'video',
+          img: '/static/miraduo/v2/media/creative-cover.jpg',
+          slots: [
+            { step: '01', title: '上传挂车商品与主图', hint: '支持多款服饰/单品轮播展示细节', action: 'upload' },
+            { step: '02', title: '选主播形象与直播景别', hint: '暖调实景棚 / 极简档口 / 品牌旗舰直播间', action: 'assets' },
+            { step: '03', title: '循环讲解脚本与切片', hint: '自然展示面料版型并输出高转化切片视频', action: 'prompt' },
+          ],
+          prompt: '【直播间】搭建高质感暖调实景服装带货直播间，主播自然展示版型细节并配合挂车卖点讲解，输出可 24 小时循环播出的高清直播片段与切片。',
+        },
       ],
     },
     'beauty-agent': {
-      badge: '03 · AI 颜值变现（惊艳 Agent）',
+      name: 'AI颜值变现',
       subtabs: [
-        { label: '① 一键九宫格大片', prompt: '【AI 颜值变现 · 一键九宫格大片】上传一张本人自拍，惊艳 Agent 自动锁定五官特征，一键连出 9 张统一高奢杂志光影与氛围感构图的小红书爆款九宫格大片。' },
-        { label: '② 颜值转场 / 氛围感复刻', prompt: '【AI 颜值变现 · 颜值转场复刻】一键复刻热门蓝调霓虹回眸变装转场，丝滑光影衔接，零参数调校直接输出高赞吸睛短视频。' },
+        {
+          id: 'nine-grid',
+          label: '一键九宫格',
+          desc: '上传一张本人自拍，自动锁定真实五官特征，一键连出 9 张统一高奢杂志光影的社媒大片。',
+          steps: ['上传一张自拍', '锁定真实五官', '连出 9 张质感大片'],
+          mode: 'image',
+          img: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
+          slots: [
+            { step: '01', title: '上传本人清晰自拍', hint: '正面自然光人像，高度保留本人辨识度', action: 'upload' },
+            { step: '02', title: '选择大片光影风格', hint: '杂志棚拍 / 胶片街拍 / 暮色氛围感', action: 'assets' },
+            { step: '03', title: '生成九宫格成套构图', hint: '远中近景自动搭配，直出小红书高赞组图', action: 'prompt' },
+          ],
+          prompt: '【一键九宫格】上传一张本人自拍，自动锁定五官特征，一键连出 9 张统一高奢杂志光影与氛围感构图的九宫格大片。',
+        },
+        {
+          id: 'beauty-transition',
+          label: '颜值转场',
+          desc: '选定热门卡点变装与氛围感运镜，零参数门槛一键复刻吸睛短视频，助力博主与素人快速起号。',
+          steps: ['传照片或片段', '选热门变装运镜', '直出氛围感视频'],
+          mode: 'video',
+          img: '/static/miraduo/v2/media/lipstick-poster.jpg',
+          slots: [
+            { step: '01', title: '上传人像照片或素材', hint: '支持单张照片或前后两套造型图对比', action: 'upload' },
+            { step: '02', title: '选定氛围转场节奏', hint: '蓝调回眸 / 霓虹卡点 / 复古电影慢门', action: 'assets' },
+            { step: '03', title: '一键输出 9:16 视频', hint: '丝滑光影衔接，自带爆款完播节奏', action: 'prompt' },
+          ],
+          prompt: '【颜值转场】一键复刻热门蓝调霓虹回眸变装转场，丝滑光影衔接，零参数调校直接输出高赞吸睛短视频。',
+        },
       ],
     },
     'drama-studio': {
-      badge: '04 · AI 短剧带货（微短剧工坊 · Beta 标杆展厅）',
+      name: 'AI微短剧带货',
       subtabs: [
-        { label: 'Beta 标杆展厅', prompt: '【AI 短剧带货 Beta · 标杆展厅】预览影视级品牌定制微短剧样片：暮色天际线双人对手戏，自然切入品牌核心单品特写，以街拍成本呈现电影级质感。' },
-        { label: '品牌定制短剧分镜', prompt: '【AI 短剧带货 Beta · 定制分镜】输入品牌核心卖点与人物设定，自动拆解 3 集高钩子短剧分镜，锁定多集角色面容一致性与自然软植入桥段。' },
+        {
+          id: 'drama-showcase',
+          label: '标杆短剧展厅',
+          desc: '预览影视级 AI 定制微短剧样片，体验街拍成本拍出的电影宽容度与商品自然入戏效果。',
+          steps: ['预览标杆样片', '拆解镜头与节奏', '复用同款微短剧风格'],
+          mode: 'video',
+          img: '/static/mira/cover/still-dusk-original.png',
+          slots: [
+            { step: '01', title: '上传品牌植入单品', hint: '让商品自然融入剧情高光桥段', action: 'upload' },
+            { step: '02', title: '选择主角虚拟人/艺人', hint: '跨日景夜景稳定锁脸不漂移', action: 'assets' },
+            { step: '03', title: '设定剧情情绪与景别', hint: '35mm 电影光影、微表情对手戏直出', action: 'prompt' },
+          ],
+          prompt: '【标杆短剧展厅】生成影视级品牌定制微短剧片段：暮色天际线双人对手戏，自然切入品牌核心单品特写，以街拍成本呈现电影级质感。',
+        },
+        {
+          id: 'drama-storyboard',
+          label: '定制短剧分镜',
+          desc: '输入品牌核心卖点与人物设定，自动拆解多集高钩子剧情分镜，锁定角色面容并自然软植商品。',
+          steps: ['定角色与卖点', '自动拆多集分镜', '连贯锁脸出片'],
+          mode: 'video',
+          img: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
+          slots: [
+            { step: '01', title: '上传角色定妆与商品', hint: '建立多集统一的人物与商品资产', action: 'upload' },
+            { step: '02', title: '选择剧集集数与钩子', hint: '支持 3-16 集连载结构与软植节点规划', action: 'assets' },
+            { step: '03', title: '生成分镜脚本与样片', hint: '逐镜可控，直接进入成片渲染', action: 'prompt' },
+          ],
+          prompt: '【定制短剧分镜】输入品牌核心卖点与人物设定，自动拆解 3 集高钩子短剧分镜，锁定多集角色面容一致性与自然软植入桥段。',
+        },
       ],
     },
   };
@@ -372,6 +533,42 @@
       requestAnimationFrame(tickScroll);
     }
 
+    /* 1b. Hero Vertical Rolling Headline (5 Hooks + 来/用 Miraduo Sync) */
+    const rotTrack = document.getElementById('cos-hero-rotator-track');
+    const verbTrack = document.getElementById('cos-hero-verb-track');
+    if (rotTrack && !RM) {
+      const SLIDES = 5;
+      let idx = 0;
+      let rotPaused = false;
+      const syncVerb = (slideIdx) => {
+        if (!verbTrack) return;
+        const useYong = (slideIdx % SLIDES) === 4;
+        verbTrack.style.transform = useYong
+          ? 'translate3d(0, calc(-1 * var(--verb-h)), 0)'
+          : 'translate3d(0, 0, 0)';
+      };
+      const stepRotator = () => {
+        if (rotPaused) return;
+        idx += 1;
+        rotTrack.classList.remove('is-instant');
+        rotTrack.style.transform = `translate3d(0, calc(${-idx} * var(--rot-h)), 0)`;
+        syncVerb(idx);
+      };
+      rotTrack.addEventListener('transitionend', () => {
+        if (idx >= SLIDES) {
+          idx = 0;
+          rotTrack.classList.add('is-instant');
+          rotTrack.style.transform = 'translate3d(0, 0, 0)';
+          void rotTrack.offsetHeight;
+          rotTrack.classList.remove('is-instant');
+        }
+      });
+      const heroWrap = rotTrack.closest('.cos-hero-h1-wrap');
+      heroWrap?.addEventListener('mouseenter', () => { rotPaused = true; });
+      heroWrap?.addEventListener('mouseleave', () => { rotPaused = false; });
+      window.setInterval(stepRotator, 2600);
+    }
+
     /* 2. Staggered Clip-Path & Scale-Settle Reveals */
     const revealEls = [...document.querySelectorAll('.cos-reveal')];
     if (!RM && revealEls.length && 'IntersectionObserver' in window) {
@@ -437,7 +634,7 @@
           vid.hidden = false;
           vid.play().catch(() => {});
         }
-        showFluidToast(`流体云已切换至「${f.name}」`, 'FLUID CLOUD');
+        showFluidToast(`已切换样片「${f.name}」`, '正在播放');
       });
     });
 
@@ -562,7 +759,7 @@
             tiltEl.style.setProperty('--rx', `${(-ny * 6.5).toFixed(2)}deg`);
           }
 
-          const magEl = lastE.target?.closest?.('.cos-cta-pill');
+          const magEl = lastE.target?.closest?.('.cos-cta-pill, .cos-prompt-go, .cos-glass-pill, #creation-send');
           if (activeMag && activeMag !== magEl) {
             activeMag.style.setProperty('--mx', '0px');
             activeMag.style.setProperty('--my', '0px');
@@ -577,6 +774,56 @@
           }
         });
       }, { passive: true });
+
+      /* 6b. Smooth Brand Cursor Follower (Violet × Orange Frosted Halo + m Mark on Cards) */
+      if (!document.getElementById('cos-cursor-aura')) {
+        const aura = document.createElement('div');
+        aura.id = 'cos-cursor-aura';
+        aura.className = 'cos-cursor-aura';
+        aura.setAttribute('aria-hidden', 'true');
+        aura.innerHTML = '<svg class="cos-cursor-m" viewBox="0 0 120 72" aria-hidden="true"><path d="M81.67 5.94C73.82 6.93 67.33 11.15 60.61 19.63 58.73 22 58.21 22.14 57.69 20.42 55.12 11.78 46.47 8.15 35.18 10.97 24.9 13.55 17.64 19.94 16.6 27.34 15.81 32.96 14.22 37.07 9.46 45.81 2.08 59.37 3.91 65.72 15.18 65.67 23.11 65.65 26.47 62.83 28.51 54.49 28.92 52.78 29.2 51.25 29.98 46.34 32.11 32.91 36.66 25.34 42.26 25.91 47.24 26.42 47.31 32.32 42.47 44.76 39.74 51.81 39.15 53.95 39.04 57.2 38.84 63.68 42.69 66.6 50.29 65.72 57.82 64.84 60.36 60.78 61.21 48.28 61.95 37.17 63.54 31.73 67.44 26.9 71.04 22.43 76.25 21.25 78.36 24.42 80.06 26.96 79.64 30.75 76.68 39.81 72.69 52.02 72.61 56.64 76.29 61.32 81 67.3 94.4 67.9 103.03 62.51 112.23 56.77 118.63 44.23 112.56 43.85 111.19 43.76 110.39 44.14 107.47 46.26 102.96 49.53 99.81 50.18 97.68 48.26 95.54 46.33 95.5 43 97.52 35.21 100.01 25.67 100.45 21.96 99.61 17.74 97.98 9.53 90.79 4.8 81.67 5.94Z"/></svg>';
+        document.body.appendChild(aura);
+
+        let tx = -120;
+        let ty = -120;
+        let cx = -120;
+        let cy = -120;
+        let cursorVisible = false;
+
+        document.addEventListener('pointermove', (e) => {
+          tx = e.clientX;
+          ty = e.clientY;
+          if (!cursorVisible) {
+            cx = tx;
+            cy = ty;
+            cursorVisible = true;
+            aura.classList.add('is-visible');
+          }
+          const cardHit = e.target?.closest?.('.cos-subtab-card, .cos-quick-card, .cos-news-card, .cos-app-card, .cos-pb-card, .cos-gal-item, .cos-wf-slot');
+          const btnHit = e.target?.closest?.('a, button, [role="button"], select, summary');
+          const textHit = e.target?.closest?.('input[type="text"], input[type="search"], textarea');
+          aura.classList.toggle('is-card', Boolean(cardHit));
+          aura.classList.toggle('is-link', Boolean(!cardHit && btnHit));
+          aura.classList.toggle('is-text', Boolean(textHit));
+        }, { passive: true });
+
+        document.addEventListener('pointerdown', () => aura.classList.add('is-down'), { passive: true });
+        document.addEventListener('pointerup', () => aura.classList.remove('is-down'), { passive: true });
+        document.addEventListener('pointerleave', () => {
+          cursorVisible = false;
+          aura.classList.remove('is-visible');
+        });
+
+        const tickCursor = () => {
+          if (cursorVisible) {
+            cx += (tx - cx) * 0.22;
+            cy += (ty - cy) * 0.22;
+            aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+          }
+          requestAnimationFrame(tickCursor);
+        };
+        requestAnimationFrame(tickCursor);
+      }
     }
 
     /* 7. Promo Card Dismiss & Hero Prompt Form */
@@ -672,7 +919,7 @@
     const moodCap = document.getElementById('pm-mood-cap');
     const MOOD_CAPS = {
       urban: '当前光影：都市自然日光 · 保留真实肤色与街景反差',
-      'vo-caustic': '当前光影：ColorOS 17 紫橙凝光 · 紫晶冷阴影与落日渐变橙轮廓光',
+      'vo-caustic': '当前光影：紫橙凝光 · 紫晶冷阴影与落日渐变橙轮廓光',
       dusk: '当前光影：暮色胶片黄金时刻 · 35mm 电影宽容度与暖金逆光',
       silver: '当前光影：高定黑白银盐 · 极简杂志影调与立体层次',
     };
@@ -686,121 +933,122 @@
       });
     });
 
-    /* 11. /free-creation 4 Official Modules Sub-Tabs + Fluid Cloud Run-Stream */
+    /* 11. /free-creation 2×2 Independent Workflow Hub <-> Dedicated Per-Workflow Screen */
     const fcInput = document.getElementById('creation-input');
-    const runCloud = document.getElementById('cos-run-cloud');
-    const runBeam = document.getElementById('cos-run-beam');
-    const runStateText = document.getElementById('cos-run-state-text');
-    const runReceipt = document.getElementById('cos-run-receipt');
-    const stopBtn = document.getElementById('cos-run-stop');
-    const stepNodes = [...document.querySelectorAll('[data-cos-step]')];
-    let runTimers = [];
-
-    function clearRunTimers() {
-      runTimers.forEach((t) => clearTimeout(t));
-      runTimers = [];
-    }
-
-    function setRunProgress(ratio) {
-      if (runBeam) runBeam.style.transform = `scaleX(${clamp(ratio, 0.08, 1)})`;
-    }
-
-    function startPreviewRun(label) {
-      if (!runCloud) return;
-      clearRunTimers();
-      runCloud.classList.add('is-running');
-      setRunProgress(0.36);
-      if (stopBtn) stopBtn.disabled = false;
-      if (runStateText) runStateText.textContent = `运行中 · ${label}`;
-      if (runReceipt) runReceipt.textContent = '1/3 步 · 预计 12 积分';
-      stepNodes.forEach((n, idx) => {
-        n.dataset.state = idx === 0 ? 'active' : 'queued';
-        const tm = n.querySelector('time');
-        if (tm) tm.textContent = idx === 0 ? '进行中' : '排队';
-      });
-      runTimers.push(window.setTimeout(() => {
-        setRunProgress(0.72);
-        if (stepNodes[0]) {
-          stepNodes[0].dataset.state = 'done';
-          const tm0 = stepNodes[0].querySelector('time');
-          if (tm0) tm0.textContent = '1.2s';
-        }
-        if (stepNodes[1]) {
-          stepNodes[1].dataset.state = 'active';
-          const tm1 = stepNodes[1].querySelector('time');
-          if (tm1) tm1.textContent = '生成中';
-        }
-        if (runReceipt) runReceipt.textContent = '2/3 步 · 4.8s · 预计 12 积分';
-      }, 900));
-      runTimers.push(window.setTimeout(() => {
-        setRunProgress(1);
-        if (stepNodes[1]) {
-          stepNodes[1].dataset.state = 'done';
-          const tm1 = stepNodes[1].querySelector('time');
-          if (tm1) tm1.textContent = '3.6s';
-        }
-        if (stepNodes[2]) {
-          stepNodes[2].dataset.state = 'done';
-          const tm2 = stepNodes[2].querySelector('time');
-          if (tm2) tm2.textContent = '已就绪';
-        }
-        runCloud.classList.remove('is-running');
-        if (stopBtn) stopBtn.disabled = true;
-        if (runStateText) runStateText.textContent = `流体云已就绪 · ${label}`;
-        if (runReceipt) runReceipt.textContent = '3/3 步 · 4.8s · 12 积分';
-      }, 2300));
-    }
-
-    stopBtn?.addEventListener('click', () => {
-      clearRunTimers();
-      runCloud?.classList.remove('is-running');
-      setRunProgress(0.2);
-      stopBtn.disabled = true;
-      if (runStateText) runStateText.textContent = '已手动停止 · 保留当前草稿';
-      stepNodes.forEach((n) => {
-        if (n.dataset.state === 'active' || n.dataset.state === 'queued') {
-          n.dataset.state = 'stopped';
-          const tm = n.querySelector('time');
-          if (tm) tm.textContent = '已停止';
-        }
-      });
-      showFluidToast('任务已立即停止，未继续消耗积分', 'STOPPED');
-    });
-
-    /* Interactive 4-Module Sub-Tab Switcher inside /free-creation */
+    const fcMode = document.getElementById('creation-mode');
+    const fcGenerateWrap = document.getElementById('free-creation-generate');
+    const fcEmptyWelcome = document.getElementById('creation-empty');
+    const pageTitleEl = document.getElementById('cos-page-title');
     const subtabsBox = document.getElementById('cos-module-subtabs');
-    const subtabsBadge = document.getElementById('cos-module-badge');
     const subtabsList = document.getElementById('cos-subtab-list');
+    const wfStage = document.getElementById('cos-workflow-stage');
+    const wfBackBtn = document.getElementById('cos-wf-back');
+    const wfTitleEl = document.getElementById('cos-wf-title');
+    const wfDescEl = document.getElementById('cos-wf-desc');
+    const wfNativeEl = document.getElementById('cos-wf-native');
+    const wfSlotsEl = document.getElementById('cos-wf-slots');
+    let currentModKey = 'ecommerce-vision';
 
-    function activateStudioModule(modKey, fillFirst = false) {
+    function showWorkflowHub(modKey) {
       const cfg = STUDIO_MODULES[modKey] || STUDIO_MODULES['ecommerce-vision'];
-      document.querySelectorAll('[data-studio-mod]').forEach((a) => {
-        a.classList.toggle('is-active', a.dataset.studioMod === modKey);
-      });
-      if (subtabsBadge) subtabsBadge.textContent = cfg.badge;
-      if (subtabsList) {
-        subtabsList.innerHTML = cfg.subtabs.map((st, idx) => `
-          <button type="button" class="cos-subtab-pill cos-ripple-host${idx === 0 ? ' is-active' : ''}" data-subtab-idx="${idx}">${st.label}</button>
+      currentModKey = modKey;
+      if (pageTitleEl) pageTitleEl.textContent = cfg.name;
+      document.title = `${cfg.name} · miraduo`;
+      if (subtabsBox) subtabsBox.hidden = false;
+      if (wfStage) wfStage.hidden = true;
+      if (fcEmptyWelcome) fcEmptyWelcome.hidden = true;
+      if (fcGenerateWrap) fcGenerateWrap.hidden = true;
+      const url = new URL(location.href);
+      url.searchParams.set('module', modKey);
+      url.searchParams.delete('workflow');
+      history.replaceState(null, '', url);
+    }
+
+    function openWorkflow(modKey, wfId) {
+      const cfg = STUDIO_MODULES[modKey] || STUDIO_MODULES['ecommerce-vision'];
+      const wf = cfg.subtabs.find((item) => item.id === wfId) || cfg.subtabs[0];
+      if (!wf) return;
+      currentModKey = modKey;
+      if (pageTitleEl) pageTitleEl.textContent = `${cfg.name} · ${wf.label}`;
+      document.title = `${wf.label} · miraduo`;
+      if (subtabsBox) subtabsBox.hidden = true;
+      if (fcEmptyWelcome) fcEmptyWelcome.hidden = true;
+      if (wfStage) wfStage.hidden = false;
+      if (fcGenerateWrap) fcGenerateWrap.hidden = false;
+      if (wfBackBtn) wfBackBtn.textContent = `← 返回 ${cfg.name}`;
+      if (wfTitleEl) wfTitleEl.textContent = wf.label;
+      if (wfDescEl) wfDescEl.textContent = wf.desc;
+      if (wfNativeEl) {
+        if (wf.nativeHref) {
+          wfNativeEl.href = wf.nativeHref;
+          wfNativeEl.hidden = false;
+        } else {
+          wfNativeEl.hidden = true;
+        }
+      }
+      if (wfSlotsEl && Array.isArray(wf.slots)) {
+        wfSlotsEl.innerHTML = wf.slots.map((slot) => `
+          <button type="button" class="cos-wf-slot cos-glass cos-tilt cos-ripple-host" data-wf-action="${slot.action}">
+            <span class="cos-wf-step">${slot.step}</span>
+            <strong class="cos-wf-slot-title">${slot.title}</strong>
+            <span class="cos-wf-slot-hint">${slot.hint}</span>
+          </button>
         `).join('');
-        subtabsList.querySelectorAll('.cos-subtab-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const st = cfg.subtabs[Number(btn.dataset.subtabIdx)] || cfg.subtabs[0];
-            subtabsList.querySelectorAll('.cos-subtab-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
-            if (fcInput) {
-              fcInput.value = st.prompt;
-              fcInput.focus();
-              fcInput.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-            startPreviewRun(st.label);
-            showFluidToast(`已切换至「${st.label}」`, 'MODULE');
+        wfSlotsEl.querySelectorAll('.cos-wf-slot').forEach((slotBtn) => {
+          slotBtn.addEventListener('click', () => {
+            const act = slotBtn.dataset.wfAction;
+            if (act === 'upload') document.getElementById('creation-add')?.click();
+            else if (act === 'assets') document.getElementById('creation-assets')?.click();
+            else if (fcInput) fcInput.focus();
           });
         });
       }
-      if (fillFirst && fcInput) {
-        const first = cfg.subtabs[0];
-        fcInput.value = first.prompt;
+      if (fcMode && wf.mode) {
+        fcMode.value = wf.mode;
+        fcMode.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (fcInput) {
+        fcInput.value = wf.prompt;
         fcInput.dispatchEvent(new Event('input', { bubbles: true }));
-        startPreviewRun(first.label);
+      }
+      const url = new URL(location.href);
+      url.searchParams.set('module', modKey);
+      url.searchParams.set('workflow', wf.id);
+      history.replaceState(null, '', url);
+    }
+
+    wfBackBtn?.addEventListener('click', () => showWorkflowHub(currentModKey));
+
+    function activateStudioModule(modKey, openWfId = '') {
+      const cfg = STUDIO_MODULES[modKey] || STUDIO_MODULES['ecommerce-vision'];
+      currentModKey = modKey;
+      if (pageTitleEl) pageTitleEl.textContent = cfg.name;
+      document.title = `${cfg.name} · miraduo`;
+      if (subtabsList) {
+        subtabsList.dataset.count = String(cfg.subtabs.length);
+        subtabsList.innerHTML = cfg.subtabs.map((st) => `
+          <button type="button" role="listitem" class="cos-subtab-card cos-glass cos-tilt cos-ripple-host" data-wf-id="${st.id}">
+            <div class="cos-subtab-thumb">
+              <img src="${st.img}" alt="${st.label}" loading="lazy">
+            </div>
+            <div class="cos-subtab-body">
+              <div class="cos-subtab-head-row">
+                <strong class="cos-subtab-name">${st.label}</strong>
+                <span class="cos-subtab-enter" aria-hidden="true">进入工作流 →</span>
+              </div>
+              <span class="cos-subtab-desc">${st.desc}</span>
+              ${Array.isArray(st.steps) ? `<div class="cos-subtab-steps">${st.steps.map((s) => `<span>${s}</span>`).join('<i>→</i>')}</div>` : ''}
+            </div>
+          </button>
+        `).join('');
+        subtabsList.querySelectorAll('.cos-subtab-card').forEach((btn) => {
+          btn.addEventListener('click', () => openWorkflow(modKey, btn.dataset.wfId));
+        });
+      }
+      if (openWfId) {
+        openWorkflow(modKey, openWfId);
+      } else {
+        showWorkflowHub(modKey);
       }
     }
 
@@ -821,7 +1069,7 @@
         <a class="cos-glass-pill cos-surface-pill" href="/login">← 官网</a>
         <button type="button" class="cos-glass-pill cos-surface-pill cos-ripple-host" data-miraduo-theme-toggle="1">
           <span class="cos-theme-dot" aria-hidden="true"></span>
-          <span data-theme-label>${isDark ? '凝光紫橙' : '夜墨紫橙'}</span>
+          <span data-theme-label>${isDark ? '浅色模式' : '深色模式'}</span>
         </button>
       `;
       const actions = wsHeader.querySelector('.workspace-header-actions');
@@ -841,9 +1089,12 @@
     }
 
     if (subtabsBox) {
-      const urlMod = new URLSearchParams(location.search).get('module');
+      const params = new URLSearchParams(location.search);
+      const urlMod = params.get('module');
+      const urlWf = params.get('workflow') || '';
+      const qPrompt = params.get('prompt') || '';
       const initMod = STUDIO_MODULES[urlMod] ? urlMod : 'ecommerce-vision';
-      activateStudioModule(initMod, false);
+      activateStudioModule(initMod, qPrompt && !urlWf ? STUDIO_MODULES[initMod].subtabs[0].id : urlWf);
 
       function syncSidebarActive(mk) {
         document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => {
@@ -852,30 +1103,13 @@
         const hit = document.querySelector(`#workspace-sidebar [data-module-link="${mk}"]`);
         if (hit) hit.setAttribute('aria-current', 'page');
       }
-      if (urlMod && STUDIO_MODULES[urlMod]) {
-        syncSidebarActive(urlMod);
-      }
-
-      document.querySelectorAll('[data-studio-mod]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const mk = el.dataset.studioMod;
-          activateStudioModule(mk, true);
-          const url = new URL(location.href);
-          url.searchParams.set('module', mk);
-          history.replaceState(null, '', url);
-          syncSidebarActive(mk);
-        });
-      });
+      syncSidebarActive(initMod);
 
       document.querySelectorAll('#workspace-sidebar [data-module-link]').forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const mk = link.dataset.moduleLink;
-          activateStudioModule(mk, true);
-          const url = new URL(location.href);
-          url.searchParams.set('module', mk);
-          history.replaceState(null, '', url);
+          activateStudioModule(mk, '');
           syncSidebarActive(mk);
         });
       });
@@ -883,32 +1117,10 @@
 
     if (fcInput) {
       const qPrompt = new URLSearchParams(location.search).get('prompt');
-      if (qPrompt && !fcInput.value) {
+      if (qPrompt) {
         fcInput.value = qPrompt;
         fcInput.dispatchEvent(new Event('input', { bubbles: true }));
-        startPreviewRun('来自首页灵感直达');
       }
-      document.querySelectorAll('[data-studio-preset]').forEach((tile) => {
-        tile.addEventListener('click', () => {
-          fcInput.value = tile.dataset.studioPreset || '';
-          fcInput.focus();
-          fcInput.dispatchEvent(new Event('input', { bubbles: true }));
-          const title = tile.dataset.studioTitle || '商业样片复刻';
-          if (tile.dataset.studioTileMod && STUDIO_MODULES[tile.dataset.studioTileMod]) {
-            const mk = tile.dataset.studioTileMod;
-            activateStudioModule(mk, false);
-            const url = new URL(location.href);
-            url.searchParams.set('module', mk);
-            history.replaceState(null, '', url);
-            document.querySelectorAll('#workspace-sidebar .workspace-nav a[aria-current="page"]').forEach((a) => {
-              a.removeAttribute('aria-current');
-            });
-            document.querySelector(`#workspace-sidebar [data-module-link="${mk}"]`)?.setAttribute('aria-current', 'page');
-          }
-          startPreviewRun(title);
-          showFluidToast(`已装入「${title}」提示词并预检流程`, 'STUDIO');
-        });
-      });
     }
   }
 
