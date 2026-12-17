@@ -14,9 +14,9 @@
    ========================================================================== */
 
 :root {
-  --cos-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --cos-font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --cos-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --cos-font-display: "Saira", "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --cos-font-sans: "Saira", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --cos-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Light Mode (Default) */
   --cos-page-bg: #F5F0FA;
@@ -1130,38 +1130,139 @@ html.mira-vi body.mira-pika-page main.cover h1.cos-hero-h1,
   height: var(--rot-h);
   line-height: var(--rot-h);
   white-space: nowrap;
+  background: linear-gradient(180deg, #FBF8FF 0%, #E7DAFF 56%, #F6D8BE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 8px 24px rgba(10, 6, 22, 0.54));
 }
+html.mira-vi body.mira-pika-page main.cover #film {
+  display: none !important;
+}
+.cos-cover-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cos-cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.032);
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+  transition: opacity 0.62s var(--cos-ease-out), transform 0.78s var(--cos-ease-out);
+}
+.cos-cover-video.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.cos-cover-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 14;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(250, 248, 255, 0.22);
+  background: rgba(20, 15, 34, 0.36);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: var(--cos-ink-hero);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.74;
+  box-shadow: 0 12px 28px -12px rgba(8, 5, 18, 0.6);
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s var(--cos-ease-spring),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+.cos-cover-arrow.is-prev {
+  left: clamp(14px, 2.2vw, 30px);
+}
+.cos-cover-arrow.is-next {
+  right: clamp(14px, 2.2vw, 30px);
+}
+.cos-cover-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.24s var(--cos-ease-spring);
+}
+.cos-cover-arrow:hover {
+  opacity: 1;
+  border-color: var(--cos-amber-glow);
+  background: rgba(34, 24, 54, 0.64);
+  box-shadow: 0 16px 34px -14px rgba(255, 118, 46, 0.44);
+}
+.cos-cover-arrow.is-prev:hover {
+  transform: translateX(-3px) scale(1.06);
+}
+.cos-cover-arrow.is-next:hover {
+  transform: translateX(3px) scale(1.06);
+}
+.cos-cover-arrow:active {
+  transform: scale(0.92);
+}
+
 .cos-hero-payoff {
   font-style: normal;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 0.14em;
-  font-size: 1.06em;
-  color: var(--cos-orange-hero);
-  text-shadow: 0 10px 34px rgba(255, 114, 46, 0.36);
+  gap: 0.22em;
+  font-size: 1.02em;
 }
 .cos-hero-verb {
-  --verb-h: 1.22em;
-  display: inline-block;
-  height: var(--verb-h);
-  overflow: hidden;
-  vertical-align: -0.18em;
-}
-.cos-hero-verb-track {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.56s var(--cos-ease-spring);
-  will-change: transform;
-}
-.cos-hero-verb-track span {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: var(--verb-h);
-  line-height: var(--verb-h);
+  line-height: 1.15;
+  font-weight: 800;
+  background: linear-gradient(180deg, #FBF8FF 0%, #E7DAFF 54%, #F6D8BE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 8px 24px rgba(10, 6, 22, 0.54));
+}
+.cos-hero-logo {
+  display: inline-block;
+  height: 0.92em;
+  width: calc(0.92em * 4.5455);
+  flex-shrink: 0;
+  transform: translateY(0.03em);
+  background: linear-gradient(112deg, #E2CCFF 0%, #B388FF 24%, #FF7828 56%, #FFD27A 82%, #D7B8FF 100%);
+  background-size: 220% 100%;
+  animation: cosLogoFlow 7.5s ease-in-out infinite alternate;
+  -webkit-mask-image: url("/static/miraduo/v2/wordmark.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("/static/miraduo/v2/wordmark.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  filter: drop-shadow(0 10px 26px rgba(255, 118, 46, 0.34)) drop-shadow(0 4px 14px rgba(138, 90, 240, 0.32));
+}
+@keyframes cosLogoFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
 /* Self-drawing Complementary Violet -> Gradient Orange SVG Caustic Arc */
@@ -2310,10 +2411,22 @@ body.creation-view .workspace-studio-header {
 }
 
 /* Clean 2×2 Independent Workflow Hub + Dedicated Per-Workflow Screen inside /free-creation */
+html.mira-vi body.creation-view .creation-page {
+  width: 100%;
+  max-width: none;
+}
+html.mira-vi body.creation-view .creation-content {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 2.8vw, 40px);
+  box-sizing: border-box;
+}
 .cos-module-subtabs {
   position: relative;
-  width: min(1040px, 100%);
-  margin: 18px auto 0;
+  width: 100%;
+  max-width: 1160px;
+  margin: 26px auto 0;
   padding: 0;
   background: transparent;
   border: 0;
@@ -2324,18 +2437,18 @@ body.creation-view .workspace-studio-header {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
 html.mira-vi body.creation-view button.cos-subtab-card {
   appearance: none;
   position: relative;
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
-  height: 232px;
+  grid-template-columns: 232px minmax(0, 1fr);
+  height: 280px;
   padding: 0;
   margin: 0;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--cos-glass-border);
   background: var(--cos-glass-bg);
@@ -2351,11 +2464,11 @@ html.mira-vi body.creation-view button.cos-subtab-card {
     box-shadow 0.26s var(--cos-ease-out);
 }
 html.mira-vi body.creation-view button.cos-subtab-card:hover {
-  --ty: -5px;
+  --ty: -6px;
   border-color: var(--cos-glass-border-hi);
   box-shadow:
-    0 26px 48px -22px rgba(255, 118, 46, 0.36),
-    0 10px 26px -14px rgba(84, 54, 142, 0.24),
+    0 28px 52px -22px rgba(255, 118, 46, 0.38),
+    0 12px 28px -14px rgba(84, 54, 142, 0.26),
     inset 0 1px 0 var(--cos-glass-rim-top);
 }
 html.mira-vi body.creation-view button.cos-subtab-card:active {
@@ -2382,26 +2495,26 @@ html.mira-vi body.creation-view button.cos-subtab-card:active {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: 20px 22px;
+  gap: 14px;
+  padding: 24px 26px;
   min-width: 0;
 }
 .cos-subtab-head-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 .cos-subtab-name {
   font-family: var(--cos-font-display);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 800;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   color: var(--cos-ink);
 }
 .cos-subtab-enter {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--cos-orange-em);
   white-space: nowrap;
@@ -2411,23 +2524,21 @@ html.mira-vi body.creation-view button.cos-subtab-card:active {
   transform: translateX(4px);
 }
 .cos-subtab-desc {
-  font-size: 13.5px;
-  line-height: 1.62;
+  font-size: 14.5px;
+  line-height: 1.68;
   color: var(--cos-ink-sub);
   text-wrap: pretty;
 }
 .cos-subtab-steps {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
-  gap: 5px;
-  padding-top: 10px;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 12px;
   border-top: 1px solid var(--cos-glass-border);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--cos-ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
 }
 .cos-subtab-steps i {
   font-style: normal;
@@ -2437,8 +2548,9 @@ html.mira-vi body.creation-view button.cos-subtab-card:active {
 
 /* Dedicated Single-Workflow Screen (Entered after clicking any 2×2 card) */
 .cos-workflow-stage {
-  width: min(1040px, 100%);
-  margin: 4px auto 22px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 8px auto 24px;
   display: grid;
   gap: 18px;
   animation: cosFloatEnter 0.42s var(--cos-ease-spring) both;
@@ -2528,76 +2640,69 @@ html.mira-vi body.creation-view button.cos-wf-slot:hover {
   color: var(--cos-ink-sub);
 }
 
-/* Luminous Brand Cursor Follower (Desktop pointer:fine only, non-blocking) */
+/* Always-On Brand m Logo Cursor (Desktop pointer:fine only; text inputs keep native I-beam) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-brand-cursor,
+  html.has-brand-cursor a,
+  html.has-brand-cursor button,
+  html.has-brand-cursor [role="button"],
+  html.has-brand-cursor summary,
+  html.has-brand-cursor label {
+    cursor: none !important;
+  }
+  html.has-brand-cursor input,
+  html.has-brand-cursor textarea,
+  html.has-brand-cursor select {
+    cursor: text !important;
+  }
+}
+
 .cos-cursor-aura {
   position: fixed;
   top: 0;
   left: 0;
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  margin-top: -13px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 134, 51, 0.56);
-  background: radial-gradient(circle, rgba(138, 90, 240, 0.16) 0%, rgba(255, 134, 51, 0.08) 65%, transparent 100%);
+  width: 30px;
+  height: 22px;
+  margin-left: -4px;
+  margin-top: -4px;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 99999;
   opacity: 0;
   display: grid;
   place-items: center;
-  will-change: transform, width, height, opacity;
-  transition:
-    width 0.24s var(--cos-ease-spring),
-    height 0.24s var(--cos-ease-spring),
-    margin 0.24s var(--cos-ease-spring),
-    opacity 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+  transform-origin: 4px 4px;
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease;
 }
 .cos-cursor-aura.is-visible {
-  opacity: 0.92;
-}
-.cos-cursor-aura.is-link {
-  width: 38px;
-  height: 38px;
-  margin-left: -19px;
-  margin-top: -19px;
-  border-color: rgba(255, 148, 72, 0.84);
-  background: rgba(255, 134, 51, 0.12);
-}
-.cos-cursor-aura.is-card {
-  width: 48px;
-  height: 48px;
-  margin-left: -24px;
-  margin-top: -24px;
-  border-color: rgba(255, 168, 76, 0.92);
-  background: radial-gradient(circle, rgba(138, 90, 240, 0.26) 0%, rgba(255, 122, 46, 0.20) 100%);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-.cos-cursor-aura.is-down {
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  margin-top: -11px;
+  opacity: 1;
 }
 .cos-cursor-aura.is-text {
   opacity: 0;
 }
 .cos-cursor-m {
-  width: 18px;
-  height: 11px;
-  fill: var(--cos-ink-hero);
-  opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.2s ease, transform 0.24s var(--cos-ease-spring);
+  width: 28px;
+  height: 18px;
+  display: block;
+  filter:
+    drop-shadow(0 2px 6px rgba(13, 10, 21, 0.58))
+    drop-shadow(0 0 10px rgba(255, 132, 52, 0.42));
+  transition: transform 0.2s var(--cos-ease-spring), filter 0.2s ease;
+}
+.cos-cursor-aura.is-link .cos-cursor-m {
+  transform: scale(1.22) rotate(-4deg);
+  filter:
+    drop-shadow(0 4px 10px rgba(13, 10, 21, 0.62))
+    drop-shadow(0 0 14px rgba(255, 134, 51, 0.72));
 }
 .cos-cursor-aura.is-card .cos-cursor-m {
-  opacity: 0.92;
-  transform: scale(1);
+  transform: scale(1.36) rotate(-6deg);
+  filter:
+    drop-shadow(0 5px 12px rgba(13, 10, 21, 0.68))
+    drop-shadow(0 0 18px rgba(255, 148, 72, 0.85));
 }
-:root[data-appearance="light"] .cos-cursor-m {
-  fill: var(--cos-accent);
+.cos-cursor-aura.is-down .cos-cursor-m {
+  transform: scale(0.84) rotate(2deg);
 }
 
 /* Composer & Hero Input Luminous Focus Glow */
@@ -2627,7 +2732,10 @@ html.mira-vi body.workspace-studio-page > .workspace-studio-header {
   border-bottom: 1px solid var(--cos-glass-border);
 }
 html.mira-vi body.workspace-studio-page > .workspace-studio-header h1.workspace-studio-title {
-  font-size: clamp(20px, 1.7vw, 24px);
+  font-family: var(--cos-font-display) !important;
+  font-size: clamp(20px, 1.75vw, 24px);
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
   color: var(--cos-ink);
   flex-shrink: 0;
 }
@@ -2852,6 +2960,9 @@ body.creation-view #creation-send:not(:disabled) {
   }
   .cos-cursor-aura {
     display: none;
+  }
+  .cos-hero-logo {
+    animation: none;
   }
   .js-motion .cos-reveal {
     opacity: 1;

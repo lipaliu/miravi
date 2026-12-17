@@ -1,8 +1,8 @@
 /* finesse · register=product · A=amethyst-frost+amber-rim · B=saira+pingfang · C=coloros17-frosted-shell · D=fluid-cloud-motion · E=luminous-frosted-glass · SOUL=8 SPECTACLE=3 DENSITY=7 */
-@import url("./palette.css?v=20261218-vo17");
-@import url("./miraduo-vi.css?v=20261218-vo17");
-@import url("./design-system.css?v=20261218-vo17");
-@import url("./workspace-coloros17-all.css?v=20261218-vo17");
+@import url("./palette.css?v=20261218-vo21");
+@import url("./miraduo-vi.css?v=20261218-vo21");
+@import url("./design-system.css?v=20261218-vo21");
+@import url("./workspace-coloros17-all.css?v=20261218-vo21");
 
 html.mira-vi,
 html.mira-vi body {
@@ -284,11 +284,7 @@ html.mira-vi body:not(.mira-cover-page) {
   background: var(--m-role-slate-fg);
 }
 
-/* Clean Unified Typography + Compact Hairline Recents & Admin (Zero Hollow Box) */
-.mira-vi .workspace-sidebar,
-.mira-vi .workspace-sidebar * {
-  font-family: var(--m-font-sans);
-}
+/* Clean Compact Hairline Recents & Admin (Zero Hollow Box; inherits locked VI fonts) */
 .mira-vi #workspace-sidebar .studio-recents {
   margin: 12px 2px 0;
   padding: 10px 4px 4px;

@@ -17,27 +17,51 @@
   const HERO_FILMS = [
     {
       id: 'city',
-      short: '样片 · 电商图片',
+      short: '样片 · 都市街拍',
       name: '都市街头高定商拍',
       sub: 'AI电商图片 · 锁脸批量出图与跟拍',
       video: '/static/mira/cover/film-city-original.mp4',
       poster: '/static/mira/cover/still-city-original.png',
     },
     {
-      id: 'dusk',
-      short: '样片 · 微短剧',
-      name: '暮色氛围定制短剧',
-      sub: 'AI微短剧带货 Beta · 影视级软植展厅',
-      video: '/static/mira/cover/film-dusk-original.mp4',
-      poster: '/static/mira/cover/still-dusk-original.png',
-    },
-    {
       id: 'runway',
-      short: '样片 · 颜值大片',
+      short: '样片 · 未来秀场',
       name: '未来秀场氛围转场',
       sub: 'AI颜值变现 · 氛围感转场与九宫格大片',
       video: '/static/mira/cover/film-06-original.mp4',
       poster: '/static/miraduo/v2/media/mira-fashion-city-v1.png',
+    },
+    {
+      id: 'editorial',
+      short: '样片 · 高定动态',
+      name: '高定成衣动态秀场',
+      sub: 'AI短视频带货 · 服装换衣爆款',
+      video: '/static/mira/cover/film-05-original.mp4',
+      poster: '/static/miraduo/v2/media/creative-cover.jpg',
+    },
+    {
+      id: 'studio',
+      short: '样片 · 质感跟拍',
+      name: '商业质感跟拍大片',
+      sub: 'AI短视频带货 · 57 套爆款复刻',
+      video: '/static/mira/cover/film-04-original.mp4',
+      poster: '/static/miraduo/v2/media/camera-first.jpg',
+    },
+    {
+      id: 'floating',
+      short: '样片 · 悬浮穿搭',
+      name: '悬浮穿搭动态演绎',
+      sub: 'AI电商图片 · 平铺人台上身',
+      video: '/static/mira/cover/film-03-original.mp4',
+      poster: '/static/miraduo/v2/media/floating-outfit-poster.jpg',
+    },
+    {
+      id: 'dusk',
+      short: '样片 · 暮色微短剧',
+      name: '暮色氛围定制短剧',
+      sub: 'AI微短剧带货 · 影视级软植',
+      video: '/static/mira/cover/film-dusk-original.mp4',
+      poster: '/static/mira/cover/still-dusk-original.png',
     },
   ];
 
@@ -488,14 +512,104 @@
   }
 
   function boot() {
-    /* 1. Single-rAF Scroll Engine */
+    /* 1. Single-rAF Scroll Engine (Display-Matched 60Hz/120Hz Parallax) */
     const scrollBeam = document.getElementById('cos-scroll-beam');
-    const heroMedia = [...document.querySelectorAll('main.cover .media')];
+    const heroMedia = [...document.querySelectorAll('main.cover .cos-cover-stage')];
     const heroCenter = document.querySelector('.cos-hero-center');
     const bentoCards = [...document.querySelectorAll('.cos-pb-card')].map((card) => ({
       card,
       media: card.querySelector('.cos-pb-media'),
     }));
+
+    /* 1a. Dual-Buffer Display-Synced HD Cover Video Engine + Left/Right Arrows */
+    const vidA = document.getElementById('cos-film-a');
+    const vidB = document.getElementById('cos-film-b');
+    const coverPrev = document.getElementById('cos-cover-prev');
+    const coverNext = document.getElementById('cos-cover-next');
+    if (vidA && vidB) {
+      let filmIdx = 0;
+      let activeBuf = vidA;
+      let standbyBuf = vidB;
+      let switching = false;
+
+      const ensurePlay = (v) => {
+        if (!v) return;
+        v.muted = true;
+        v.playsInline = true;
+        v.loop = true;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+
+      const prewarmStandby = (nextIndex) => {
+        const nextFilm = HERO_FILMS[(nextIndex + HERO_FILMS.length) % HERO_FILMS.length];
+        if (!nextFilm) return;
+        if (standbyBuf.dataset.filmSrc !== nextFilm.video) {
+          standbyBuf.dataset.filmSrc = nextFilm.video;
+          standbyBuf.poster = nextFilm.poster;
+          standbyBuf.src = nextFilm.video;
+          standbyBuf.load();
+        }
+      };
+
+      activeBuf.dataset.filmSrc = HERO_FILMS[0].video;
+      ensurePlay(activeBuf);
+      activeBuf.addEventListener('canplay', () => ensurePlay(activeBuf), { once: true });
+      prewarmStandby(1);
+
+      const switchCoverFilm = (delta) => {
+        if (switching) return;
+        switching = true;
+        filmIdx = (filmIdx + delta + HERO_FILMS.length) % HERO_FILMS.length;
+        const target = HERO_FILMS[filmIdx];
+        const incoming = standbyBuf;
+        const outgoing = activeBuf;
+
+        if (incoming.dataset.filmSrc !== target.video) {
+          incoming.dataset.filmSrc = target.video;
+          incoming.poster = target.poster;
+          incoming.src = target.video;
+          incoming.load();
+        }
+        incoming.currentTime = 0;
+
+        let committed = false;
+        const commitSwap = () => {
+          if (committed) return;
+          committed = true;
+          requestAnimationFrame(() => {
+            incoming.classList.add('is-active');
+            outgoing.classList.remove('is-active');
+            activeBuf = incoming;
+            standbyBuf = outgoing;
+            window.setTimeout(() => {
+              outgoing.pause();
+              switching = false;
+              prewarmStandby(filmIdx + 1);
+            }, 640);
+          });
+        };
+
+        ensurePlay(incoming);
+        if (typeof incoming.requestVideoFrameCallback === 'function') {
+          incoming.requestVideoFrameCallback(() => commitSwap());
+        } else if (incoming.readyState >= 2) {
+          commitSwap();
+        } else {
+          incoming.addEventListener('playing', commitSwap, { once: true });
+          incoming.addEventListener('canplay', commitSwap, { once: true });
+        }
+        window.setTimeout(commitSwap, 340);
+      };
+
+      coverPrev?.addEventListener('click', () => switchCoverFilm(-1));
+      coverNext?.addEventListener('click', () => switchCoverFilm(1));
+      document.addEventListener('keydown', (e) => {
+        if (e.target?.closest?.('input, textarea, select')) return;
+        if (e.key === 'ArrowLeft') switchCoverFilm(-1);
+        else if (e.key === 'ArrowRight') switchCoverFilm(1);
+      });
+    }
 
     if (!RM) {
       let lastY = -1;
@@ -533,26 +647,17 @@
       requestAnimationFrame(tickScroll);
     }
 
-    /* 1b. Hero Vertical Rolling Headline (5 Hooks + 来/用 Miraduo Sync) */
+    /* 1b. Hero Vertical Rolling Headline (5 Hooks + 用 miraduo) */
     const rotTrack = document.getElementById('cos-hero-rotator-track');
-    const verbTrack = document.getElementById('cos-hero-verb-track');
     if (rotTrack && !RM) {
       const SLIDES = 5;
       let idx = 0;
       let rotPaused = false;
-      const syncVerb = (slideIdx) => {
-        if (!verbTrack) return;
-        const useYong = (slideIdx % SLIDES) === 4;
-        verbTrack.style.transform = useYong
-          ? 'translate3d(0, calc(-1 * var(--verb-h)), 0)'
-          : 'translate3d(0, 0, 0)';
-      };
       const stepRotator = () => {
         if (rotPaused) return;
         idx += 1;
         rotTrack.classList.remove('is-instant');
         rotTrack.style.transform = `translate3d(0, calc(${-idx} * var(--rot-h)), 0)`;
-        syncVerb(idx);
       };
       rotTrack.addEventListener('transitionend', () => {
         if (idx >= SLIDES) {
@@ -775,33 +880,43 @@
         });
       }, { passive: true });
 
-      /* 6b. Smooth Brand Cursor Follower (Violet × Orange Frosted Halo + m Mark on Cards) */
+      /* 6b. Always-On Brand m Logo Cursor (Direct 1:1 Zero-Lag 60/120fps Display-Matched Tracking) */
       if (!document.getElementById('cos-cursor-aura')) {
         const aura = document.createElement('div');
         aura.id = 'cos-cursor-aura';
         aura.className = 'cos-cursor-aura';
         aura.setAttribute('aria-hidden', 'true');
-        aura.innerHTML = '<svg class="cos-cursor-m" viewBox="0 0 120 72" aria-hidden="true"><path d="M81.67 5.94C73.82 6.93 67.33 11.15 60.61 19.63 58.73 22 58.21 22.14 57.69 20.42 55.12 11.78 46.47 8.15 35.18 10.97 24.9 13.55 17.64 19.94 16.6 27.34 15.81 32.96 14.22 37.07 9.46 45.81 2.08 59.37 3.91 65.72 15.18 65.67 23.11 65.65 26.47 62.83 28.51 54.49 28.92 52.78 29.2 51.25 29.98 46.34 32.11 32.91 36.66 25.34 42.26 25.91 47.24 26.42 47.31 32.32 42.47 44.76 39.74 51.81 39.15 53.95 39.04 57.2 38.84 63.68 42.69 66.6 50.29 65.72 57.82 64.84 60.36 60.78 61.21 48.28 61.95 37.17 63.54 31.73 67.44 26.9 71.04 22.43 76.25 21.25 78.36 24.42 80.06 26.96 79.64 30.75 76.68 39.81 72.69 52.02 72.61 56.64 76.29 61.32 81 67.3 94.4 67.9 103.03 62.51 112.23 56.77 118.63 44.23 112.56 43.85 111.19 43.76 110.39 44.14 107.47 46.26 102.96 49.53 99.81 50.18 97.68 48.26 95.54 46.33 95.5 43 97.52 35.21 100.01 25.67 100.45 21.96 99.61 17.74 97.98 9.53 90.79 4.8 81.67 5.94Z"/></svg>';
+        aura.innerHTML = '<svg class="cos-cursor-m" viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="cos-cm-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E5D1FF"/><stop offset="46%" stop-color="#9A6BFF"/><stop offset="76%" stop-color="#FF7828"/><stop offset="100%" stop-color="#FFD076"/></linearGradient></defs><path fill="url(#cos-cm-grad)" stroke="#FAF8FF" stroke-opacity="0.72" stroke-width="2.2" d="M81.67 5.94C73.82 6.93 67.33 11.15 60.61 19.63 58.73 22 58.21 22.14 57.69 20.42 55.12 11.78 46.47 8.15 35.18 10.97 24.9 13.55 17.64 19.94 16.6 27.34 15.81 32.96 14.22 37.07 9.46 45.81 2.08 59.37 3.91 65.72 15.18 65.67 23.11 65.65 26.47 62.83 28.51 54.49 28.92 52.78 29.2 51.25 29.98 46.34 32.11 32.91 36.66 25.34 42.26 25.91 47.24 26.42 47.31 32.32 42.47 44.76 39.74 51.81 39.15 53.95 39.04 57.2 38.84 63.68 42.69 66.6 50.29 65.72 57.82 64.84 60.36 60.78 61.21 48.28 61.95 37.17 63.54 31.73 67.44 26.9 71.04 22.43 76.25 21.25 78.36 24.42 80.06 26.96 79.64 30.75 76.68 39.81 72.69 52.02 72.61 56.64 76.29 61.32 81 67.3 94.4 67.9 103.03 62.51 112.23 56.77 118.63 44.23 112.56 43.85 111.19 43.76 110.39 44.14 107.47 46.26 102.96 49.53 99.81 50.18 97.68 48.26 95.54 46.33 95.5 43 97.52 35.21 100.01 25.67 100.45 21.96 99.61 17.74 97.98 9.53 90.79 4.8 81.67 5.94Z"/></svg>';
         document.body.appendChild(aura);
 
         let tx = -120;
         let ty = -120;
-        let cx = -120;
-        let cy = -120;
         let cursorVisible = false;
+        let cursorRaf = false;
+
+        const paintCursor = () => {
+          cursorRaf = false;
+          if (cursorVisible) {
+            aura.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          }
+        };
 
         document.addEventListener('pointermove', (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
           tx = e.clientX;
           ty = e.clientY;
           if (!cursorVisible) {
-            cx = tx;
-            cy = ty;
             cursorVisible = true;
             aura.classList.add('is-visible');
+            document.documentElement.classList.add('has-brand-cursor');
+          }
+          if (!cursorRaf) {
+            cursorRaf = true;
+            requestAnimationFrame(paintCursor);
           }
           const cardHit = e.target?.closest?.('.cos-subtab-card, .cos-quick-card, .cos-news-card, .cos-app-card, .cos-pb-card, .cos-gal-item, .cos-wf-slot');
           const btnHit = e.target?.closest?.('a, button, [role="button"], select, summary');
-          const textHit = e.target?.closest?.('input[type="text"], input[type="search"], textarea');
+          const textHit = e.target?.closest?.('input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea');
           aura.classList.toggle('is-card', Boolean(cardHit));
           aura.classList.toggle('is-link', Boolean(!cardHit && btnHit));
           aura.classList.toggle('is-text', Boolean(textHit));
@@ -813,16 +928,6 @@
           cursorVisible = false;
           aura.classList.remove('is-visible');
         });
-
-        const tickCursor = () => {
-          if (cursorVisible) {
-            cx += (tx - cx) * 0.22;
-            cy += (ty - cy) * 0.22;
-            aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-          }
-          requestAnimationFrame(tickCursor);
-        };
-        requestAnimationFrame(tickCursor);
       }
     }
 

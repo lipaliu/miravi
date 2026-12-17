@@ -7,7 +7,35 @@
    WCAG 2.2 AA+ audited across Light (凝光紫橙) & Dark (夜墨紫橙) modes.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&display=swap');
+/* Local Self-Hosted Miraduo VI Fonts (Zero external CDN failure, 100% consistent across all machines) */
+@font-face {
+  font-family: "Saira";
+  src: url("./fonts/Saira-SemiBold.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Saira";
+  src: url("./fonts/Saira-Bold.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/Archivo-ExtraBold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alimama ShuHeiTi";
+  src: url("./fonts/AlimamaShuHeiTi-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root,
 :root[data-appearance="light"],
@@ -15,11 +43,11 @@
 :root.mira-vi-canvas.light {
   color-scheme: light;
 
-  /* 1. Unified Typography (Latin: Archivo / UI & CJK: PingFang SC) */
-  --mira-font-en: "Archivo", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --mira-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --m-font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --m-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* 1. Locked Miraduo VI Typography (Self-Hosted Saira + Archivo + Alimama ShuHeiTi + PingFang SC) */
+  --mira-font-en: "Saira", "Archivo", "PingFang SC", sans-serif;
+  --mira-font-display: "Saira", "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --m-font-sans: "Saira", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 2. Complementary Swatches: Amethyst Violet + Sunset Gradient Orange */
   --m-white: #FAF8FF;

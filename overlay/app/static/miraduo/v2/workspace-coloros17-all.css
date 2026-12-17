@@ -7,6 +7,36 @@
    aesthetic — completely eliminating legacy hardcoded flat white walls.
    ============================================================================ */
 
+/* 0. HARDCODED MIRADUO VI FONT LOCK (Beats every legacy stylesheet across all 34 templates) */
+html.mira-vi,
+html.mira-vi body,
+html.mira-vi :is(button, input, select, textarea, summary, a, p, li, dt, dd, td, th, label, span, small, strong, em, figcaption) {
+  font-family: var(--m-font-body) !important;
+}
+html.mira-vi :is(
+  h1, h2, h3,
+  .workspace-studio-title,
+  .cos-hero-h1,
+  .cos-hero-rotator-item,
+  .cos-hero-verb,
+  .cos-hero-verb-track span,
+  .cos-subtab-name,
+  .cos-wf-heading h2,
+  .cos-wf-slot-title,
+  .cos-h2,
+  .cos-quick-card strong,
+  .sb-item-copy strong,
+  .m-type-hero,
+  .m-type-h1,
+  .m-type-h2,
+  .m-type-h3
+) {
+  font-family: var(--m-font-display) !important;
+}
+html.mira-vi :is(code, pre, .m-type-code, .cos-wf-step) {
+  font-family: var(--m-font-code) !important;
+}
+
 /* 1. Global Workspace Canvas & Typography Override (beats legacy body.mira-editorial / .viral-page / .usage-page) */
 html.mira-vi body:is(.mira-editorial, .viral-page, .workspace-shell, .account-page):not(.mira-cover-page),
 html.mira-vi body:has(.usage-page) {

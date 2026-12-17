@@ -39,15 +39,26 @@
       <span data-theme-label>深色模式</span>
     </button>
     <button type="button" class="cos-glass-pill cos-ripple-host" data-pm-open-login>登录</button>
-    <a class="cos-cta-pill cos-ripple-host" href="/free-creation?module=ecommerce-vision">免费体验</a>
   </div>
 </header>
 
-<!-- PART 2: Pika Art Full-Bleed Cinematic Hero (Original Film + ColorOS 17 Frosted Layers) -->
+<!-- PART 2: Full-Bleed Dual-Buffer HD Cinematic Hero -->
 <main class="cover" aria-label="miraduo 商业 AI 创作首屏">
   <img id="poster" class="media" src="/static/mira/cover/still-city-original.png" alt="">
-  <video id="film" class="media" src="/static/mira/cover/film-city-original.mp4" poster="/static/mira/cover/still-city-original.png" autoplay muted loop playsinline preload="metadata"{% if public_cover_media_urls is defined %} data-media-urls='{{ public_cover_media_urls() | tojson }}'{% endif %}></video>
+  <video id="film" class="media" src="/static/mira/cover/film-city-original.mp4" poster="/static/mira/cover/still-city-original.png" muted loop playsinline preload="none" hidden{% if public_cover_media_urls is defined %} data-media-urls='{{ public_cover_media_urls() | tojson }}'{% endif %}></video>
+  <div class="cos-cover-stage" aria-hidden="true">
+    <video id="cos-film-a" class="cos-cover-video is-active" src="/static/mira/cover/film-city-original.mp4" poster="/static/mira/cover/still-city-original.png" autoplay muted loop playsinline preload="auto"></video>
+    <video id="cos-film-b" class="cos-cover-video" muted loop playsinline preload="auto"></video>
+  </div>
   <div class="shade"></div>
+
+  <!-- Minimal Left / Right Film Switch Arrows -->
+  <button type="button" class="cos-cover-arrow is-prev cos-ripple-host" id="cos-cover-prev" aria-label="上一条背景视频">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
+  </button>
+  <button type="button" class="cos-cover-arrow is-next cos-ripple-host" id="cos-cover-next" aria-label="下一条背景视频">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
 
   <!-- Legacy hidden controls preserved for mira-cover.js & auth scripts -->
   <header class="topbar">
@@ -66,7 +77,7 @@
   <!-- Center Rolling Headline + Self-Drawing Violet->Orange Caustic Arc + Composer -->
   <div class="cos-hero-center">
     <div class="cos-hero-h1-wrap">
-      <h1 class="cos-hero-h1" aria-label="你还在为视觉内容焦虑吗？来 Miraduo">
+      <h1 class="cos-hero-h1" aria-label="你还在为视觉内容焦虑吗？用 miraduo">
         <span class="cos-hero-rotator" aria-live="off">
           <span class="cos-hero-rotator-track" id="cos-hero-rotator-track">
             <span class="cos-hero-rotator-item">你还在为视觉内容焦虑吗？</span>
@@ -78,8 +89,8 @@
           </span>
         </span>
         <em class="cos-hero-payoff">
-          <span class="cos-hero-verb" aria-hidden="true"><span class="cos-hero-verb-track" id="cos-hero-verb-track"><span>来</span><span>用</span></span></span>
-          <span>Miraduo</span>
+          <span class="cos-hero-verb">用</span>
+          <span class="cos-hero-logo" role="img" aria-label="miraduo"></span>
         </em>
       </h1>
       <svg class="cos-hero-arc" viewBox="0 0 360 14" aria-hidden="true">

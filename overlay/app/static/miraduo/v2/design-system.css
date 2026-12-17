@@ -15,11 +15,11 @@
   /* --------------------------------------------------------------------------
      1. WEB TYPOGRAPHY TOKENS (中英文混排全量标准)
      -------------------------------------------------------------------------- */
-  --m-font-display-en: "Archivo", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --m-font-display-cn: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --m-font-display: "Archivo", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --m-font-body: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --m-font-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --m-font-display-en: "Saira", "Archivo", "PingFang SC", sans-serif;
+  --m-font-display-cn: "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --m-font-display: "Saira", "Archivo", "Alimama ShuHeiTi", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --m-font-body: "Saira", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --m-font-code: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 9-Level Type Scale: Size / Line-Height / Letter-Spacing / Weight */
   --m-text-hero: clamp(40px, 5.2vw, 68px);
